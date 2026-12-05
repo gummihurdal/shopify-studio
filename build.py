@@ -131,6 +131,34 @@ def page(path: str, title: str, desc: str, active: str, body: str) -> None:
 
 # ---- the pages
 
+WORK = SITE["work"]
+
+
+def work_card(w: dict) -> str:
+    return (f'<article class="flex flex-col">'
+            f'<a href="{e(w["url"])}" rel="noopener" class="group relative block pr-[14%] pb-[8%]">'
+            f'<div class="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-30px_oklch(0.18_0.01_60/0.25)]">'
+            f'<div class="flex items-center gap-2 border-b border-border bg-paper px-4 py-2.5"><span class="h-2 w-2 rounded-full bg-border"></span><span class="h-2 w-2 rounded-full bg-border"></span><span class="h-2 w-2 rounded-full bg-border"></span>'
+            f'<span class="ml-auto rounded-full bg-card px-3 py-0.5 text-xs text-muted-foreground">{e(w["host"])}</span></div>'
+            f'<img src="{u("assets/work/" + w["slug"] + "-desktop.webp")}" width="1600" height="1067" alt="{e(w["name"])} on a computer screen" loading="lazy" decoding="async" class="block h-auto w-full transition duration-500 group-hover:scale-[1.02]"></div>'
+            f'<div class="absolute right-0 bottom-0 w-[22%] overflow-hidden rounded-[1.1rem] border-[5px] border-foreground bg-foreground shadow-xl">'
+            f'<img src="{u("assets/work/" + w["slug"] + "-phone.webp")}" width="560" height="1212" alt="{e(w["name"])} on a phone" loading="lazy" decoding="async" class="block h-auto w-full"></div></a>'
+            f'<p class="eyebrow mt-8">{e(w["kind"])}</p>'
+            f'<h3 class="mt-3 font-display text-4xl">{e(w["name"])}</h3>'
+            f'<p class="mt-3 max-w-lg text-muted-foreground">{e(w["text"])}</p>'
+            f'<a href="{e(w["url"])}" rel="noopener" class="mt-5 inline-block text-sm font-medium text-accent-brand hover:underline">Visit {e(w["host"])} →</a></article>')
+
+
+def work_section() -> str:
+    return f"""<section class="mx-auto max-w-6xl px-6 pt-24">
+<div class="flex flex-wrap items-end justify-between gap-6">
+<div><p class="eyebrow">Our work</p><h2 class="mt-4 font-display text-5xl md:text-6xl">Built and running.</h2></div>
+<p class="max-w-sm text-muted-foreground">A Shopify shop and an app, both designed and built by us. Open them and try them.</p>
+</div>
+<div class="mt-14 grid gap-16 md:grid-cols-2 md:gap-10">{"".join(work_card(w) for w in WORK)}</div>
+</section>
+"""
+
 STEPS = [("Payment received", "09:41:07"), ("Invoice sent to customer", "09:41:08"), ("Shipping label printed", "09:41:08"),
          ("Stock corrected: 12 → 11", "09:41:09"), ("Booked in the accounts", "09:41:09"), ("Thank-you mail scheduled", "09:41:10")]
 
@@ -194,6 +222,7 @@ def home() -> str:
 </div>
 </section>
 
+{work_section()}
 <section class="mx-auto max-w-6xl px-6 py-24">
 <p class="eyebrow">How it works</p>
 <h2 class="mt-4 max-w-2xl font-display text-5xl md:text-6xl">One price, agreed before we start.</h2>
@@ -252,6 +281,7 @@ def service(s: dict) -> str:
 <div class="mt-12 flex flex-wrap items-center gap-4">
 <a href="{u('start/')}" class="rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:opacity-90">Ask for a fixed quote →</a>
 </div>
+{"".join('<div class="mt-24 max-w-3xl"><p class="eyebrow mb-8">Our work in this part</p>' + work_card(w) + '</div>' for w in WORK if w["service"] == s["slug"])}
 <div class="mt-24"><p class="eyebrow">Other parts of the studio</p><div class="mt-6 flex flex-wrap gap-3">{others}</div></div>
 </div>
 """
@@ -327,6 +357,7 @@ def main() -> None:
     (OUT / "404.html").write_text(head(f"Page not found — {BRAND}", "This page does not exist.", "404.html") + header("") + not_found() + footer(), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     shutil.copytree(SRC / "fonts", OUT / "assets" / "fonts")
+    shutil.copytree(SRC / "work", OUT / "assets" / "work")
     for f in ["favicon.svg", "og.png", "site.js"]:
         shutil.copy(SRC / f, OUT / "assets" / f)
     tw = ROOT / "tools" / "tw" / "node_modules" / ".bin" / "tailwindcss"
