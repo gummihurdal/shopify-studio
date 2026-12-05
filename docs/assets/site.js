@@ -1,4 +1,4 @@
-// Vorab: the phone menu and the brief form. Nothing is sent anywhere until the visitor sends the mail.
+// Kontor Studio: the phone menu and the brief form. Nothing is sent anywhere until the visitor sends the mail.
 (() => {
   const btn = document.getElementById("menu-btn"), menu = document.getElementById("menu");
   if (btn && menu) {

@@ -1,9 +1,10 @@
 {
- "brand": "Vorab",
- "city": "Zürich",
+ "brand": "Kontor Studio",
+ "city": "Austria",
  "launch": false,
  "base_url": "https://kontorstudio.eu/",
  "contact_email": "",
+ "legal": {"name": "", "business_name": "", "address": "", "email": "", "phone": "", "vat_id": "", "trade": "", "authority": "", "chamber": "Wirtschaftskammer Österreich"},
  "updated": "2026-12-05",
  "services": [
   {
@@ -12,22 +13,22 @@
    "name": "Shops & websites",
    "tagline": "Designed, built and handed over so you can run it yourself.",
    "intro": "From a landing page to a complete Shopify store that takes orders.",
-   "from": "CHF 1,000",
+   "from": "€1,000",
    "offers": [
     {
      "title": "Landing page",
      "text": "One page built to turn visitors into buyers, in Shopify or Webflow: tracking in place, fast on every phone. Usually one to two weeks.",
-     "price": "from CHF 1,000"
+     "price": "from €1,000"
     },
     {
      "title": "New Shopify shop",
      "text": "All products, texts, payment, shipping, legal pages, the phone layout and your domain. Ready to take orders.",
-     "price": "from CHF 5,000"
+     "price": "from €5,000"
     },
     {
      "title": "Your design, built in Shopify",
      "text": "Your Figma design built to the pixel, with sections you edit yourself, clean code and a handover document.",
-     "price": "CHF 8,000–15,000"
+     "price": "€8,000–15,000"
     },
     {
      "title": "Theme changes & care",
@@ -42,22 +43,22 @@
    "name": "Marketing",
    "tagline": "Being found, being chosen, being bought from again.",
    "intro": "From the plan to the monthly report — one page, plain words, your numbers.",
-   "from": "CHF 490",
+   "from": "€490",
    "offers": [
     {
      "title": "Starter kit",
      "text": "A plan on one page plus a month of finished material: ten posts, two emails and texts for your first ads.",
-     "price": "CHF 490"
+     "price": "€490"
     },
     {
      "title": "The base, all four",
      "text": "Measuring, search basics, product lists and the email series as one job. No monthly fee.",
-     "price": "CHF 1,900"
+     "price": "€1,900"
     },
     {
      "title": "Marketing M",
-     "text": "Three channels and an ad account up to CHF 1,500 a month. One page a month, a call when you want one.",
-     "price": "CHF 890 / month"
+     "text": "Three channels and an ad account up to €1,500 a month. One page a month, a call when you want one.",
+     "price": "€890 / month"
     }
    ]
   },
@@ -67,22 +68,22 @@
    "name": "Automation",
    "tagline": "The routine work of a shop, done by programs.",
    "intro": "You keep the decisions. Programs do the copying, tagging, booking and mailing.",
-   "from": "CHF 290",
+   "from": "€290",
    "offers": [
     {
      "title": "One routine job, automated",
      "text": "A low-stock warning, a tag on wholesale customers, a sales mail at seven every morning. Built and tested.",
-     "price": "from CHF 290"
+     "price": "from €290"
     },
     {
      "title": "Orders without copying",
      "text": "From order to invoice, shipping label and tracking mail without anyone typing it again.",
-     "price": "from CHF 900"
+     "price": "from €900"
     },
     {
      "title": "Bookkeeping connection",
      "text": "Sales, refunds and fees land in your bookkeeping on the right accounts. A clean month for your bookkeeper.",
-     "price": "from CHF 900"
+     "price": "from €900"
     }
    ]
   },
@@ -92,22 +93,22 @@
    "name": "Programming",
    "tagline": "What no app from the store does — built for your shop alone.",
    "intro": "Custom features, product builders and private apps inside your Shopify admin.",
-   "from": "CHF 1,400",
+   "from": "€1,400",
    "offers": [
     {
      "title": "Product builder",
      "text": "Engraving, sizes, sets, colours: buyers compose the product and watch picture and price change.",
-     "price": "from CHF 1,400"
+     "price": "from €1,400"
     },
     {
      "title": "Your own small app",
      "text": "A program inside your shop's admin that does the one job no store app does, the way you work.",
-     "price": "from CHF 2,400"
+     "price": "from €2,400"
     },
     {
      "title": "Work by the hour",
      "text": "For what fits no line here. Always with a ceiling agreed before we start.",
-     "price": "CHF 120 / hour"
+     "price": "€120 / hour"
     }
    ]
   },
@@ -117,22 +118,22 @@
    "name": "Care",
    "tagline": "Someone watching your shop every hour.",
    "intro": "And telling you once a month, on one page, what happened.",
-   "from": "CHF 49 / month",
+   "from": "€49 / month",
    "offers": [
     {
      "title": "The watch",
      "text": "A program opens your shop every hour — front page, product, basket, checkout — with an alarm to you and to us, and one page a month.",
-     "price": "CHF 49 / month"
+     "price": "€49 / month"
     },
     {
      "title": "Care plan",
      "text": "The watch, small changes, updates, weekly backups and a monthly report in plain words. Cancel any month.",
-     "price": "CHF 290 / month"
+     "price": "€290 / month"
     },
     {
      "title": "Repair",
      "text": "We find the cause, name a fixed price and fix it.",
-     "price": "from CHF 190"
+     "price": "from €190"
     }
    ]
   },
@@ -142,22 +143,22 @@
    "name": "The workshop",
    "tagline": "Software that doesn't exist yet.",
    "intro": "Web applications, dashboards, AI assistants and phone apps — one working piece at a time.",
-   "from": "CHF 1,900",
+   "from": "€1,900",
    "offers": [
     {
      "title": "The first working piece",
      "text": "The smallest part that already does real work, in one to two weeks. Use it, then decide about the rest.",
-     "price": "from CHF 1,900"
+     "price": "from €1,900"
     },
     {
      "title": "AI that works by your rules",
      "text": "An assistant that reads mail, orders or documents and acts on written rules, with a spending cap. Unsure? A person decides.",
-     "price": "from CHF 2,400"
+     "price": "from €2,400"
     },
     {
      "title": "Phone apps",
      "text": "For iPhone and Android, from the first screen to the release in both stores.",
-     "price": "from CHF 6,900"
+     "price": "from €6,900"
     }
    ]
   }

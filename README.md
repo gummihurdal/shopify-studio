@@ -1,4 +1,4 @@
-# Vorab studio website
+# Kontor Studio studio website
 
 Plain static pages, built by `build.py` into `docs/` and served by GitHub Pages
 (https://kontorstudio.eu/, DNS at Cloudflare, domain at INWX).

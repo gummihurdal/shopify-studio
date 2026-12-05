@@ -1,4 +1,4 @@
-/* Vorab. The design is Lovable's (project 3e7808fd, 2026-12-05), copied as it is: Tailwind v4,
+/* Kontor Studio. The design is Lovable's (project 3e7808fd, 2026-12-05), copied as it is: Tailwind v4,
    warm paper, ink, one vermilion accent; Instrument Serif display + Geist body (served from this site).
    build.py writes the pages, then compiles this file with tools/tw into docs/assets/site.css. */
 @import "tailwindcss" source(none);

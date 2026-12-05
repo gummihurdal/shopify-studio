@@ -1,4 +1,4 @@
-// Checks for the Vorab site.
+// Checks for the Kontor Studio site.
 //   python3 build.py && python3 -m http.server 4321 --bind 127.0.0.1 --directory docs &
 //   node tools/check.mjs test          every page at five widths: nothing wider than the screen, no errors, menu, brief
 //   node tools/check.mjs shots <dir>   full-page pictures of every page, desktop and phone
@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, "site.json"), "utf8"));
 const BASE = process.env.SITE_URL || "http://127.0.0.1:4321/";
 const LIVE_PREFIX = new URL(SITE.base_url).pathname; // "/shopify-studio/"
-const PAGES = ["", "services/", ...SITE.services.map((s) => `services/${s.slug}/`), "how-it-works/", "start/"];
+const PAGES = ["", "services/", ...SITE.services.map((s) => `services/${s.slug}/`), "how-it-works/", "start/", "privacy/"];
 
 async function open(browser, url, width, height = 900) {
   const ctx = await browser.newContext({ viewport: { width, height }, permissions: ["clipboard-read", "clipboard-write"] });
@@ -49,7 +49,7 @@ async function test(browser) {
       ok(errors.length === 0, `/${p} ${width}: ${errors.join(" | ")}`);
       ok((await page.locator("h1").count()) === 1, `/${p}: needs exactly one h1`);
       const text = await page.textContent("body");
-      ok(!/CHF 0\b|\bfree\b|kostenlos|costs nothing|on us/i.test(text), `/${p}: mentions something free`);
+      ok(!/CHF 0\b|€0\b|\bfree\b|kostenlos|costs nothing|on us/i.test(text), `/${p}: mentions something free`);
       await ctx.close();
     }
   }
@@ -116,9 +116,9 @@ async function og(browser) {
   await page.evaluate(() => {
     const logo = document.querySelector("header a").outerHTML;
     document.body.innerHTML = `<div class="flex flex-col justify-between bg-background" style="width:1200px;height:630px;padding:64px 72px">
-      <div class="flex items-center justify-between"><div style="transform:scale(1.6);transform-origin:left center">${logo}</div><span class="eyebrow" style="font-size:16px">Shopify studio · Zürich</span></div>
+      <div class="flex items-center justify-between"><div style="transform:scale(1.6);transform-origin:left center">${logo}</div><span class="eyebrow" style="font-size:16px">Shopify studio · Austria</span></div>
       <h1 class="font-display" style="font-size:120px;line-height:.95">Shopify shops.<br><em class="text-accent-brand">Built to sell.</em></h1>
-      <p class="text-muted-foreground" style="font-size:26px">Landing pages from CHF 1,000 · complete shops from CHF 5,000</p></div>`;
+      <p class="text-muted-foreground" style="font-size:26px">Landing pages from €1,000 · complete shops from €5,000</p></div>`;
   });
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(ROOT, "src/og.png"), clip: { x: 0, y: 0, width: 1200, height: 630 } });

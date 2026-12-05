@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Vorab site into docs/ (served by GitHub Pages).
+"""Builds the Kontor Studio site into docs/ (served by GitHub Pages).
 
 The design is Lovable's (project 3e7808fd-4146-4e2d-98d3-b7b46ad245c0, 2026-12-05), copied page by
 page with the same Tailwind classes: home, services, one page per service, how it works, start.
@@ -110,13 +110,14 @@ def footer() -> str:
 <div>
 <p class="eyebrow">Studio</p>
 <ul class="mt-4 space-y-2 text-sm text-muted-foreground">
-<li>{e(CITY)}, Switzerland</li>
-<li>Prices in CHF</li>
+<li>{e(CITY)}, working across Europe</li>
+<li>Prices in euros</li>
+{legal_links()}
 <li><a href="{u('start/')}" class="hover:text-foreground">Send a brief</a></li>
 </ul>
 </div>
 </div>
-<div class="mx-auto max-w-6xl px-6 pb-10 text-xs text-muted-foreground">© 2026 {e(BRAND)} Studio</div>
+<div class="mx-auto max-w-6xl px-6 pb-10 text-xs text-muted-foreground">© 2026 {e(BRAND)}</div>
 </footer>
 </body>
 </html>
@@ -201,7 +202,7 @@ def home() -> str:
 <div class="rounded-2xl border border-border bg-card p-6 shadow-[0_30px_60px_-30px_oklch(0.18_0.01_60/0.25)]">
 <div class="flex items-center justify-between"><p class="eyebrow">Order 1042</p><span class="rounded-full bg-paper px-3 py-1 text-xs">Paid by card</span></div>
 <p class="mt-4 font-display text-3xl">1 × House espresso</p>
-<p class="text-sm text-muted-foreground">CHF 16.00</p>
+<p class="text-sm text-muted-foreground">€16.00</p>
 <ol class="mt-6 space-y-3">{steps}</ol>
 <p class="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">Six jobs in three seconds. Nobody typed anything.</p>
 </div>
@@ -255,7 +256,7 @@ def services_index() -> str:
     return f"""<div class="mx-auto max-w-6xl px-6 pt-20">
 <p class="eyebrow">Services &amp; prices</p>
 <h1 class="mt-4 font-display text-6xl md:text-7xl">Clear work. Clear prices.</h1>
-<p class="mt-6 max-w-xl text-lg text-muted-foreground">Prices in Swiss francs. Every job starts with a fixed quote, so the invoice never surprises you.</p>
+<p class="mt-6 max-w-xl text-lg text-muted-foreground">Prices in euros. Every job starts with a fixed quote, so the invoice never surprises you.</p>
 <div class="mt-16 divide-y divide-border border-y border-border">{blocks}</div>
 </div>
 """
@@ -340,6 +341,52 @@ def not_found() -> str:
 """
 
 
+# ---- imprint and privacy (Austria: ECG §5, MedienG §25, GDPR art. 13)
+
+LEGAL = SITE.get("legal", {})
+
+
+def imprint_ready() -> bool:
+    return all(LEGAL.get(k) for k in ("name", "address", "email"))
+
+
+def legal_links() -> str:
+    imp = f'<li><a href="{u("imprint/")}" class="hover:text-foreground">Imprint</a></li>' if imprint_ready() else ""
+    return imp + f'<li><a href="{u("privacy/")}" class="hover:text-foreground">Privacy</a></li>'
+
+
+def prose(eyebrow: str, title: str, body: str) -> str:
+    return f"""<div class="mx-auto max-w-3xl px-6 pt-20">
+<p class="eyebrow">{e(eyebrow)}</p>
+<h1 class="mt-4 font-display text-6xl">{e(title)}</h1>
+<div class="mt-10 space-y-6 text-muted-foreground [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-medium [&_h2]:text-foreground [&_a]:underline">{body}</div>
+</div>
+"""
+
+
+def imprint_page() -> str:
+    L = LEGAL
+    rows = [("Owner", L["name"] + (f" ({L['business_name']})" if L.get("business_name") else "")),
+            ("Address", L["address"]), ("Email", L["email"]), ("Phone", L.get("phone", "")),
+            ("VAT ID", L.get("vat_id", "")), ("Business", L.get("trade", "")),
+            ("Supervisory authority", L.get("authority", "")), ("Member of", L.get("chamber", "") if L.get("trade") else "")]
+    dl = "".join(f'<p><span class="text-foreground">{e(k)}:</span> {e(v)}</p>' for k, v in rows if v)
+    return prose("Imprint", "Imprint", f"""<p>Information under § 5 E-Commerce-Gesetz and § 25 Mediengesetz (Austria).</p>
+{dl}
+<p><span class="text-foreground">Purpose of this site:</span> information about the services of {e(BRAND)}.</p>
+<p>The EU platform for online dispute resolution: <a href="https://ec.europa.eu/consumers/odr">ec.europa.eu/consumers/odr</a>.</p>""")
+
+
+def privacy_page() -> str:
+    who = (f"{e(LEGAL['name'])}, {e(LEGAL['address'])}, {e(LEGAL['email'])}" if imprint_ready()
+           else f"{e(BRAND)}, the studio named in the imprint")
+    return prose("Privacy", "Privacy", f"""<p>This site is small on purpose: no cookies, no analytics, no tracking, no advertising, no outside fonts or scripts.</p>
+<h2>Who is responsible</h2><p>{who}.</p>
+<h2>Hosting</h2><p>The pages are served by GitHub Pages (GitHub, Inc., USA). When you open a page, GitHub processes your IP address and the usual technical details of the request to deliver it and to protect its service. GitHub takes part in the EU-US Data Privacy Framework. The domain's name service is run by Cloudflare, Inc.; it only answers where the site is, it does not see the pages you visit. Legal basis: our legitimate interest in running a safe website (Art. 6(1)(f) GDPR).</p>
+<h2>Your brief</h2><p>The brief form sends nothing by itself. It opens your own email program with the brief filled in, or copies it for you. We only receive it if you send it. We use it to answer you and to make a quote (Art. 6(1)(b) GDPR) and keep it as long as needed for that and for the periods the law requires.</p>
+<h2>Your rights</h2><p>You can ask what we hold about you and have it corrected, deleted, restricted or handed over, and you can object to its use. Write to the address above. You may also complain to the Austrian data protection authority (Datenschutzbehörde, dsb.gv.at).</p>""")
+
+
 # ---- writing it all out
 
 def main() -> None:
@@ -348,12 +395,17 @@ def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
-    page("", f"{BRAND} — Shopify shops, built to sell", "A Zürich studio for Shopify shops, landing pages, marketing, automation and custom software. Fixed prices, agreed before we start.", "home", home())
-    page("services/", f"Services & prices — {BRAND}", "Shops, marketing, automation, programming, care and custom software. Clear prices in CHF.", "services", services_index())
+    page("", f"{BRAND} — Shopify shops, built to sell", "A studio in Austria for Shopify shops, landing pages, marketing, automation and custom software. Fixed prices, agreed before we start.", "home", home())
+    page("services/", f"Services & prices — {BRAND}", "Shops, marketing, automation, programming, care and custom software. Clear prices in euros.", "services", services_index())
     for s in SERVICES:
         page(f"services/{s['slug']}/", f"{s['name']} — {BRAND}", f"{s['tagline']} {s['intro']}", "services", service(s))
     page("how-it-works/", f"How it works — {BRAND}", "Brief, fixed price, build, launch. One price, agreed before we start.", "how", how_page())
     page("start/", f"Start your brief — {BRAND}", "Tell us what you sell. A fixed price within one working day.", "start", start_page())
+    page("privacy/", f"Privacy — {BRAND}", "How this site handles your data: no cookies, no tracking.", "privacy", privacy_page())
+    if imprint_ready():
+        page("imprint/", f"Imprint — {BRAND}", f"Imprint of {BRAND}.", "imprint", imprint_page())
+    else:
+        print("note: imprint not built: fill legal.name, legal.address and legal.email in site.json")
     (OUT / "404.html").write_text(head(f"Page not found — {BRAND}", "This page does not exist.", "404.html") + header("") + not_found() + footer(), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     host = urlparse(BASE).hostname or ""
