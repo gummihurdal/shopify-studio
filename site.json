@@ -277,6 +277,18 @@
    "host": "graceforevery.day",
    "kind_de": "App-Entwicklung · Web und iPhone",
    "text_de": "Ein täglicher Begleiter für das christliche Leben: Bibelvers, Andacht und Studienthemen, auf Englisch und Spanisch. Eine Website und eine iPhone-App im App Store, von uns gebaut und veröffentlicht."
+  },
+  {
+   "slug": "trading",
+   "service": "workshop",
+   "name": "Trading Platform",
+   "name_de": "Trading-Plattform",
+   "kind": "Web application · private, shown as pictures",
+   "kind_de": "Webanwendung · privat, gezeigt als Bilder",
+   "text": "A private research and trading desk for one investor: a stock scanner over about 550 US shares with 14 presets, each checked on history; a worldwide search for good companies at a low price across 34 countries; charts and studies. Every figure comes from its own data.",
+   "text_de": "Ein privater Recherche- und Handelsplatz für einen Investor: ein Aktien-Scanner über rund 550 US-Aktien mit 14 Voreinstellungen, jede an der Geschichte geprüft; eine weltweite Suche nach guten Firmen zu tiefem Preis in 34 Ländern; Charts und Studien. Jede Zahl kommt aus eigenen Daten.",
+   "url": "",
+   "host": ""
   }
  ],
  "city_de": "Österreich"

@@ -170,25 +170,32 @@ WORK = SITE["work"]
 
 
 def work_card(w: dict) -> str:
-    return (f'<article class="flex flex-col">'
-            f'<a href="{e(w["url"])}" rel="noopener" class="group relative block pr-[14%] pb-[8%]">'
+    """A project with screen and phone pictures. A private project (no url) is shown as pictures only, without a link."""
+    url = w.get("url", "")
+    wrap_open = f'<a href="{e(url)}" rel="noopener" class="group relative block pr-[14%] pb-[8%]">' if url else '<div class="group relative block pr-[14%] pb-[8%]">'
+    wrap_close = "</a>" if url else "</div>"
+    label = e(w["host"]) if url else T("Private project", "Privates Projekt")
+    name = F(w, "name")
+    visit = (f'<a href="{e(url)}" rel="noopener" class="mt-5 inline-block text-sm font-medium text-accent-brand hover:underline">{T("Visit", "Zu")} {e(w["host"])} →</a>' if url
+             else f'<p class="mt-5 text-sm text-muted-foreground">{T("Private: shown as pictures, no public address.", "Privat: gezeigt als Bilder, ohne öffentliche Adresse.")}</p>')
+    return (f'<article class="flex flex-col">{wrap_open}'
             f'<div class="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-30px_oklch(0.18_0.01_60/0.25)]">'
             f'<div class="flex items-center gap-2 border-b border-border bg-paper px-4 py-2.5"><span class="h-2 w-2 rounded-full bg-border"></span><span class="h-2 w-2 rounded-full bg-border"></span><span class="h-2 w-2 rounded-full bg-border"></span>'
-            f'<span class="ml-auto rounded-full bg-card px-3 py-0.5 text-xs text-muted-foreground">{e(w["host"])}</span></div>'
-            f'<img src="{a("assets/work/" + w["slug"] + "-desktop.webp")}" width="1600" height="1067" alt="{e(w["name"])} {T("on a computer screen", "auf einem Bildschirm")}" loading="lazy" decoding="async" class="block h-auto w-full transition duration-500 group-hover:scale-[1.02]"></div>'
+            f'<span class="ml-auto rounded-full bg-card px-3 py-0.5 text-xs text-muted-foreground">{label}</span></div>'
+            f'<img src="{a("assets/work/" + w["slug"] + "-desktop.webp")}" width="1600" height="1067" alt="{e(name)} {T("on a computer screen", "auf einem Bildschirm")}" loading="lazy" decoding="async" class="block h-auto w-full transition duration-500 group-hover:scale-[1.02]"></div>'
             f'<div class="absolute right-0 bottom-0 w-[22%] overflow-hidden rounded-[1.1rem] border-[5px] border-foreground bg-foreground shadow-xl">'
-            f'<img src="{a("assets/work/" + w["slug"] + "-phone.webp")}" width="560" height="1212" alt="{e(w["name"])} {T("on a phone", "auf einem Handy")}" loading="lazy" decoding="async" class="block h-auto w-full"></div></a>'
+            f'<img src="{a("assets/work/" + w["slug"] + "-phone.webp")}" width="560" height="1212" alt="{e(name)} {T("on a phone", "auf einem Handy")}" loading="lazy" decoding="async" class="block h-auto w-full"></div>{wrap_close}'
             f'<p class="eyebrow mt-8">{e(F(w, "kind"))}</p>'
-            f'<h3 class="mt-3 font-display text-4xl">{e(w["name"])}</h3>'
+            f'<h3 class="mt-3 font-display text-4xl">{e(name)}</h3>'
             f'<p class="mt-3 max-w-lg text-muted-foreground">{e(F(w, "text"))}</p>'
-            f'<a href="{e(w["url"])}" rel="noopener" class="mt-5 inline-block text-sm font-medium text-accent-brand hover:underline">{T("Visit", "Zu")} {e(w["host"])} →</a></article>')
+            f'{visit}</article>')
 
 
 def work_section() -> str:
     return f"""<section class="mx-auto max-w-6xl px-6 pt-24">
 <div class="flex flex-wrap items-end justify-between gap-6">
 <div><p class="eyebrow">{T("Our work", "Unsere Arbeit")}</p><h2 class="mt-4 font-display text-5xl md:text-6xl">{T("Built and running.", "Gebaut und in Betrieb.")}</h2></div>
-<p class="max-w-sm text-muted-foreground">{T("A Shopify shop and an app, both designed and built by us. Open them and try them.", "Ein Shopify-Shop und eine App, beide von uns gestaltet und gebaut. Öffnen Sie sie und probieren Sie sie aus.")}</p>
+<p class="max-w-sm text-muted-foreground">{T("A Shopify shop, an app and a private trading platform, all designed and built by us.", "Ein Shopify-Shop, eine App und eine private Trading-Plattform, alles von uns gestaltet und gebaut.")}</p>
 </div>
 <div class="mt-14 grid gap-16 md:grid-cols-2 md:gap-10">{"".join(work_card(w) for w in WORK)}</div>
 </section>
