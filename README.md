@@ -98,5 +98,7 @@ node tools/check.mjs og     # after changing the home headline: the picture show
 
 ## Typeface
 
-Archivo, by Omnibus-Type, under the SIL Open Font License (`src/fonts/OFL.txt`). The font file is
-served from this site; nothing is loaded from other servers.
+Instrument Serif (display lines) and Geist (everything else), both under the SIL Open Font
+License (`src/fonts/OFL-*.txt`). The font files are served from this site; nothing is loaded from
+other servers. The look (warm paper, ink, one vermilion accent, pill buttons, cards) follows the
+Lovable design review of 2026-12-05.

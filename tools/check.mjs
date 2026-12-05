@@ -1,7 +1,7 @@
 // Checks for the built site, in a real browser.
 //
 //   python3 build.py && python3 -m http.server 4321 --bind 127.0.0.1 --directory docs &
-//   node tools/check.mjs fit           measure the headline so both lines end at the same width (writes content/fit.json)
+//   node tools/check.mjs fit           measure the headline so its longer line fills the box (writes content/fit.json)
 //   node tools/check.mjs test          layout, the sketches, the ticks, the brief, links: exits 1 on any failure
 //   node tools/check.mjs shots <dir>   full-page pictures, desktop and phone, both languages
 //   node tools/check.mjs og            the picture shown when the address is shared (writes src/og.png)
@@ -52,37 +52,24 @@ async function fit(browser) {
     for (const { key, url } of await pagesOf(browser, dir)) {
       const { ctx, page } = await open(browser, url, 1280, 800);
       out[lang][key] = await page.evaluate(async () => {
-        await document.fonts.load('850 100px "Archivo"');
-        const lines = [...document.querySelectorAll(".poster span")].map((s) => s.textContent);
-        const width = (text, stretch) => {
+        await document.fonts.load('400 100px "Instrument Serif"');
+        await document.fonts.load('italic 400 100px "Instrument Serif"');
+        const lines = [...document.querySelectorAll(".poster span")].map((s) => [s.textContent, getComputedStyle(s).fontStyle]);
+        const width = ([text, style]) => {
           const s = document.createElement("span");
           s.textContent = text;
-          s.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:850 100px "Archivo";letter-spacing:-0.012em;text-rendering:geometricPrecision;font-stretch:${stretch}%`;
+          s.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${style} 400 100px "Instrument Serif";letter-spacing:-0.02em;text-rendering:geometricPrecision`;
           document.body.appendChild(s);
           const w = s.getBoundingClientRect().width;
           s.remove();
           return w;
         };
-        const solve = (wish) => {
-          // The shorter line takes the wider cut; the longer one is narrowed until both end together.
-          const firstLonger = width(lines[0], wish) > width(lines[1], wish);
-          const long = firstLonger ? lines[0] : lines[1], short = firstLonger ? lines[1] : lines[0];
-          let top = wish;
-          if (width(long, 62) > width(short, top)) {
-            // Even the narrowest cut of the long line is too wide: widen the short line until it can be met.
-            let a = top, b = 125;
-            for (let i = 0; i < 40; i++) { const mid = (a + b) / 2; if (width(long, 62) > width(short, mid)) a = mid; else b = mid; }
-            top = Math.ceil(b * 100) / 100;
-          }
-          const target = width(short, top);
-          let lo = 62, hi = top;
-          for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (width(long, mid) > target) hi = mid; else lo = mid; }
-          const narrow = Math.floor(lo * 100) / 100;
-          const widest = Math.max(target, width(long, narrow));
-          const k = Math.floor((100 * 100 / widest) * 0.99 * 1000) / 1000;       // font size in hundredths of the box width
-          return { w1: firstLonger ? narrow : top, w2: firstLonger ? top : narrow, k };
+        // A serif is not stretched: the longer line sets the size so that it fills the box; the stylesheet caps it.
+        const solve = () => {
+          const widest = Math.max(...lines.map(width));
+          return { w1: 100, w2: 100, k: Math.floor((100 * 100 / widest) * 0.99 * 1000) / 1000 };
         };
-        return { wide: solve(125), narrow: solve(92) };
+        return { wide: solve(), narrow: solve() };
       });
       await ctx.close();
     }
@@ -106,14 +93,14 @@ async function test(browser) {
           const box = document.querySelector(".poster-box").getBoundingClientRect().width;
           const [a, b] = [...document.querySelectorAll(".poster span")].map((s) => { const r = document.createRange(); r.selectNodeContents(s); return r.getBoundingClientRect().width; });
           const wide = [...document.querySelectorAll("main *, header *, footer *")].filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1 && !el.closest(".frame__tabs") && getComputedStyle(el).position !== "absolute").map((el) => el.className || el.tagName).slice(0, 3);
-          return { over: document.documentElement.scrollWidth - window.innerWidth, box, a, b, wide };
+          const capped = parseFloat(getComputedStyle(document.querySelector(".poster")).fontSize) >= 7 * 16 - 0.5;
+          return { over: document.documentElement.scrollWidth - window.innerWidth, box, a, b, wide, capped };
         });
         const at = `${lang} ${key} ${width}`;
         ok(m.over <= 0, `${at}: the page is ${m.over}px wider than the screen`);
         ok(m.wide.length === 0, `${at}: parts reach past the screen: ${m.wide.join(", ")}`);
-        ok(Math.abs(m.a - m.b) / m.box < 0.012, `${at}: headline lines differ (${m.a.toFixed(1)} vs ${m.b.toFixed(1)})`);
         ok(Math.max(m.a, m.b) <= m.box + 0.5, `${at}: headline wider than its box (${Math.max(m.a, m.b).toFixed(1)} > ${m.box.toFixed(1)})`);
-        ok(Math.max(m.a, m.b) >= m.box * 0.97, `${at}: headline does not fill its box (${Math.max(m.a, m.b).toFixed(1)} of ${m.box.toFixed(1)})`);
+        ok(m.capped || Math.max(m.a, m.b) >= m.box * 0.97, `${at}: headline does not fill its box (${Math.max(m.a, m.b).toFixed(1)} of ${m.box.toFixed(1)})`);
         ok(errors.length === 0, `${at}: console errors: ${errors.join(" | ")}`);
         await ctx.close();
       }
@@ -291,7 +278,7 @@ async function og(browser) {
   const { ctx, page } = await open(browser, BASE, 1200, 630);
   await page.evaluate(() => {
     const h1 = document.querySelector(".poster").outerHTML, mark = document.querySelector(".mark").outerHTML;
-    document.body.innerHTML = `<div style="width:1200px;height:630px;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;background:#f1f5f3">
+    document.body.innerHTML = `<div style="width:1200px;height:630px;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;background:#fbf9f5">
       <div style="display:flex;justify-content:space-between;align-items:center">${mark}<span style="font-weight:600;font-size:26px">Shops, websites, marketing, programming</span></div>
       <div style="container-type:inline-size;width:1056px">${h1}</div>
       <div><span class="tag" style="font-size:34px">First version of your shop: CHF 0</span></div></div>`;

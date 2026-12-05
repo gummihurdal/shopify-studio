@@ -66,7 +66,7 @@ SHAPES = {
     "tote": '<path class="p-sc" d="M45 52V38a15 15 0 0 1 30 0v14"/><rect class="p-a" x="30" y="50" width="60" height="52" rx="3"/><rect class="p-b" x="49" y="66" width="22" height="22"/>',
     "beanie": '<circle class="p-c" cx="60" cy="24" r="8"/><path class="p-a" d="M29 78c0-31 13-48 31-48s31 17 31 48z"/><rect class="p-b" x="24" y="74" width="72" height="20" rx="5"/>',
 }
-TAG = '<svg class="mark__tag" viewBox="0 0 26 18" aria-hidden="true"><path class="mark__body" d="M0 9 8 0h18v18H8z"/><circle class="mark__hole" cx="9" cy="9" r="2.3"/></svg>'
+TAG = '<svg class="mark__tag" viewBox="0 0 28 28" aria-hidden="true"><circle class="mark__body" cx="14" cy="14" r="14"/><path class="mark__v" d="M8.6 8.5h2.7l2.7 8.4 2.7-8.4h2.7L15.5 19.5h-3z"/></svg>'
 LOCK = '<svg viewBox="0 0 12 14" width="10" height="12" aria-hidden="true"><path fill="currentColor" d="M3 6V4a3 3 0 0 1 6 0v2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm1.5 0h3V4a1.5 1.5 0 0 0-3 0z"/></svg>'
 
 
@@ -155,9 +155,10 @@ def head(lang: str, path: str, title: str, desc: str, alternates: dict[str, str]
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{BASE}{path}">
-{og}<meta name="theme-color" content="#f1f5f3">
+{og}<meta name="theme-color" content="#fbf9f5">
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{r}assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/site.css?v={ver('site.css')}">
 <script>document.documentElement.className = "js";</script>
 </head>
@@ -178,13 +179,13 @@ def top(lang: str, path: str, alternates: dict[str, str], current: str = "", bri
     lang_link = f'<a href="{other_url}" lang="{other}" hreflang="{other}">{e(c["other_label"])}</a>'
     cta = "#brief" if brief else home + "#brief"
     return f"""<a class="skip" href="#main">{e(c['skip'])}</a>
-<header class="top wrap">
+<header class="top-bar"><div class="top wrap">
 <a class="mark" href="{home}">{TAG}<span>{e(SITE['brand'])}</span></a>
 <nav class="top__nav" aria-label="{e(c['nav_label'])}">{parts}</nav>
 <details class="menu"><summary>{e(c['menu'])}</summary><nav class="menu__panel" aria-label="{e(c['menu'])}"><div class="menu__parts">{parts}</div><div class="menu__more">{more}{lang_link}</div></nav></details>
 <a class="top__lang" href="{other_url}" lang="{other}" hreflang="{other}">{e(c['other_label'])}</a>
 <a class="btn btn--small" id="top-cta" href="{cta}">{e(c['cta'])}</a>
-</header>
+</div></header>
 """
 
 
@@ -591,12 +592,12 @@ def home(lang: str) -> str:
     sv = c["services"]
     index = "".join(f'<li><a href="#part-{p["id"]}">{e(p["name"])}</a></li>' for p in c["parts"])
     blocks = ""
-    for p in c["parts"]:
+    for i, p in enumerate(c["parts"], 1):
         url = r + part_path(lang, p)
         more = sv["all"].replace("{n}", str(part_count(p))).replace("{part}", p["name"])
-        blocks += (f'<div class="part" id="part-{p["id"]}"><h3 class="part__h"><a href="{url}">{e(p["name"])}</a></h3><p class="part__lead">{e(p["lead"])}</p>'
+        blocks += (f'<div class="part" id="part-{p["id"]}"><span class="part__no">{i:02d}</span><h3 class="part__h"><a href="{url}">{e(p["name"])}</a></h3><p class="part__lead">{e(p["lead"])}</p>'
                    f'{rows(p["home"], lang)}<p class="part__more"><a class="link" href="{url}">{e(more)}</a></p></div>')
-    services = (f'<section class="sec wrap" id="services">\n<div class="sec__head"><h2>{e(sv["h"])}</h2><p class="lead">{e(sv["lead"])}</p>'
+    services = (f'<section class="sec sec--wide sec--cards wrap" id="services">\n<div class="sec__head"><h2>{e(sv["h"])}</h2><p class="lead">{e(sv["lead"])}</p>'
                 f'<nav class="index" aria-label="{e(sv["index_label"])}"><ul>{index}</ul></nav></div>\n'
                 f'<div class="sec__body">{blocks}<p class="fine">{e(sv["note"])}</p></div>\n</section>\n')
 
@@ -709,7 +710,7 @@ def not_found() -> str:
 <link rel="stylesheet" href="{BASE_PATH}assets/site.css?v={ver('site.css')}">
 </head>
 <body>
-<header class="top wrap"><a class="mark" href="{BASE_PATH}">{TAG}<span>{e(SITE['brand'])}</span></a></header>
+<header class="top-bar"><div class="top wrap"><a class="mark" href="{BASE_PATH}">{TAG}<span>{e(SITE['brand'])}</span></a></div></header>
 <main id="main" class="wrap prose">
 <h1>{e(en['text'])}</h1>
 <p><a class="link" href="{BASE_PATH}">{e(en['link'])}</a></p>
@@ -725,7 +726,7 @@ def not_found() -> str:
 def weight_kb(doc: str) -> int:
     """What the first view of a page transfers, pictures aside: page, stylesheet, script (compressed) and the typeface."""
     parts = [gzip.compress(doc.encode("utf-8")), gzip.compress((SRC / "site.css").read_bytes()), gzip.compress((SRC / "site.js").read_bytes())]
-    return math.ceil((sum(len(p) for p in parts) + (SRC / "fonts" / "archivo-var.woff2").stat().st_size) / 1024)
+    return math.ceil((sum(len(p) for p in parts) + sum(f.stat().st_size for f in (SRC / "fonts").glob("*.woff2"))) / 1024)
 
 
 def write(path: str, text: str) -> None:
