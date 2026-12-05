@@ -1,0 +1,175 @@
+{
+  "lang": "en",
+  "title": "Vorab: Shopify shops from Zürich. See yours before you pay.",
+  "description": "Vorab builds and improves Shopify shops. You get a working first version of your shop within two working days and pay only if you want to go on.",
+  "skip": "Skip to the content",
+  "nav": [["services", "Services"], ["how", "How it works"], ["work", "Work"], ["questions", "Questions"]],
+  "nav_label": "Sections",
+  "cta": "Start a brief",
+  "other_label": "Deutsch",
+  "hero": {
+    "l1": "Your shop first.",
+    "l2": "The invoice later.",
+    "sub": "Vorab is a Shopify studio in Zürich. Tell us what you sell and you get a working first version of your shop within two working days. You pay only if you want to go on."
+  },
+  "sketch": {
+    "h": "Sketch your shop",
+    "name_label": "Brand name",
+    "name_ph": "Type your brand name",
+    "noname": "Your brand",
+    "cat_label": "What you sell",
+    "look_label": "Look",
+    "addr": "Private preview link",
+    "nav": ["Shop", "About", "Cart 0"],
+    "btn": "Shop the range",
+    "caption": "A sketch, drawn in your browser as you type. Nothing you enter here is sent anywhere. The real first version is built in Shopify, with your products and your words.",
+    "cta": "Turn this into my brief",
+    "aria": "Sketch of a shop called {name} that sells {cat}, in the {look} look",
+    "cats": [
+      {"id": "coffee", "label": "Coffee", "h": "Roasted on Monday. With you by Thursday.",
+       "items": [["House espresso", 16, "bag"], ["Filter roast", 18, "bag2"], ["Storage tin", 24, "tin"]]},
+      {"id": "skincare", "label": "Skincare", "h": "Skin care with nothing to hide.",
+       "items": [["Day cream", 38, "jar"], ["Cleansing oil", 29, "bottle"], ["Hand balm", 19, "tube"]]},
+      {"id": "ceramics", "label": "Ceramics", "h": "Made by hand, one piece at a time.",
+       "items": [["Stoneware mug", 32, "mug"], ["Small vase", 45, "vase"], ["Serving bowl", 58, "bowl"]]},
+      {"id": "clothing", "label": "Clothing", "h": "Basics that outlast the trend.",
+       "items": [["Heavy tee", 49, "tee"], ["Canvas tote", 35, "tote"], ["Wool beanie", 39, "beanie"]]}
+    ],
+    "looks": [["natural", "Natural"], ["bold", "Bold"], ["night", "Night"]]
+  },
+  "services": {
+    "h": "What we do, and what it costs",
+    "lead": "Everything a Shopify shop needs, with prices you can read before you ask.",
+    "groups": [
+      {"h": "Building and improving", "rows": [
+        {"name": "First version of your shop", "free": true, "price": "CHF 0",
+         "text": "A working Shopify shop with your name, your look and a handful of your products, on a private link. Within two working days of your brief."},
+        {"name": "New Shopify shop", "price": "from {chf:new_shop}",
+         "text": "The first version, finished: all products, texts, payment, shipping, the pages for terms and returns, the phone layout, your domain. Ready to take orders."},
+        {"name": "Your design, built exactly", "price": "from {chf:design_build}",
+         "text": "You have a finished design, from Figma or from a design office. We build it in Shopify as drawn, with sections your team can edit without us."},
+        {"name": "Landing pages", "price": "from {chf:landing}",
+         "text": "One page for one campaign, inside your shop or standing alone. Built to load fast and to be measured."},
+        {"name": "Changes to a live shop", "price": "Fixed quote per job",
+         "text": "New sections, changes to the design, apps set up properly, product pages that explain better. Always on a copy first, live only after your yes."},
+        {"name": "More sales from the visitors you have", "price": "from {chf:more_sales}",
+         "text": "We find where buyers leave: product page, cart, checkout, phone. Then we change one thing at a time and measure it."},
+        {"name": "Care plan", "price": "{chf:care_month} a month",
+         "text": "Small changes, updates and a one-page report every month, in plain words. Cancel any month."}
+      ]},
+      {"h": "The work around the shop", "rows": [
+        {"name": "Shop check", "free": true, "price": "CHF 0",
+         "text": "Send us your shop’s address. Within two working days you get a written check: speed, phone layout, the path to checkout, and the three changes we would make first."},
+        {"name": "Moving to Shopify", "price": "from {chf:move}",
+         "text": "From WooCommerce, Wix, Squarespace or a home-made shop: products, customers and the old links, so search engines find the new pages."},
+        {"name": "Catalogue work", "price": "from {chf:catalogue}",
+         "text": "Hundreds of products imported, cleaned up and sorted: variants, pictures, filters, collections."},
+        {"name": "Texts and translations", "price": "from {chf:texts}",
+         "text": "Product and shop texts in German, English, French and Italian, written for buyers and for search engines."},
+        {"name": "The parts behind the shop", "price": "Fixed quote per job",
+         "text": "Exports of orders and stock, figures for your bookkeeping, warnings when stock runs low, reports by email. Less copying by hand."}
+      ]}
+    ],
+    "note": "Prices in Swiss francs. Every job starts with a fixed quote, so the invoice never surprises you."
+  },
+  "how": {
+    "h": "From brief to open shop",
+    "lead": "Five steps. The first three cost you nothing.",
+    "free_until": "Free up to here",
+    "steps": [
+      {"free": true, "h": "You send a brief", "text": "Ten minutes: what you sell, who buys it, shops you like."},
+      {"free": true, "h": "First version in two working days", "text": "A real Shopify shop on a private link. Open it on your phone, click through, show it to someone."},
+      {"free": true, "h": "You decide", "text": "Go on, change direction, or stop. If you stop, you owe nothing and we delete the shop."},
+      {"free": false, "h": "We finish it", "text": "Your products, texts, payment, shipping, the pages for terms and returns. You see every change on a copy before it goes live."},
+      {"free": false, "h": "Live, then measured", "text": "After 30 days you get one page: what sold, where buyers left, and what we would change next."}
+    ]
+  },
+  "work": {
+    "h": "What we can show you",
+    "main_text": "Plush bears that come in pairs, sold by pre-order. From the idea to an open shop with three products, early-bird prices and a working checkout in one afternoon.",
+    "main_link": "Visit {host}",
+    "alt_desktop": "Home page of the Bearly Straight shop on a desktop screen: a dark purple page with the headline “Some bears come in pairs” above a picture of two plush bears hugging.",
+    "alt_phone": "The same shop on a phone.",
+    "notes": [
+      {"h": "This page", "text": "No page builder and no template. Text, layout, script and typeface together weigh {kb} KB. No cookies, no tracking."},
+      {"h": "Your sketch", "text": "The third example is the one you made at the top of this page.", "link": "Back to my sketch", "href": "#sketch"}
+    ],
+    "new": "Vorab is new. That is why the first version is free: we would rather prove it on your shop than point at other people’s logos."
+  },
+  "who": {
+    "h": "Who does the work",
+    "text": [
+      "One person leads your project from the first message to the launch and signs off every change.",
+      "Much of the building is done with AI tools, under that person’s eye. That is where the speed comes from, and why the first version can be free.",
+      "Nothing goes live unchecked, and nothing goes live without your yes."
+    ]
+  },
+  "faq": {
+    "h": "Questions people ask first",
+    "items": [
+      ["What is the catch with the free first version?", "There is none. It costs us hours, not weeks, so we can show before we charge. If you go on, the price for the finished shop applies. If you stop, you owe nothing."],
+      ["Who owns the shop?", "You do. It is built in a Shopify account that is yours or is handed over to you, and you get a short guide to changing texts, pictures and products yourself."],
+      ["What does Shopify itself cost?", "Shopify charges its own monthly fee, and its payment service keeps a share of each sale. You pay both to Shopify directly. We tell you which plan fits before you sign up."],
+      ["I already have a shop. Can you work in it?", "Yes. We work on a copy of your design, you look at the result on a private link, and it goes live only after your yes. If you want to see how we think, start with the free shop check."],
+      ["I have my own design.", "Good. Send it to us. We build it as drawn, and we say early where a drawn idea would slow the shop down."],
+      ["Which languages and countries?", "Shops in German, English, French and Italian, with prices in francs, euros or other currencies through Shopify’s own tools."],
+      ["What do you not do?", "Photo shoots, paid advertising, legal advice, and shops on systems other than Shopify. We set up the pages for terms, shipping and returns from Shopify’s templates or your own texts. And we can move you from another system to Shopify."]
+    ]
+  },
+  "brief": {
+    "h": "Start with a brief",
+    "lead": "Ten minutes now, a first version of your shop in two working days.",
+    "points": ["We answer within one working day.", "The first version costs nothing.", "A call if you would like one, never a must."],
+    "brand": "Brand or working name",
+    "sells": "What you sell",
+    "site": "Your shop or website, if you have one",
+    "want": "What you would like",
+    "want_options": [["first", "A first version of a new shop"], ["check", "A check of my shop"], ["landing", "A landing page"], ["other", "Something else"]],
+    "email": "Your email address",
+    "notes": "Anything else we should know",
+    "submit": "Send the brief",
+    "privacy": "The form opens your own mail program. Nothing is sent until you send that email.",
+    "sent": "Your mail program has opened with the brief. Send it and we answer within one working day.",
+    "nomail": "This preview has no contact address yet, so nothing was sent. Your brief is copied and you can paste it anywhere.",
+    "copy": "Copy the brief",
+    "copied": "Copied",
+    "subject": "Brief for Vorab: {brand}",
+    "mail": {"brand": "Brand", "sells": "Sells", "site": "Shop or website", "want": "Would like", "sketch": "Sketch", "email": "Reply to", "notes": "Notes"}
+  },
+  "footer": {
+    "line": "Vorab, Shopify studio, Zürich",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "claim": "This page sets no cookies and tracks nobody.",
+    "tm": "Shopify is a trademark of Shopify Inc. Vorab is an independent studio and not part of Shopify."
+  },
+  "legal": {
+    "back": "Back to the home page",
+    "pending": "The studio’s company details are added here before the launch.",
+    "imprint": {
+      "slug": "imprint/",
+      "title": "Imprint",
+      "responsible": "Responsible for this website",
+      "contact": "Contact",
+      "sections": [
+        ["Prices", "The prices on this website are in Swiss francs and are not a binding offer. Every job starts with a written quote."],
+        ["Trademarks", "Shopify is a trademark of Shopify Inc. Vorab is an independent studio and not part of Shopify. Other names and logos shown on this website belong to their owners."],
+        ["Liability", "We check the content of this website with care. We cannot guarantee that it is complete and current at every moment. Links to other websites were checked when they were set; their operators are responsible for what those sites contain."]
+      ]
+    },
+    "privacy": {
+      "slug": "privacy/",
+      "title": "Privacy",
+      "responsible": "Who is responsible",
+      "sections": [
+        ["What this website collects", "Nothing by itself. This website sets no cookies, runs no visitor statistics and loads nothing from other companies’ servers: typeface, pictures and scripts come from the same address as the page."],
+        ["Hosting", "The website is hosted on GitHub Pages, a service of GitHub, Inc. in the United States. Like every web host, GitHub processes the IP address of each visitor to deliver the page and keeps server logs for security. GitHub’s privacy statement explains what it does with them: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"],
+        ["The shop sketch", "The sketch at the top of the home page runs entirely in your browser. What you type into it is not sent anywhere."],
+        ["The brief", "The brief form opens your own mail program with the text you entered. Nothing is sent until you send that email. We use what you write to answer you and to prepare a quote, and we delete it when it is no longer needed for that."],
+        ["Your rights", "You can ask what we hold about you, have it corrected or deleted, and object to its use. Write to the contact address in the imprint. Swiss data protection law applies, and the European Union’s data protection regulation where it is applicable."],
+        ["Changes", "Last changed on {updated}."]
+      ]
+    }
+  },
+  "notfound": {"title": "Page not found", "text": "This page does not exist.", "link": "Go to the home page"}
+}

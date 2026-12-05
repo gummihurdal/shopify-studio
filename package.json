@@ -1,0 +1,13 @@
+{
+  "name": "shopify-studio-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build.py",
+    "serve": "python3 -m http.server 4321 --bind 127.0.0.1 --directory docs",
+    "test": "node tools/check.mjs test"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  }
+}

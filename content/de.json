@@ -1,0 +1,175 @@
+{
+  "lang": "de",
+  "title": "Vorab: Shopify-Shops aus Zürich. Erst sehen, dann zahlen.",
+  "description": "Vorab baut und verbessert Shopify-Shops. Du bekommst innerhalb von zwei Arbeitstagen eine funktionierende erste Version deines Shops und zahlst nur, wenn du weitermachen willst.",
+  "skip": "Zum Inhalt springen",
+  "nav": [["services", "Leistungen"], ["how", "Ablauf"], ["work", "Arbeiten"], ["questions", "Fragen"]],
+  "nav_label": "Abschnitte",
+  "cta": "Briefing starten",
+  "other_label": "English",
+  "hero": {
+    "l1": "Erst der Shop.",
+    "l2": "Dann die Rechnung.",
+    "sub": "Vorab ist ein Shopify-Studio in Zürich. Sag uns, was du verkaufst, und du bekommst innerhalb von zwei Arbeitstagen eine funktionierende erste Version deines Shops. Du zahlst nur, wenn du weitermachen willst."
+  },
+  "sketch": {
+    "h": "Skizziere deinen Shop",
+    "name_label": "Markenname",
+    "name_ph": "Tippe deinen Markennamen",
+    "noname": "Deine Marke",
+    "cat_label": "Was du verkaufst",
+    "look_label": "Stil",
+    "addr": "Privater Vorschau-Link",
+    "nav": ["Shop", "Über uns", "Warenkorb 0"],
+    "btn": "Zum Sortiment",
+    "caption": "Eine Skizze, in deinem Browser gezeichnet, während du tippst. Nichts, was du hier eingibst, wird irgendwohin geschickt. Die echte erste Version entsteht in Shopify, mit deinen Produkten und deinen Worten.",
+    "cta": "Daraus mein Briefing machen",
+    "aria": "Skizze eines Shops namens {name}, der {cat} verkauft, im Stil {look}",
+    "cats": [
+      {"id": "coffee", "label": "Kaffee", "h": "Am Montag geröstet. Am Donnerstag bei dir.",
+       "items": [["Hausespresso", 16, "bag"], ["Filterröstung", 18, "bag2"], ["Vorratsdose", 24, "tin"]]},
+      {"id": "skincare", "label": "Hautpflege", "h": "Hautpflege, die nichts versteckt.",
+       "items": [["Tagescreme", 38, "jar"], ["Reinigungsöl", 29, "bottle"], ["Handbalsam", 19, "tube"]]},
+      {"id": "ceramics", "label": "Keramik", "h": "Von Hand gemacht. Stück für Stück.",
+       "items": [["Steinzeugtasse", 32, "mug"], ["Kleine Vase", 45, "vase"], ["Servierschale", 58, "bowl"]]},
+      {"id": "clothing", "label": "Kleidung", "h": "Basics, die den Trend überleben.",
+       "items": [["Schweres T-Shirt", 49, "tee"], ["Canvas-Tasche", 35, "tote"], ["Wollmütze", 39, "beanie"]]}
+    ],
+    "looks": [["natural", "Natürlich"], ["bold", "Kräftig"], ["night", "Nacht"]]
+  },
+  "services": {
+    "h": "Was wir machen und was es kostet",
+    "lead": "Alles, was ein Shopify-Shop braucht, mit Preisen, die du lesen kannst, bevor du fragst.",
+    "groups": [
+      {"h": "Bauen und verbessern", "rows": [
+        {"name": "Erste Version deines Shops", "free": true, "price": "CHF 0",
+         "text": "Ein funktionierender Shopify-Shop mit deinem Namen, deinem Stil und einigen deiner Produkte, auf einem privaten Link. Innerhalb von zwei Arbeitstagen nach deinem Briefing."},
+        {"name": "Neuer Shopify-Shop", "price": "ab {chf:new_shop}",
+         "text": "Die erste Version, fertig gebaut: alle Produkte, Texte, Zahlung, Versand, die Seiten für AGB und Rückgabe, die Handy-Ansicht, deine Domain. Bereit für Bestellungen."},
+        {"name": "Dein Design, exakt gebaut", "price": "ab {chf:design_build}",
+         "text": "Du hast ein fertiges Design, aus Figma oder aus einem Designbüro. Wir bauen es in Shopify so, wie es gezeichnet ist, mit Bereichen, die dein Team ohne uns bearbeiten kann."},
+        {"name": "Landingpages", "price": "ab {chf:landing}",
+         "text": "Eine Seite für eine Kampagne, in deinem Shop oder für sich allein. Gebaut, um schnell zu laden und gemessen zu werden."},
+        {"name": "Änderungen am laufenden Shop", "price": "Fixpreis pro Auftrag",
+         "text": "Neue Bereiche, Änderungen am Design, sauber eingerichtete Apps, Produktseiten, die besser erklären. Immer zuerst auf einer Kopie, live erst nach deinem Ja."},
+        {"name": "Mehr Umsatz aus den Besuchern, die du hast", "price": "ab {chf:more_sales}",
+         "text": "Wir finden, wo Käufer aussteigen: Produktseite, Warenkorb, Kasse, Handy. Dann ändern wir eine Sache nach der anderen und messen sie."},
+        {"name": "Betreuung", "price": "{chf:care_month} pro Monat",
+         "text": "Kleine Änderungen, Updates und jeden Monat ein einseitiger Bericht in klaren Worten. Monatlich kündbar."}
+      ]},
+      {"h": "Die Arbeit rund um den Shop", "rows": [
+        {"name": "Shop-Check", "free": true, "price": "CHF 0",
+         "text": "Schick uns die Adresse deines Shops. Innerhalb von zwei Arbeitstagen bekommst du einen schriftlichen Check: Tempo, Handy-Ansicht, der Weg zur Kasse und die drei Änderungen, die wir zuerst machen würden."},
+        {"name": "Umzug zu Shopify", "price": "ab {chf:move}",
+         "text": "Von WooCommerce, Wix, Squarespace oder einem selbst gebauten Shop: Produkte, Kunden und die alten Links, damit Suchmaschinen die neuen Seiten finden."},
+        {"name": "Arbeit am Sortiment", "price": "ab {chf:catalogue}",
+         "text": "Hunderte Produkte importiert, bereinigt und geordnet: Varianten, Bilder, Filter, Kategorien."},
+        {"name": "Texte und Übersetzungen", "price": "ab {chf:texts}",
+         "text": "Produkt- und Shoptexte auf Deutsch, Englisch, Französisch und Italienisch, geschrieben für Käufer und für Suchmaschinen."},
+        {"name": "Was hinter dem Shop läuft", "price": "Fixpreis pro Auftrag",
+         "text": "Exporte von Bestellungen und Lager, Zahlen für deine Buchhaltung, Warnungen bei knappem Bestand, Berichte per E-Mail. Weniger Abtippen von Hand."}
+      ]}
+    ],
+    "note": "Preise in Schweizer Franken. Jeder Auftrag beginnt mit einem Fixpreis, damit dich die Rechnung nie überrascht."
+  },
+  "how": {
+    "h": "Vom Briefing zum offenen Shop",
+    "lead": "Fünf Schritte. Die ersten drei kosten dich nichts.",
+    "free_until": "Bis hier kostenlos",
+    "steps": [
+      {"free": true, "h": "Du schickst ein Briefing", "text": "Zehn Minuten: was du verkaufst, wer es kauft, Shops, die dir gefallen."},
+      {"free": true, "h": "Erste Version in zwei Arbeitstagen", "text": "Ein echter Shopify-Shop auf einem privaten Link. Öffne ihn auf dem Handy, klick dich durch, zeig ihn jemandem."},
+      {"free": true, "h": "Du entscheidest", "text": "Weitermachen, Richtung ändern oder aufhören. Wenn du aufhörst, schuldest du nichts und wir löschen den Shop."},
+      {"free": false, "h": "Wir bauen fertig", "text": "Deine Produkte, Texte, Zahlung, Versand, die Seiten für AGB und Rückgabe. Jede Änderung siehst du auf einer Kopie, bevor sie live geht."},
+      {"free": false, "h": "Live, dann gemessen", "text": "Nach 30 Tagen bekommst du eine Seite: was verkauft wurde, wo Käufer ausgestiegen sind und was wir als Nächstes ändern würden."}
+    ]
+  },
+  "work": {
+    "h": "Was wir dir zeigen können",
+    "main_text": "Plüschbären im Paar, verkauft per Vorbestellung. Von der Idee zum offenen Shop mit drei Produkten, Frühbucherpreisen und funktionierender Kasse an einem Nachmittag.",
+    "main_link": "{host} ansehen",
+    "alt_desktop": "Startseite des Shops Bearly Straight auf einem Desktop-Bildschirm: eine dunkelviolette Seite mit der Überschrift «Some bears come in pairs» über einem Bild von zwei Plüschbären, die sich umarmen.",
+    "alt_phone": "Derselbe Shop auf einem Handy.",
+    "notes": [
+      {"h": "Diese Seite", "text": "Kein Baukasten und keine Vorlage. Text, Layout, Skript und Schrift wiegen zusammen {kb} KB. Keine Cookies, kein Tracking."},
+      {"h": "Deine Skizze", "text": "Das dritte Beispiel hast du oben auf dieser Seite selbst gemacht.", "link": "Zurück zu meiner Skizze", "href": "#sketch"}
+    ],
+    "new": "Vorab ist neu. Darum ist die erste Version kostenlos: Wir beweisen es lieber an deinem Shop, als auf fremde Logos zu zeigen."
+  },
+  "who": {
+    "h": "Wer die Arbeit macht",
+    "text": [
+      "Eine Person führt dein Projekt von der ersten Nachricht bis zum Start und gibt jede Änderung frei.",
+      "Ein grosser Teil des Bauens geschieht mit KI-Werkzeugen, unter den Augen dieser Person. Daher kommt das Tempo, und darum kann die erste Version kostenlos sein.",
+      "Nichts geht ungeprüft live, und nichts geht live ohne dein Ja."
+    ]
+  },
+  "faq": {
+    "h": "Fragen, die zuerst kommen",
+    "items": [
+      ["Wo ist der Haken bei der kostenlosen ersten Version?", "Es gibt keinen. Sie kostet uns Stunden, nicht Wochen, darum können wir zeigen, bevor wir verrechnen. Wenn du weitermachst, gilt der Preis für den fertigen Shop. Wenn du aufhörst, schuldest du nichts."],
+      ["Wem gehört der Shop?", "Dir. Er wird in einem Shopify-Konto gebaut, das dir gehört oder dir übergeben wird. Dazu bekommst du eine kurze Anleitung, wie du Texte, Bilder und Produkte selbst änderst."],
+      ["Was kostet Shopify selbst?", "Shopify verlangt eine eigene Monatsgebühr, und sein Zahlungsdienst behält einen Anteil an jedem Verkauf. Beides zahlst du direkt an Shopify. Welcher Tarif passt, sagen wir dir, bevor du dich anmeldest."],
+      ["Ich habe schon einen Shop. Könnt ihr darin arbeiten?", "Ja. Wir arbeiten auf einer Kopie deines Designs, du siehst das Ergebnis auf einem privaten Link, und live geht es erst nach deinem Ja. Wenn du sehen willst, wie wir denken, beginn mit dem kostenlosen Shop-Check."],
+      ["Ich habe ein eigenes Design.", "Gut. Schick es uns. Wir bauen es so, wie es gezeichnet ist, und sagen früh, wo eine gezeichnete Idee den Shop langsamer machen würde."],
+      ["Welche Sprachen und Länder?", "Shops auf Deutsch, Englisch, Französisch und Italienisch, mit Preisen in Franken, Euro oder anderen Währungen über Shopifys eigene Werkzeuge."],
+      ["Was macht ihr nicht?", "Fotoshootings, bezahlte Werbung, Rechtsberatung und Shops auf anderen Systemen als Shopify. Die Seiten für AGB, Versand und Rückgabe richten wir mit Shopifys Vorlagen oder deinen Texten ein. Und von einem anderen System zu Shopify ziehen wir dich um."]
+    ]
+  },
+  "brief": {
+    "h": "Starte mit einem Briefing",
+    "lead": "Zehn Minuten jetzt, eine erste Version deines Shops in zwei Arbeitstagen.",
+    "points": ["Wir antworten innerhalb eines Arbeitstags.", "Die erste Version kostet nichts.", "Ein Gespräch, wenn du eines möchtest, nie ein Muss."],
+    "brand": "Marke oder Arbeitstitel",
+    "sells": "Was du verkaufst",
+    "site": "Dein Shop oder deine Website, falls vorhanden",
+    "want": "Was du möchtest",
+    "want_options": [["first", "Eine erste Version für einen neuen Shop"], ["check", "Einen Check meines Shops"], ["landing", "Eine Landingpage"], ["other", "Etwas anderes"]],
+    "email": "Deine E-Mail-Adresse",
+    "notes": "Was wir sonst wissen sollten",
+    "submit": "Briefing senden",
+    "privacy": "Das Formular öffnet dein eigenes Mailprogramm. Es wird nichts gesendet, bevor du diese E-Mail abschickst.",
+    "sent": "Dein Mailprogramm hat sich mit dem Briefing geöffnet. Schick es ab, wir antworten innerhalb eines Arbeitstags.",
+    "nomail": "Diese Vorschau hat noch keine Kontaktadresse, darum wurde nichts gesendet. Dein Briefing ist kopiert, du kannst es überall einfügen.",
+    "copy": "Briefing kopieren",
+    "copied": "Kopiert",
+    "subject": "Briefing für Vorab: {brand}",
+    "mail": {"brand": "Marke", "sells": "Verkauft", "site": "Shop oder Website", "want": "Möchte", "sketch": "Skizze", "email": "Antwort an", "notes": "Notizen"}
+  },
+  "footer": {
+    "line": "Vorab, Shopify-Studio, Zürich",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "claim": "Diese Seite setzt keine Cookies und verfolgt niemanden.",
+    "tm": "Shopify ist eine Marke von Shopify Inc. Vorab ist ein unabhängiges Studio und gehört nicht zu Shopify."
+  },
+  "legal": {
+    "back": "Zurück zur Startseite",
+    "pending": "Die Firmenangaben des Studios werden hier vor dem Start ergänzt.",
+    "imprint": {
+      "slug": "impressum/",
+      "title": "Impressum",
+      "responsible": "Verantwortlich für diese Website",
+      "contact": "Kontakt",
+      "sections": [
+        ["Preise", "Die Preise auf dieser Website sind in Schweizer Franken und kein verbindliches Angebot. Jeder Auftrag beginnt mit einer schriftlichen Offerte."],
+        ["Marken", "Shopify ist eine Marke von Shopify Inc. Vorab ist ein unabhängiges Studio und gehört nicht zu Shopify. Andere Namen und Logos auf dieser Website gehören ihren Inhabern."],
+        ["Haftung", "Wir prüfen die Inhalte dieser Website sorgfältig. Wir können nicht garantieren, dass sie jederzeit vollständig und aktuell sind. Links auf andere Websites wurden beim Setzen geprüft; für deren Inhalte sind ihre Betreiber verantwortlich."]
+      ]
+    },
+    "privacy": {
+      "slug": "datenschutz/",
+      "title": "Datenschutz",
+      "responsible": "Wer verantwortlich ist",
+      "sections": [
+        ["Was diese Website erhebt", "Von sich aus nichts. Diese Website setzt keine Cookies, führt keine Besucherstatistik und lädt nichts von Servern anderer Firmen: Schrift, Bilder und Skripte kommen von derselben Adresse wie die Seite."],
+        ["Hosting", "Die Website liegt bei GitHub Pages, einem Dienst der GitHub, Inc. in den USA. Wie jeder Webhoster verarbeitet GitHub die IP-Adresse jedes Besuchers, um die Seite auszuliefern, und führt Serverprotokolle zur Sicherheit. Was GitHub damit macht, steht in seiner Datenschutzerklärung: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"],
+        ["Die Shop-Skizze", "Die Skizze oben auf der Startseite läuft vollständig in deinem Browser. Was du dort eintippst, wird nirgendwohin geschickt."],
+        ["Das Briefing", "Das Briefing-Formular öffnet dein eigenes Mailprogramm mit dem Text, den du eingegeben hast. Es wird nichts gesendet, bevor du diese E-Mail abschickst. Wir verwenden deine Angaben, um dir zu antworten und eine Offerte zu erstellen, und löschen sie, wenn sie dafür nicht mehr gebraucht werden."],
+        ["Deine Rechte", "Du kannst Auskunft verlangen, welche Daten wir über dich haben, sie berichtigen oder löschen lassen und ihrer Verwendung widersprechen. Schreib an die Kontaktadresse im Impressum. Es gilt das Schweizer Datenschutzgesetz und, wo sie anwendbar ist, die Datenschutz-Grundverordnung der EU."],
+        ["Änderungen", "Zuletzt geändert am {updated}."]
+      ]
+    }
+  },
+  "notfound": {"title": "Seite nicht gefunden", "text": "Diese Seite gibt es nicht.", "link": "Zur Startseite"}
+}

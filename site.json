@@ -1,0 +1,32 @@
+{
+  "brand": "Vorab",
+  "city": "Zürich",
+  "launch": false,
+  "base_url": "https://gummihurdal.github.io/shopify-studio/",
+  "contact_email": "",
+  "legal": {
+    "name": "",
+    "street": "",
+    "postcode_city": "",
+    "country_en": "Switzerland",
+    "country_de": "Schweiz",
+    "register": ""
+  },
+  "prices": {
+    "new_shop": 2900,
+    "design_build": 4900,
+    "landing": 690,
+    "more_sales": 900,
+    "care_month": 290,
+    "move": 1900,
+    "catalogue": 490,
+    "texts": 290
+  },
+  "work": {
+    "name": "Bearly Straight",
+    "url": "https://bearlystraight.net/",
+    "host": "bearlystraight.net"
+  },
+  "sketch": {"cat": "coffee", "look": "bold"},
+  "updated": "2026-12-05"
+}
