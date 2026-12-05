@@ -356,6 +356,9 @@ def main() -> None:
     page("start/", f"Start your brief — {BRAND}", "Tell us what you sell. A fixed price within one working day.", "start", start_page())
     (OUT / "404.html").write_text(head(f"Page not found — {BRAND}", "This page does not exist.", "404.html") + header("") + not_found() + footer(), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
+    host = urlparse(BASE).hostname or ""
+    if not host.endswith("github.io"):
+        (OUT / "CNAME").write_text(host + "\n")  # GitHub Pages custom domain
     shutil.copytree(SRC / "fonts", OUT / "assets" / "fonts")
     shutil.copytree(SRC / "work", OUT / "assets" / "work")
     for f in ["favicon.svg", "og.png", "site.js"]:

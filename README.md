@@ -1,7 +1,7 @@
 # Vorab studio website
 
 Plain static pages, built by `build.py` into `docs/` and served by GitHub Pages
-(https://gummihurdal.github.io/shopify-studio/).
+(https://kontorstudio.eu/, DNS at Cloudflare, domain at INWX).
 
 **Design:** an exact copy of the Lovable design (project 3e7808fd-4146-4e2d-98d3-b7b46ad245c0,
 2026-12-05): the same pages (home, services, one page per service, how it works, start) with the
