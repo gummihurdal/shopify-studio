@@ -1,111 +1,89 @@
 {
-  "brand": "Vorab",
-  "city": "Zürich",
-  "launch": false,
-  "base_url": "https://gummihurdal.github.io/shopify-studio/",
-  "contact_email": "",
-  "legal": {
-    "name": "",
-    "street": "",
-    "postcode_city": "",
-    "country_en": "Switzerland",
-    "country_de": "Schweiz",
-    "register": ""
+ "brand": "Vorab",
+ "city": "Zürich",
+ "launch": false,
+ "base_url": "https://gummihurdal.github.io/shopify-studio/",
+ "contact_email": "",
+ "updated": "2026-12-05",
+ "services": [
+  {
+   "slug": "shops-and-websites",
+   "no": "01",
+   "name": "Shops & websites",
+   "tagline": "Designed, built and handed over so you can run it yourself.",
+   "intro": "From a landing page to a complete Shopify store that takes orders.",
+   "from": "CHF 1,000",
+   "offers": [
+    {"title": "Landing page", "text": "One page built to turn visitors into buyers, in Shopify or Webflow: tracking in place, fast on every phone. Usually one to two weeks.", "price": "from CHF 1,000"},
+    {"title": "New Shopify shop", "text": "All products, texts, payment, shipping, legal pages, the phone layout and your domain. Ready to take orders.", "price": "from CHF 5,000"},
+    {"title": "Your design, built in Shopify", "text": "Your Figma design built to the pixel, with sections you edit yourself, clean code and a handover document.", "price": "CHF 8,000–15,000"},
+    {"title": "Theme changes & care", "text": "New sections, layout changes, app setup and better product pages, basket and menu. Billed by task, once a month.", "price": "By task"}
+   ]
   },
-  "prices": {
-    "shop_first": [0, "free"],
-    "shop_new": [2900, "from"],
-    "web_webflow": [2400, "from"],
-    "web_hand": [1900, "from"],
-    "design_build": [4900, "from"],
-    "landing": [690, "from"],
-    "brand_kit": [900, "from"],
-    "changes": [null, "quote"],
-    "move": [1900, "from"],
-    "catalogue": [490, "from"],
-    "texts": [290, "from"],
-    "abroad": [900, "from"],
-    "speed": [690, "from"],
-    "access": [690, "from"],
-    "mkt_plan": [0, "free"],
-    "mkt_kit": [490, "fix"],
-    "mkt_templates": [490, "from"],
-    "mkt_measure": [690, "from"],
-    "mkt_search": [690, "from"],
-    "mkt_feeds": [690, "from"],
-    "mkt_articles": [190, "each"],
-    "mkt_ads_setup": [890, "from"],
-    "mkt_creatives": [290, "from"],
-    "mkt_email": [690, "from"],
-    "mkt_newsletter": [190, "each"],
-    "mkt_reviews": [690, "from"],
-    "more_sales": [900, "from"],
-    "mkt_base": [1900, "fix"],
-    "mkt_s": [390, "month"],
-    "mkt_m": [890, "month"],
-    "mkt_l": [1900, "month"],
-    "mkt_launch": [1900, "from"],
-    "mkt_season": [1200, "from"],
-    "mkt_press": [490, "from"],
-    "mkt_inserts": [290, "from"],
-    "auto_list": [0, "free"],
-    "auto_one": [290, "from"],
-    "auto_orders": [900, "from"],
-    "auto_books": [900, "from"],
-    "auto_stock": [900, "from"],
-    "auto_returns": [690, "from"],
-    "auto_risk": [490, "from"],
-    "auto_reports": [290, "from"],
-    "auto_service": [900, "from"],
-    "auto_bulk": [190, "from"],
-    "auto_feeds": [490, "from"],
-    "code_sketch": [0, "free"],
-    "code_section": [390, "from"],
-    "code_builder": [1400, "from"],
-    "code_bundles": [900, "from"],
-    "code_subs": [900, "from"],
-    "code_finder": [900, "from"],
-    "code_wholesale": [1900, "from"],
-    "code_app": [2400, "from"],
-    "code_checkout": [null, "quote"],
-    "code_webflow": [390, "from"],
-    "code_script": [190, "from"],
-    "code_hour": [120, "hour"],
-    "care_trial": [0, "free"],
-    "care_watch": [49, "month"],
-    "care_plan": [290, "month"],
-    "care_plus": [590, "month"],
-    "care_fix": [190, "from"],
-    "care_handbook": [390, "from"],
-    "care_security": [290, "from"],
-    "care_mail": [190, "from"],
-    "care_domain": [190, "from"],
-    "ws_drawing": [0, "free"],
-    "ws_first": [1900, "from"],
-    "ws_app": [null, "quote"],
-    "ws_dash": [2400, "from"],
-    "ws_ai": [2400, "from"],
-    "ws_apps": [6900, "from"],
-    "ws_data": [900, "from"],
-    "ws_connect": [900, "from"],
-    "ws_server": [490, "from"],
-    "ws_rescue": [null, "quote"]
+  {
+   "slug": "marketing",
+   "no": "02",
+   "name": "Marketing",
+   "tagline": "Being found, being chosen, being bought from again.",
+   "intro": "From the plan to the monthly report — one page, plain words, your numbers.",
+   "from": "CHF 490",
+   "offers": [
+    {"title": "Starter kit", "text": "A plan on one page plus a month of finished material: ten posts, two emails and texts for your first ads.", "price": "CHF 490"},
+    {"title": "The base, all four", "text": "Measuring, search basics, product lists and the email series as one job. No monthly fee.", "price": "CHF 1,900"},
+    {"title": "Marketing M", "text": "Three channels and an ad account up to CHF 1,500 a month. One page a month, a call when you want one.", "price": "CHF 890 / month"}
+   ]
   },
-  "work": {
-    "name": "Bearly Straight",
-    "url": "https://bearlystraight.net/",
-    "host": "bearlystraight.net"
+  {
+   "slug": "automation",
+   "no": "03",
+   "name": "Automation",
+   "tagline": "The routine work of a shop, done by programs.",
+   "intro": "You keep the decisions. Programs do the copying, tagging, booking and mailing.",
+   "from": "CHF 290",
+   "offers": [
+    {"title": "One routine job, automated", "text": "A low-stock warning, a tag on wholesale customers, a sales mail at seven every morning. Built and tested.", "price": "from CHF 290"},
+    {"title": "Orders without copying", "text": "From order to invoice, shipping label and tracking mail without anyone typing it again.", "price": "from CHF 900"},
+    {"title": "Bookkeeping connection", "text": "Sales, refunds and fees land in your bookkeeping on the right accounts. A clean month for your bookkeeper.", "price": "from CHF 900"}
+   ]
   },
-  "sketch": {
-    "cat": "coffee",
-    "look": "bold"
+  {
+   "slug": "programming",
+   "no": "04",
+   "name": "Programming",
+   "tagline": "What no app from the store does — built for your shop alone.",
+   "intro": "Custom features, product builders and private apps inside your Shopify admin.",
+   "from": "CHF 1,400",
+   "offers": [
+    {"title": "Product builder", "text": "Engraving, sizes, sets, colours: buyers compose the product and watch picture and price change.", "price": "from CHF 1,400"},
+    {"title": "Your own small app", "text": "A program inside your shop's admin that does the one job no store app does, the way you work.", "price": "from CHF 2,400"},
+    {"title": "Work by the hour", "text": "For what fits no line here. Always with a ceiling agreed before we start.", "price": "CHF 120 / hour"}
+   ]
   },
-  "updated": "2026-12-05",
-  "numbers": {
-    "ads_cap_m": 1500,
-    "ads_pct": 12,
-    "ads_pct_from": 16000,
-    "ads_min": 300,
-    "engraving": 9
+  {
+   "slug": "care",
+   "no": "05",
+   "name": "Care",
+   "tagline": "Someone watching your shop every hour.",
+   "intro": "And telling you once a month, on one page, what happened.",
+   "from": "CHF 49 / month",
+   "offers": [
+    {"title": "The watch", "text": "A program opens your shop every hour — front page, product, basket, checkout — with an alarm to you and to us, and one page a month.", "price": "CHF 49 / month"},
+    {"title": "Care plan", "text": "The watch, small changes, updates, weekly backups and a monthly report in plain words. Cancel any month.", "price": "CHF 290 / month"},
+    {"title": "Repair", "text": "We find the cause, name a fixed price and fix it.", "price": "from CHF 190"}
+   ]
+  },
+  {
+   "slug": "workshop",
+   "no": "06",
+   "name": "The workshop",
+   "tagline": "Software that doesn't exist yet.",
+   "intro": "Web applications, dashboards, AI assistants and phone apps — one working piece at a time.",
+   "from": "CHF 1,900",
+   "offers": [
+    {"title": "The first working piece", "text": "The smallest part that already does real work, in one to two weeks. Use it, then decide about the rest.", "price": "from CHF 1,900"},
+    {"title": "AI that works by your rules", "text": "An assistant that reads mail, orders or documents and acts on written rules, with a spending cap. Unsure? A person decides.", "price": "from CHF 2,400"},
+    {"title": "Phone apps", "text": "For iPhone and Android, from the first screen to the release in both stores.", "price": "from CHF 6,900"}
+   ]
   }
+ ]
 }

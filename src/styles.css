@@ -1,0 +1,58 @@
+/* Vorab. The design is Lovable's (project 3e7808fd, 2026-12-05), copied as it is: Tailwind v4,
+   warm paper, ink, one vermilion accent; Instrument Serif display + Geist body (served from this site).
+   build.py writes the pages, then compiles this file with tools/tw into docs/assets/site.css. */
+@import "tailwindcss" source(none);
+@source "../build.py";
+@source "./site.js";
+@import "tw-animate-css";
+
+@font-face { font-family: "Geist"; src: url("fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent-brand: var(--accent-brand);
+  --color-paper: var(--paper);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.982 0.006 85);
+  --paper: oklch(0.955 0.01 85);
+  --foreground: oklch(0.18 0.01 60);
+  --card: oklch(0.995 0.003 85);
+  --primary: oklch(0.18 0.01 60);
+  --primary-foreground: oklch(0.985 0.005 85);
+  --muted: oklch(0.94 0.01 85);
+  --muted-foreground: oklch(0.48 0.012 60);
+  --accent-brand: oklch(0.6 0.2 33);
+  --border: oklch(0.88 0.01 80);
+  --input: oklch(0.88 0.01 80);
+  --ring: oklch(0.6 0.2 33);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+}
+
+@utility font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
+@utility eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted-foreground); }
