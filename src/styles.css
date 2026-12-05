@@ -52,6 +52,8 @@
 @layer base {
   * { border-color: var(--color-border); }
   body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  /* long German words (Automatisierung, Programmierung) must break on small phones */
+  h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
 }
 
 @utility font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }

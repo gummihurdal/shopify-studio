@@ -6,10 +6,11 @@
       const open = menu.hidden;
       menu.hidden = !open;
       btn.setAttribute("aria-expanded", String(open));
-      btn.textContent = open ? "Close" : "Menu";
+      btn.textContent = open ? btn.dataset.close : btn.dataset.open;
     });
   }
 
+  const de = document.documentElement.lang === "de";
   const form = document.getElementById("brief");
   if (!form) return;
   const press = (b, on) => b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -23,16 +24,18 @@
     const f = new FormData(form);
     const look = form.querySelector('[data-look][aria-pressed="true"]')?.dataset.look || "";
     const picked = [...form.querySelectorAll('[data-pick][aria-pressed="true"]')].map((b) => b.dataset.pick);
-    const body = `Brand: ${f.get("brand")}\nSells: ${f.get("sells")}\nLook: ${look}\nInterested in: ${picked.join(", ")}\n\n${f.get("notes") || ""}`;
+    const body = de
+      ? `Marke: ${f.get("brand")}\nVerkauft: ${f.get("sells")}\nStil: ${look}\nInteresse an: ${picked.join(", ")}\n\n${f.get("notes") || ""}`
+      : `Brand: ${f.get("brand")}\nSells: ${f.get("sells")}\nLook: ${look}\nInterested in: ${picked.join(", ")}\n\n${f.get("notes") || ""}`;
     const to = form.dataset.email;
     if (to) {
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent("Brief: " + f.get("brand"))}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent((de ? "Anfrage: " : "Brief: ") + f.get("brand"))}&body=${encodeURIComponent(body)}`;
       return;
     }
     // Preview: no contact address yet, so the brief is copied for the visitor instead of mailed.
     const note = document.getElementById("brief-note");
-    try { await navigator.clipboard.writeText(body); note.textContent = "Your brief is copied. The studio's address follows at launch."; }
-    catch { note.textContent = "The studio's address follows at launch. Please keep a copy of your brief."; }
+    try { await navigator.clipboard.writeText(body); note.textContent = de ? "Ihre Anfrage ist kopiert. Die Adresse des Studios folgt in Kürze." : "Your brief is copied. The studio's address follows soon."; }
+    catch { note.textContent = de ? "Die Adresse des Studios folgt in Kürze. Bitte bewahren Sie eine Kopie Ihrer Anfrage auf." : "The studio's address follows soon. Please keep a copy of your brief."; }
     note.hidden = false;
   });
 })();

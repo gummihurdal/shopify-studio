@@ -14,7 +14,8 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, "site.json"), "utf8"));
 const BASE = process.env.SITE_URL || "http://127.0.0.1:4321/";
 const LIVE_PREFIX = new URL(SITE.base_url).pathname; // "/shopify-studio/"
-const PAGES = ["", "services/", ...SITE.services.map((s) => `services/${s.slug}/`), "how-it-works/", "start/", "privacy/"];
+const ONE = ["", "services/", ...SITE.services.map((s) => `services/${s.slug}/`), "how-it-works/", "start/", "privacy/"];
+const PAGES = [...ONE, ...ONE.map((p) => "en/" + p)]; // German at the root, English under /en/
 
 async function open(browser, url, width, height = 900) {
   const ctx = await browser.newContext({ viewport: { width, height }, permissions: ["clipboard-read", "clipboard-write"] });
@@ -49,7 +50,7 @@ async function test(browser) {
       ok(errors.length === 0, `/${p} ${width}: ${errors.join(" | ")}`);
       ok((await page.locator("h1").count()) === 1, `/${p}: needs exactly one h1`);
       const text = await page.textContent("body");
-      ok(!/CHF 0\b|€0\b|\bfree\b|kostenlos|costs nothing|on us/i.test(text), `/${p}: mentions something free`);
+      ok(!/CHF 0\b|€0\b|\b0 €|\bfree\b|kostenlos|gratis|umsonst|costs nothing|on us/i.test(text), `/${p}: mentions something free`);
       await ctx.close();
     }
   }
@@ -70,7 +71,7 @@ async function test(browser) {
   }
   // the phone menu
   {
-    const { ctx, page } = await open(browser, BASE, 390);
+    const { ctx, page } = await open(browser, BASE + "en/", 390);
     await page.click("#menu-btn");
     ok(await page.isVisible("#menu"), "phone menu does not open");
     await page.click('#menu a[href$="how-it-works/"]');
@@ -80,7 +81,7 @@ async function test(browser) {
   }
   // the brief
   {
-    const { ctx, page } = await open(browser, BASE + "start/", 1280);
+    const { ctx, page } = await open(browser, BASE + "en/start/", 1280);
     await page.fill('input[name="brand"]', "Atelier Nord");
     await page.fill('input[name="sells"]', "Ceramics");
     await page.click('[data-look="Night"]');
@@ -91,6 +92,23 @@ async function test(browser) {
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     ok(copied.includes("Atelier Nord") && copied.includes("Look: Night") && copied.includes("Care"), "the brief is not copied");
     ok(await page.isVisible("#brief-note"), "no note after sending the brief");
+    await ctx.close();
+  }
+  // the German brief and the language switch
+  {
+    const { ctx, page } = await open(browser, BASE + "start/", 1280);
+    ok((await page.getAttribute("html", "lang")) === "de", "the root is not German");
+    await page.fill('input[name="brand"]', "Atelier Nord");
+    await page.fill('input[name="sells"]', "Keramik");
+    await page.click('[data-look="Nacht"]');
+    await page.click('[data-pick="Betreuung"]');
+    await page.click('#brief button:not([type="button"])');
+    await page.waitForTimeout(200);
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    ok(copied.includes("Stil: Nacht") && copied.includes("Betreuung"), "the German brief is not copied");
+    await page.click('header a[hreflang="en"]');
+    await page.waitForLoadState();
+    ok((await page.getAttribute("html", "lang")) === "en" && page.url().endsWith("/en/start/"), "the language switch does not lead to the English page");
     await ctx.close();
   }
   if (fails.length) { console.log(fails.join("\n")); process.exitCode = 1; }
@@ -116,9 +134,9 @@ async function og(browser) {
   await page.evaluate(() => {
     const logo = document.querySelector("header a").outerHTML;
     document.body.innerHTML = `<div class="flex flex-col justify-between bg-background" style="width:1200px;height:630px;padding:64px 72px">
-      <div class="flex items-center justify-between"><div style="transform:scale(1.6);transform-origin:left center">${logo}</div><span class="eyebrow" style="font-size:16px">Shopify studio · Austria</span></div>
-      <h1 class="font-display" style="font-size:120px;line-height:.95">Shopify shops.<br><em class="text-accent-brand">Built to sell.</em></h1>
-      <p class="text-muted-foreground" style="font-size:26px">Landing pages from €1,000 · complete shops from €5,000</p></div>`;
+      <div class="flex items-center justify-between"><div style="transform:scale(1.6);transform-origin:left center">${logo}</div><span class="eyebrow" style="font-size:16px">Shopify-Studio · Österreich</span></div>
+      <h1 class="font-display" style="font-size:120px;line-height:.95">Shopify-Shops.<br><em class="text-accent-brand">Gebaut, um zu verkaufen.</em></h1>
+      <p class="text-muted-foreground" style="font-size:26px">Landingpages ab 1.000 € · komplette Shops ab 5.000 €</p></div>`;
   });
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(ROOT, "src/og.png"), clip: { x: 0, y: 0, width: 1200, height: 630 } });

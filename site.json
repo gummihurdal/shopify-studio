@@ -4,7 +4,17 @@
  "launch": false,
  "base_url": "https://kontorstudio.eu/",
  "contact_email": "",
- "legal": {"name": "", "business_name": "", "address": "", "email": "", "phone": "", "vat_id": "", "trade": "", "authority": "", "chamber": "Wirtschaftskammer Österreich"},
+ "legal": {
+  "name": "",
+  "business_name": "",
+  "address": "",
+  "email": "",
+  "phone": "",
+  "vat_id": "",
+  "trade": "",
+  "authority": "",
+  "chamber": "Wirtschaftskammer Österreich"
+ },
  "updated": "2026-12-05",
  "services": [
   {
@@ -18,24 +28,40 @@
     {
      "title": "Landing page",
      "text": "One page built to turn visitors into buyers, in Shopify or Webflow: tracking in place, fast on every phone. Usually one to two weeks.",
-     "price": "from €1,000"
+     "price": "from €1,000",
+     "title_de": "Landingpage",
+     "text_de": "Eine Seite, die Besucher zu Käufern macht, in Shopify oder Webflow: mit Messung, schnell auf jedem Handy. Meist in ein bis zwei Wochen.",
+     "price_de": "ab 1.000 €"
     },
     {
      "title": "New Shopify shop",
      "text": "All products, texts, payment, shipping, legal pages, the phone layout and your domain. Ready to take orders.",
-     "price": "from €5,000"
+     "price": "from €5,000",
+     "title_de": "Neuer Shopify-Shop",
+     "text_de": "Alle Produkte, Texte, Zahlung, Versand, Rechtstexte, die Handy-Ansicht und Ihre Domain. Bereit für Bestellungen.",
+     "price_de": "ab 5.000 €"
     },
     {
      "title": "Your design, built in Shopify",
      "text": "Your Figma design built to the pixel, with sections you edit yourself, clean code and a handover document.",
-     "price": "€8,000–15,000"
+     "price": "€8,000–15,000",
+     "title_de": "Ihr Design, gebaut in Shopify",
+     "text_de": "Ihr Figma-Design pixelgenau umgesetzt, mit Abschnitten, die Sie selbst bearbeiten, sauberem Code und einer Übergabe-Anleitung.",
+     "price_de": "8.000–15.000 €"
     },
     {
      "title": "Theme changes & care",
      "text": "New sections, layout changes, app setup and better product pages, basket and menu. Billed by task, once a month.",
-     "price": "By task"
+     "price": "By task",
+     "title_de": "Theme-Änderungen & Pflege",
+     "text_de": "Neue Abschnitte, Layout-Änderungen, App-Einrichtung, bessere Produktseiten, Warenkorb und Menü. Abgerechnet pro Aufgabe, einmal im Monat.",
+     "price_de": "Pro Aufgabe"
     }
-   ]
+   ],
+   "name_de": "Shops & Websites",
+   "tagline_de": "Gestaltet, gebaut und übergeben, damit Sie ihn selbst führen können.",
+   "intro_de": "Von der Landingpage bis zum kompletten Shopify-Shop, der Bestellungen annimmt.",
+   "from_de": "ab 1.000 €"
   },
   {
    "slug": "marketing",
@@ -48,19 +74,32 @@
     {
      "title": "Starter kit",
      "text": "A plan on one page plus a month of finished material: ten posts, two emails and texts for your first ads.",
-     "price": "€490"
+     "price": "€490",
+     "title_de": "Starter-Paket",
+     "text_de": "Ein Plan auf einer Seite und ein Monat fertiges Material: zehn Posts, zwei E-Mails und Texte für Ihre ersten Anzeigen.",
+     "price_de": "490 €"
     },
     {
      "title": "The base, all four",
      "text": "Measuring, search basics, product lists and the email series as one job. No monthly fee.",
-     "price": "€1,900"
+     "price": "€1,900",
+     "title_de": "Die Basis, alle vier",
+     "text_de": "Messung, Suchgrundlagen, Produktlisten und die E-Mail-Serie als ein Auftrag. Ohne Monatsgebühr.",
+     "price_de": "1.900 €"
     },
     {
      "title": "Marketing M",
      "text": "Three channels and an ad account up to €1,500 a month. One page a month, a call when you want one.",
-     "price": "€890 / month"
+     "price": "€890 / month",
+     "title_de": "Marketing M",
+     "text_de": "Drei Kanäle und ein Werbekonto bis 1.500 € im Monat. Eine Seite Bericht pro Monat, ein Gespräch, wann Sie wollen.",
+     "price_de": "890 € / Monat"
     }
-   ]
+   ],
+   "name_de": "Marketing",
+   "tagline_de": "Gefunden werden, gewählt werden, wieder gekauft werden.",
+   "intro_de": "Vom Plan bis zum Monatsbericht: eine Seite, klare Worte, Ihre Zahlen.",
+   "from_de": "ab 490 €"
   },
   {
    "slug": "automation",
@@ -73,19 +112,32 @@
     {
      "title": "One routine job, automated",
      "text": "A low-stock warning, a tag on wholesale customers, a sales mail at seven every morning. Built and tested.",
-     "price": "from €290"
+     "price": "from €290",
+     "title_de": "Eine Routinearbeit, automatisiert",
+     "text_de": "Eine Warnung bei knappem Lager, eine Markierung für Großkunden, ein Umsatz-Mail jeden Morgen um sieben. Gebaut und getestet.",
+     "price_de": "ab 290 €"
     },
     {
      "title": "Orders without copying",
      "text": "From order to invoice, shipping label and tracking mail without anyone typing it again.",
-     "price": "from €900"
+     "price": "from €900",
+     "title_de": "Bestellungen ohne Abtippen",
+     "text_de": "Von der Bestellung zu Rechnung, Versandetikett und Sendungs-Mail, ohne dass jemand etwas zweimal eintippt.",
+     "price_de": "ab 900 €"
     },
     {
      "title": "Bookkeeping connection",
      "text": "Sales, refunds and fees land in your bookkeeping on the right accounts. A clean month for your bookkeeper.",
-     "price": "from €900"
+     "price": "from €900",
+     "title_de": "Anbindung an die Buchhaltung",
+     "text_de": "Umsätze, Rückerstattungen und Gebühren landen auf den richtigen Konten. Ein sauberer Monat für Ihre Buchhaltung.",
+     "price_de": "ab 900 €"
     }
-   ]
+   ],
+   "name_de": "Automatisierung",
+   "tagline_de": "Die Routinearbeit eines Shops, erledigt von Programmen.",
+   "intro_de": "Sie behalten die Entscheidungen. Programme übernehmen Abtippen, Markieren, Buchen und Versenden.",
+   "from_de": "ab 290 €"
   },
   {
    "slug": "programming",
@@ -98,19 +150,32 @@
     {
      "title": "Product builder",
      "text": "Engraving, sizes, sets, colours: buyers compose the product and watch picture and price change.",
-     "price": "from €1,400"
+     "price": "from €1,400",
+     "title_de": "Produkt-Konfigurator",
+     "text_de": "Gravur, Größen, Sets, Farben: Kunden stellen das Produkt zusammen und sehen Bild und Preis sich ändern.",
+     "price_de": "ab 1.400 €"
     },
     {
      "title": "Your own small app",
      "text": "A program inside your shop's admin that does the one job no store app does, the way you work.",
-     "price": "from €2,400"
+     "price": "from €2,400",
+     "title_de": "Ihre eigene kleine App",
+     "text_de": "Ein Programm im Admin Ihres Shops, das genau die eine Aufgabe erledigt, die keine Store-App kann, so wie Sie arbeiten.",
+     "price_de": "ab 2.400 €"
     },
     {
      "title": "Work by the hour",
      "text": "For what fits no line here. Always with a ceiling agreed before we start.",
-     "price": "€120 / hour"
+     "price": "€120 / hour",
+     "title_de": "Arbeit nach Stunden",
+     "text_de": "Für alles, was in keine Zeile hier passt. Immer mit einer Obergrenze, vereinbart vor dem Start.",
+     "price_de": "120 € / Stunde"
     }
-   ]
+   ],
+   "name_de": "Programmierung",
+   "tagline_de": "Was keine App aus dem Store kann, gebaut nur für Ihren Shop.",
+   "intro_de": "Eigene Funktionen, Produkt-Konfiguratoren und private Apps in Ihrem Shopify-Admin.",
+   "from_de": "ab 1.400 €"
   },
   {
    "slug": "care",
@@ -123,19 +188,32 @@
     {
      "title": "The watch",
      "text": "A program opens your shop every hour — front page, product, basket, checkout — with an alarm to you and to us, and one page a month.",
-     "price": "€49 / month"
+     "price": "€49 / month",
+     "title_de": "Die Wache",
+     "text_de": "Ein Programm öffnet Ihren Shop jede Stunde: Startseite, Produkt, Warenkorb, Kasse. Mit Alarm an Sie und uns und einer Seite pro Monat.",
+     "price_de": "49 € / Monat"
     },
     {
      "title": "Care plan",
      "text": "The watch, small changes, updates, weekly backups and a monthly report in plain words. Cancel any month.",
-     "price": "€290 / month"
+     "price": "€290 / month",
+     "title_de": "Betreuungsplan",
+     "text_de": "Die Wache, kleine Änderungen, Updates, wöchentliche Sicherungen und ein Monatsbericht in klaren Worten. Monatlich kündbar.",
+     "price_de": "290 € / Monat"
     },
     {
      "title": "Repair",
      "text": "We find the cause, name a fixed price and fix it.",
-     "price": "from €190"
+     "price": "from €190",
+     "title_de": "Reparatur",
+     "text_de": "Wir finden die Ursache, nennen einen Festpreis und beheben sie.",
+     "price_de": "ab 190 €"
     }
-   ]
+   ],
+   "name_de": "Betreuung",
+   "tagline_de": "Jemand, der jede Stunde auf Ihren Shop schaut.",
+   "intro_de": "Und Ihnen einmal im Monat auf einer Seite sagt, was passiert ist.",
+   "from_de": "ab 49 € / Monat"
   },
   {
    "slug": "workshop",
@@ -148,19 +226,32 @@
     {
      "title": "The first working piece",
      "text": "The smallest part that already does real work, in one to two weeks. Use it, then decide about the rest.",
-     "price": "from €1,900"
+     "price": "from €1,900",
+     "title_de": "Das erste funktionierende Stück",
+     "text_de": "Der kleinste Teil, der schon echte Arbeit leistet, in ein bis zwei Wochen. Nutzen Sie ihn, dann entscheiden Sie über den Rest.",
+     "price_de": "ab 1.900 €"
     },
     {
      "title": "AI that works by your rules",
      "text": "An assistant that reads mail, orders or documents and acts on written rules, with a spending cap. Unsure? A person decides.",
-     "price": "from €2,400"
+     "price": "from €2,400",
+     "title_de": "KI, die nach Ihren Regeln arbeitet",
+     "text_de": "Ein Assistent, der E-Mails, Bestellungen oder Dokumente liest und nach schriftlichen Regeln handelt, mit Kostendeckel. Unsicher? Dann entscheidet ein Mensch.",
+     "price_de": "ab 2.400 €"
     },
     {
      "title": "Phone apps",
      "text": "For iPhone and Android, from the first screen to the release in both stores.",
-     "price": "from €6,900"
+     "price": "from €6,900",
+     "title_de": "Handy-Apps",
+     "text_de": "Für iPhone und Android, vom ersten Bildschirm bis zur Veröffentlichung in beiden Stores.",
+     "price_de": "ab 6.900 €"
     }
-   ]
+   ],
+   "name_de": "Die Werkstatt",
+   "tagline_de": "Software, die es noch nicht gibt.",
+   "intro_de": "Webanwendungen, Dashboards, KI-Assistenten und Handy-Apps, ein funktionierendes Stück nach dem anderen.",
+   "from_de": "ab 1.900 €"
   }
  ],
  "work": [
@@ -171,7 +262,9 @@
    "kind": "Shopify shop · design and build",
    "text": "Plush bear pairs for every kind of love, sold by pre-order. We made the brand look, the catalogue, gift pages, sale prices and a working checkout — all in Shopify.",
    "url": "https://bearlystraight.net",
-   "host": "bearlystraight.net"
+   "host": "bearlystraight.net",
+   "kind_de": "Shopify-Shop · Design und Umsetzung",
+   "text_de": "Plüschbären-Paare für jede Art von Liebe, verkauft auf Vorbestellung. Wir haben den Markenauftritt, den Katalog, Geschenkseiten, Aktionspreise und eine funktionierende Kasse gemacht, alles in Shopify."
   },
   {
    "slug": "grace",
@@ -180,7 +273,10 @@
    "kind": "Application development · web and iPhone",
    "text": "A daily companion for the Christian life: scripture, devotion and study topics, in English and Spanish. A website and an iPhone app in the App Store, built and released by us.",
    "url": "https://graceforevery.day",
-   "host": "graceforevery.day"
+   "host": "graceforevery.day",
+   "kind_de": "App-Entwicklung · Web und iPhone",
+   "text_de": "Ein täglicher Begleiter für das christliche Leben: Bibelvers, Andacht und Studienthemen, auf Englisch und Spanisch. Eine Website und eine iPhone-App im App Store, von uns gebaut und veröffentlicht."
   }
- ]
+ ],
+ "city_de": "Österreich"
 }
