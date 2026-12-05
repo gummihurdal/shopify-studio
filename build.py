@@ -142,7 +142,7 @@ def footer() -> str:
 <p class="eyebrow">Studio</p>
 <ul class="mt-4 space-y-2 text-sm text-muted-foreground">
 <li>{T(f"{CITY}, working across Europe", "Österreich, für ganz Europa")}</li>
-<li>{T("Prices in euros", "Preise in Euro")}</li>
+<li>{T("Prices in euros, no VAT", "Preise in Euro, ohne USt.") if LEGAL.get("vat_note") else T("Prices in euros", "Preise in Euro")}</li>
 {legal_links()}
 <li><a href="{u('start/')}" class="hover:text-foreground">{T("Send a brief", "Anfrage senden")}</a></li>
 </ul>
@@ -291,7 +291,7 @@ def services_index() -> str:
     return f"""<div class="mx-auto max-w-6xl px-6 pt-20">
 <p class="eyebrow">{T("Services &amp; prices", "Leistungen &amp; Preise")}</p>
 <h1 class="mt-4 font-display text-6xl md:text-7xl">{T("Clear work. Clear prices.", "Klare Arbeit. Klare Preise.")}</h1>
-<p class="mt-6 max-w-xl text-lg text-muted-foreground">{T("Prices in euros. Every job starts with a fixed quote, so the invoice never surprises you.", "Preise in Euro. Jeder Auftrag beginnt mit einem Fixpreis-Angebot, damit Sie die Rechnung nie überrascht.")}</p>
+<p class="mt-6 max-w-xl text-lg text-muted-foreground">{T("Prices in euros. Every job starts with a fixed quote, so the invoice never surprises you.", "Preise in Euro. Jeder Auftrag beginnt mit einem Fixpreis-Angebot, damit Sie die Rechnung nie überrascht.")} {vat_line()}</p>
 <div class="mt-16 divide-y divide-border border-y border-border">{blocks}</div>
 </div>
 """
@@ -391,6 +391,14 @@ def imprint_ready() -> bool:
     return all(LEGAL.get(k) for k in ("name", "address", "email"))
 
 
+def vat_line() -> str:
+    """Small business (Kleinunternehmerin): no VAT is charged, and the price says so."""
+    if not LEGAL.get("vat_note"):
+        return ""
+    return T("Final prices: as a small business no VAT is charged (§ 6 (1) 27 Austrian VAT Act).",
+             "Endpreise: Kleinunternehmerin, gemäß § 6 Abs. 1 Z 27 UStG wird keine Umsatzsteuer berechnet.")
+
+
 def legal_links() -> str:
     imp = f'<li><a href="{u("imprint/")}" class="hover:text-foreground">{T("Imprint", "Impressum")}</a></li>' if imprint_ready() else ""
     return imp + f'<li><a href="{u("privacy/")}" class="hover:text-foreground">{T("Privacy", "Datenschutz")}</a></li>'
@@ -416,6 +424,7 @@ def imprint_page() -> str:
     t = T("Imprint", "Impressum")
     return prose(t, t, f"""<p>{T("Information under § 5 E-Commerce-Gesetz and § 25 Mediengesetz (Austria).", "Informationen nach § 5 E-Commerce-Gesetz und Offenlegung nach § 25 Mediengesetz.")}</p>
 {dl}
+<p>{vat_line()}</p>
 <p><span class="text-foreground">{T("Purpose of this site", "Blattlinie")}:</span> {T(f"information about the services of {BRAND}.", f"Information über die Leistungen von {BRAND}.")}</p>""")
 
 

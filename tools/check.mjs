@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, "site.json"), "utf8"));
 const BASE = process.env.SITE_URL || "http://127.0.0.1:4321/";
 const LIVE_PREFIX = new URL(SITE.base_url).pathname; // "/shopify-studio/"
-const ONE = ["", "services/", ...SITE.services.map((s) => `services/${s.slug}/`), "how-it-works/", "start/", "privacy/"];
+const ONE = ["", "services/", ...SITE.services.map((s) => `services/${s.slug}/`), "how-it-works/", "start/", "privacy/", "imprint/"];
 const PAGES = [...ONE, ...ONE.map((p) => "en/" + p)]; // German at the root, English under /en/
 
 async function open(browser, url, width, height = 900) {
@@ -87,6 +87,8 @@ async function test(browser) {
     await page.click('[data-look="Night"]');
     await page.click('[data-pick="Care"]');
     ok((await page.getAttribute('[data-look="Night"]', "aria-pressed")) === "true", "look button does not press");
+    ok((await page.getAttribute("#brief", "data-email")) === (SITE.contact_email || ""), "the brief form has the wrong address");
+    await page.evaluate(() => { document.getElementById("brief").dataset.email = ""; }); // test the copy path, not the mail program
     await page.click('#brief button:not([type="button"])');
     await page.waitForTimeout(200);
     const copied = await page.evaluate(() => navigator.clipboard.readText());
@@ -102,6 +104,8 @@ async function test(browser) {
     await page.fill('input[name="sells"]', "Keramik");
     await page.click('[data-look="Nacht"]');
     await page.click('[data-pick="Betreuung"]');
+    ok((await page.getAttribute("#brief", "data-email")) === (SITE.contact_email || ""), "the brief form has the wrong address");
+    await page.evaluate(() => { document.getElementById("brief").dataset.email = ""; }); // test the copy path, not the mail program
     await page.click('#brief button:not([type="button"])');
     await page.waitForTimeout(200);
     const copied = await page.evaluate(() => navigator.clipboard.readText());

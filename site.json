@@ -3,17 +3,18 @@
  "city": "Austria",
  "launch": false,
  "base_url": "https://kontorstudio.eu/",
- "contact_email": "",
+ "contact_email": "hallo@kontorstudio.eu",
  "legal": {
-  "name": "",
+  "name": "Katherina Thordarson",
   "business_name": "",
-  "address": "",
-  "email": "",
+  "address": "Kuhnplatz 4, 1040 Wien, Österreich",
+  "email": "hallo@kontorstudio.eu",
   "phone": "",
   "vat_id": "",
   "trade": "",
   "authority": "",
-  "chamber": "Wirtschaftskammer Österreich"
+  "chamber": "Wirtschaftskammer Österreich",
+  "vat_note": true
  },
  "updated": "2026-12-05",
  "services": [
