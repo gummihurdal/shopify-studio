@@ -62,7 +62,12 @@
    "name_de": "Shops & Websites",
    "tagline_de": "Gestaltet, gebaut und übergeben, damit Sie ihn selbst führen können.",
    "intro_de": "Von der Landingpage bis zum kompletten Shopify-Shop, der Bestellungen annimmt.",
-   "from_de": "ab 1.000 €"
+   "from_de": "ab 1.000 €",
+   "price": 1000,
+   "slug_de": "shops-und-websites",
+   "card": "From a landing page to a Shopify store. Designed, built and handed over so you can run it yourself.",
+   "card_de": "Von der Landingpage bis zum Shopify-Shop. Gestaltet, gebaut und übergeben, damit Sie ihn selbst führen können.",
+   "monthly": false
   },
   {
    "slug": "marketing",
@@ -100,7 +105,12 @@
    "name_de": "Marketing",
    "tagline_de": "Gefunden werden, gewählt werden, wieder gekauft werden.",
    "intro_de": "Vom Plan bis zum Monatsbericht: eine Seite, klare Worte, Ihre Zahlen.",
-   "from_de": "ab 490 €"
+   "from_de": "ab 490 €",
+   "price": 490,
+   "slug_de": "marketing",
+   "card": "Get found. Get chosen. Bring customers back. Marketing that fits your store.",
+   "card_de": "Gefunden werden. Gewählt werden. Wieder gekauft werden. Marketing, das zu Ihrem Shop passt.",
+   "monthly": false
   },
   {
    "slug": "automation",
@@ -138,7 +148,12 @@
    "name_de": "Automatisierung",
    "tagline_de": "Die Routinearbeit eines Shops, erledigt von Programmen.",
    "intro_de": "Sie behalten die Entscheidungen. Programme übernehmen Abtippen, Markieren, Buchen und Versenden.",
-   "from_de": "ab 290 €"
+   "from_de": "ab 290 €",
+   "price": 290,
+   "slug_de": "automatisierung",
+   "card": "Invoices, shipping, inventory and accounting. We connect the things that belong together.",
+   "card_de": "Rechnungen, Versand, Lager und Buchhaltung. Wir verbinden, was zusammengehört.",
+   "monthly": false
   },
   {
    "slug": "programming",
@@ -176,12 +191,17 @@
    "name_de": "Programmierung",
    "tagline_de": "Was keine App aus dem Store kann, gebaut nur für Ihren Shop.",
    "intro_de": "Eigene Funktionen, Produkt-Konfiguratoren und private Apps in Ihrem Shopify-Admin.",
-   "from_de": "ab 1.400 €"
+   "from_de": "ab 1.400 €",
+   "price": 1400,
+   "slug_de": "programmierung",
+   "card": "What no app in the store can do: custom features built specifically for your shop.",
+   "card_de": "Was keine App aus dem Store kann: individuelle Funktionen, gebaut nur für Ihren Shop.",
+   "monthly": false
   },
   {
    "slug": "care",
    "no": "05",
-   "name": "Care",
+   "name": "Ongoing care",
    "tagline": "Someone watching your shop every hour.",
    "intro": "And telling you once a month, on one page, what happened.",
    "from": "€49 / month",
@@ -214,7 +234,12 @@
    "name_de": "Betreuung",
    "tagline_de": "Jemand, der jede Stunde auf Ihren Shop schaut.",
    "intro_de": "Und Ihnen einmal im Monat auf einer Seite sagt, was passiert ist.",
-   "from_de": "ab 49 € / Monat"
+   "from_de": "ab 49 € / Monat",
+   "price": 49,
+   "slug_de": "betreuung",
+   "card": "Someone keeping an eye on your shop. Regular checks and a heads-up when something is wrong.",
+   "card_de": "Jemand, der auf Ihren Shop schaut. Laufende Prüfungen und ein Hinweis, wenn etwas nicht stimmt.",
+   "monthly": true
   },
   {
    "slug": "workshop",
@@ -252,7 +277,12 @@
    "name_de": "Die Werkstatt",
    "tagline_de": "Software, die es noch nicht gibt.",
    "intro_de": "Webanwendungen, Dashboards, KI-Assistenten und Handy-Apps, ein funktionierendes Stück nach dem anderen.",
-   "from_de": "ab 1.900 €"
+   "from_de": "ab 1.900 €",
+   "price": 1900,
+   "slug_de": "werkstatt",
+   "card": "An idea that existing software cannot cover? We build the right solution.",
+   "card_de": "Eine Idee, für die es noch keine Software gibt? Wir bauen die passende Lösung.",
+   "monthly": false
   }
  ],
  "work": [
@@ -260,35 +290,38 @@
    "slug": "bearly",
    "service": "shops-and-websites",
    "name": "Bearly Straight",
-   "kind": "Shopify shop · design and build",
-   "text": "Plush bear pairs for every kind of love, sold by pre-order. We made the brand look, the catalogue, gift pages, sale prices and a working checkout — all in Shopify.",
+   "kind": "Shopify · design & development",
+   "text": "Plush bear pairs for every kind of love, sold on pre-order. Brand design, catalog, gift pages, promotional pricing and checkout — all in Shopify.",
    "url": "https://bearlystraight.net",
    "host": "bearlystraight.net",
-   "kind_de": "Shopify-Shop · Design und Umsetzung",
-   "text_de": "Plüschbären-Paare für jede Art von Liebe, verkauft auf Vorbestellung. Wir haben den Markenauftritt, den Katalog, Geschenkseiten, Aktionspreise und eine funktionierende Kasse gemacht, alles in Shopify."
+   "kind_de": "Shopify · Design & Umsetzung",
+   "text_de": "Plüschbären-Paare für jede Art von Liebe, auf Vorbestellung. Markenauftritt, Katalog, Geschenkseiten, Aktionspreise und Kasse — alles in Shopify.",
+   "tint": "rose"
   },
   {
    "slug": "grace",
    "service": "workshop",
    "name": "Grace for Every Day",
-   "kind": "Application development · web and iPhone",
-   "text": "A daily companion for the Christian life: scripture, devotion and study topics, in English and Spanish. A website and an iPhone app in the App Store, built and released by us.",
+   "kind": "Web & iPhone · app development",
+   "text": "A daily companion for Christian life. Bible verses, devotionals and study topics — as a website and an iPhone app, in English and Spanish.",
    "url": "https://graceforevery.day",
    "host": "graceforevery.day",
-   "kind_de": "App-Entwicklung · Web und iPhone",
-   "text_de": "Ein täglicher Begleiter für das christliche Leben: Bibelvers, Andacht und Studienthemen, auf Englisch und Spanisch. Eine Website und eine iPhone-App im App Store, von uns gebaut und veröffentlicht."
+   "kind_de": "Web & iPhone · App-Entwicklung",
+   "text_de": "Ein täglicher Begleiter für das christliche Leben. Bibelverse, Andachten und Studienthemen — als Website und iPhone-App, auf Englisch und Spanisch.",
+   "tint": "sage"
   },
   {
    "slug": "trading",
    "service": "workshop",
    "name": "Trading Platform",
    "name_de": "Trading-Plattform",
-   "kind": "Web application · private, shown as pictures",
-   "kind_de": "Webanwendung · privat, gezeigt als Bilder",
+   "kind": "Web application · private",
+   "kind_de": "Webanwendung · privat",
    "text": "A private research and trading desk for one investor: a stock scanner over about 550 US shares with 14 presets, each checked on history; a worldwide search for good companies at a low price across 34 countries; charts and studies. Every figure comes from its own data.",
    "text_de": "Ein privater Recherche- und Handelsplatz für einen Investor: ein Aktien-Scanner über rund 550 US-Aktien mit 14 Voreinstellungen, jede an der Geschichte geprüft; eine weltweite Suche nach guten Firmen zu tiefem Preis in 34 Ländern; Charts und Studien. Jede Zahl kommt aus eigenen Daten.",
    "url": "",
-   "host": ""
+   "host": "",
+   "tint": "slate"
   }
  ],
  "city_de": "Österreich"

@@ -3,10 +3,10 @@
 Plain static pages in German (default, at the root) and English (under /en/), built by `build.py` into `docs/` and served by GitHub Pages
 (https://kontorstudio.eu/, DNS at Cloudflare, domain at INWX).
 
-**Design:** an exact copy of the Lovable design (project 3e7808fd-4146-4e2d-98d3-b7b46ad245c0,
-2026-12-05): the same pages (home, services, one page per service, how it works, start) with the
-same Tailwind v4 classes. Warm paper, ink, one vermilion accent; Instrument Serif and Geist, served
-from this site (SIL Open Font License, `src/fonts/OFL-*.txt`).
+**Design:** the owner's Lovable design "kontor-studio-bilingual-showcase" (project f742b0c4, 2026-12-05):
+deep green on warm white, Georgia headings, Helvetica text. Its CSS is in `src/styles.css` as published
+(block DESIGN), plain CSS, no Tailwind step any more. Pages: home, Leistungen (+ one page per service
+with its offers), Arbeiten, Prozess, Kontakt, Impressum, Datenschutz; English under /en/.
 
 **Prices:** Shopify work at christa.dev's prices (her figures in EUR, shown here as the same numbers
 in CHF): landing page from 1,000, complete Shopify shop from 5,000, own design built in Shopify
@@ -19,7 +19,7 @@ in CHF): landing page from 1,000, complete Shopify shop from 5,000, own design b
 | Colours and type | `src/styles.css` |
 | Phone menu and brief form | `src/site.js` |
 
-Build and check:
+Build and check (`npm i` in tools/tw is no longer needed):
 
 ```
 (cd tools/tw && npm i)        # once: Tailwind v4

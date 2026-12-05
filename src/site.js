@@ -1,41 +1,44 @@
-// Kontor Studio: the phone menu and the brief form. Nothing is sent anywhere until the visitor sends the mail.
+// Kontor Studio: phone menu, the order example and the inquiry form.
+// Nothing is sent anywhere: the form prepares an email for the visitor's own mail program.
 (() => {
   const btn = document.getElementById("menu-btn"), menu = document.getElementById("menu");
-  if (btn && menu) {
-    btn.addEventListener("click", () => {
-      const open = menu.hidden;
-      menu.hidden = !open;
-      btn.setAttribute("aria-expanded", String(open));
-      btn.textContent = open ? btn.dataset.close : btn.dataset.open;
-    });
+  if (btn && menu) btn.addEventListener("click", () => {
+    menu.hidden = !menu.hidden;
+    btn.setAttribute("aria-expanded", String(!menu.hidden));
+  });
+
+  // the order example: the six tasks tick off one by one, then start again
+  const tasks = [...document.querySelectorAll(".order-demo .task")];
+  if (tasks.length) {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let step = still ? tasks.length : 0;
+    const paint = () => tasks.forEach((t, i) => t.classList.toggle("is-complete", step > i));
+    paint();
+    if (!still) setInterval(() => { step = step >= 10 ? 0 : step + 1; paint(); }, 500);
   }
 
-  const de = document.documentElement.lang === "de";
   const form = document.getElementById("brief");
   if (!form) return;
-  const press = (b, on) => b.setAttribute("aria-pressed", on ? "true" : "false");
-  form.querySelectorAll("[data-look]").forEach((b) => b.addEventListener("click", () => {
-    form.querySelectorAll("[data-look]").forEach((x) => press(x, x === b));
-  }));
-  form.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => press(b, b.getAttribute("aria-pressed") !== "true")));
-
-  form.addEventListener("submit", async (ev) => {
+  const de = document.documentElement.lang.startsWith("de");
+  const err = document.getElementById("brief-error"), note = document.getElementById("brief-note");
+  const mail = document.getElementById("brief-mail"), copy = document.getElementById("brief-copy");
+  let text = "";
+  form.addEventListener("submit", (ev) => {
     ev.preventDefault();
     const f = new FormData(form);
-    const look = form.querySelector('[data-look][aria-pressed="true"]')?.dataset.look || "";
-    const picked = [...form.querySelectorAll('[data-pick][aria-pressed="true"]')].map((b) => b.dataset.pick);
-    const body = de
-      ? `Marke: ${f.get("brand")}\nVerkauft: ${f.get("sells")}\nStil: ${look}\nInteresse an: ${picked.join(", ")}\n\n${f.get("notes") || ""}`
-      : `Brand: ${f.get("brand")}\nSells: ${f.get("sells")}\nLook: ${look}\nInterested in: ${picked.join(", ")}\n\n${f.get("notes") || ""}`;
-    const to = form.dataset.email;
-    if (to) {
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent((de ? "Anfrage: " : "Brief: ") + f.get("brand"))}&body=${encodeURIComponent(body)}`;
-      return;
+    const name = String(f.get("name") || "").trim(), email = String(f.get("email") || "").trim(), msg = String(f.get("message") || "").trim();
+    if (!name || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      err.textContent = err.dataset.msg; err.hidden = false; note.hidden = true; return;
     }
-    // Preview: no contact address yet, so the brief is copied for the visitor instead of mailed.
-    const note = document.getElementById("brief-note");
-    try { await navigator.clipboard.writeText(body); note.textContent = de ? "Ihre Anfrage ist kopiert. Die Adresse des Studios folgt in Kürze." : "Your brief is copied. The studio's address follows soon."; }
-    catch { note.textContent = de ? "Die Adresse des Studios folgt in Kürze. Bitte bewahren Sie eine Kopie Ihrer Anfrage auf." : "The studio's address follows soon. Please keep a copy of your brief."; }
+    err.hidden = true;
+    text = `${name}\n${email}\n${f.get("project")}\n\n${msg}`;
+    const subject = de ? "Projektanfrage — Kontor Studio" : "Project inquiry — Kontor Studio";
+    mail.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
     note.hidden = false;
+  });
+  copy.addEventListener("click", async () => {
+    const label = copy.querySelector("span");
+    try { await navigator.clipboard.writeText(text); label.textContent = copy.dataset.done; }
+    catch { err.textContent = copy.dataset.fail; err.hidden = false; }
   });
 })();
