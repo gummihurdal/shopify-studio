@@ -1,9 +1,11 @@
 {
  "brand": "Kontor Studio",
- "city": "Austria",
+ "city": "Vienna, Austria",
+ "city_de": "Wien, Österreich",
  "launch": false,
  "base_url": "https://kontorstudio.eu/",
  "contact_email": "kontakt@kontorstudio.eu",
+ "demo_url": "https://alongo.azurenexus.com",
  "legal": {
   "name": "Katherina Thordarson",
   "business_name": "",
@@ -16,15 +18,33 @@
   "chamber": "Wirtschaftskammer Österreich",
   "vat_note": true
  },
- "updated": "2026-12-05",
+ "updated": "2026-12-17",
  "services": [
   {
-   "slug": "shops-and-websites",
-   "no": "01",
-   "name": "Shops & websites",
-   "tagline": "Designed, built and handed over so you can run it yourself.",
-   "intro": "From a landing page to a complete Shopify store that takes orders.",
-   "from": "€1,000",
+   "slug": "web-design",
+   "slug_de": "webdesign",
+   "motif": "web",
+   "name": "Web design & websites",
+   "name_de": "Webdesign & Websites",
+   "short": "Web design",
+   "short_de": "Webdesign",
+   "card": "Company sites and landing pages, designed and built. In Webflow or as a fast site of its own.",
+   "card_de": "Firmenseiten und Landingpages, gestaltet und gebaut. In Webflow oder als schnelle eigene Seite.",
+   "tagline": "Websites that say clearly who you are, and load before anyone gets bored.",
+   "tagline_de": "Websites, die klar sagen, wer Sie sind, und laden, bevor jemand ungeduldig wird.",
+   "intro": "From the first sketch to the finished site: design, texts in place, built in Webflow or as a static site without a system to maintain, and handed over so that your team can edit it.",
+   "intro_de": "Vom ersten Entwurf bis zur fertigen Seite: Gestaltung, Texte an ihrem Platz, gebaut in Webflow oder als statische Seite ohne System, das gewartet werden muss, und so übergeben, dass Ihr Team sie selbst bearbeiten kann.",
+   "from": "from €1,000",
+   "from_de": "ab 1.000 €",
+   "includes": [
+    ["Design of company websites and landing pages", "Gestaltung von Firmen-Websites und Landingpages"],
+    ["New websites in Webflow", "Neue Websites in Webflow"],
+    ["Figma to Webflow, true to your design", "Figma zu Webflow, treu nach Ihrem Entwurf"],
+    ["Changes to existing Webflow sites", "Änderungen an bestehenden Webflow-Seiten"],
+    ["Care of your site, and training for your team on the Webflow editor", "Pflege Ihrer Seite und Schulung Ihres Teams im Webflow-Editor"],
+    ["Fast static sites without a system to maintain, like this one", "Schnelle statische Seiten ohne System, das gewartet werden muss, wie diese hier"],
+    ["Sites in several languages", "Seiten in mehreren Sprachen"]
+   ],
    "offers": [
     {
      "title": "Landing page",
@@ -35,6 +55,60 @@
      "price_de": "ab 1.000 €"
     },
     {
+     "title": "Company website",
+     "text": "The pages a company needs, designed as one piece: who you are, what you offer, how to reach you. In one language or several.",
+     "price": "By scope",
+     "title_de": "Firmen-Website",
+     "text_de": "Die Seiten, die ein Unternehmen braucht, aus einem Guss gestaltet: wer Sie sind, was Sie anbieten, wie man Sie erreicht. In einer Sprache oder in mehreren.",
+     "price_de": "Nach Umfang"
+    },
+    {
+     "title": "Webflow: new build or from Figma",
+     "text": "A new site in Webflow, or your Figma design built in Webflow with components and collections your team can fill.",
+     "price": "By scope",
+     "title_de": "Webflow: neu oder aus Figma",
+     "text_de": "Eine neue Seite in Webflow, oder Ihr Figma-Entwurf in Webflow umgesetzt, mit Komponenten und Sammlungen, die Ihr Team selbst befüllt.",
+     "price_de": "Nach Umfang"
+    },
+    {
+     "title": "Changes, care and editor training",
+     "text": "Changes to an existing Webflow site, ongoing care, and an introduction for your team so that everyday edits need nobody from outside.",
+     "price": "By scope",
+     "title_de": "Änderungen, Pflege und Editor-Schulung",
+     "text_de": "Änderungen an einer bestehenden Webflow-Seite, laufende Pflege und eine Einführung für Ihr Team, damit alltägliche Änderungen niemanden von außen brauchen.",
+     "price_de": "Nach Umfang"
+    }
+   ]
+  },
+  {
+   "slug": "shopify",
+   "slug_de": "shopify",
+   "motif": "shop",
+   "name": "Shopify & e-commerce",
+   "name_de": "Shopify & E-Commerce",
+   "short": "Shopify",
+   "short_de": "Shopify",
+   "card": "New shops, Figma to Shopify, theme work, redesigns, conversion, set-up and care.",
+   "card_de": "Neue Shops, Figma zu Shopify, Theme-Arbeit, Redesigns, Conversion, Einrichtung und Pflege.",
+   "tagline": "Everything Shopify, from the first product to the thousandth order.",
+   "tagline_de": "Alles rund um Shopify, vom ersten Produkt bis zur tausendsten Bestellung.",
+   "intro": "A new shop, your design built in Liquid, a redesign or a single better product page: we do the whole range, and connect the shop to everything around it.",
+   "intro_de": "Ein neuer Shop, Ihr Entwurf in Liquid gebaut, ein Redesign oder eine einzelne bessere Produktseite: Wir übernehmen das ganze Spektrum und verbinden den Shop mit allem, was dazugehört.",
+   "from": "from €1,000",
+   "from_de": "ab 1.000 €",
+   "includes": [
+    ["New Shopify shop, ready to take orders", "Neuer Shopify-Shop, bereit für Bestellungen"],
+    ["Figma to Shopify: Liquid, Metaobjects and Metafields", "Figma zu Shopify: Liquid, Metaobjects und Metafields"],
+    ["Theme changes and custom sections", "Theme-Änderungen und eigene Abschnitte"],
+    ["Redesign of an existing shop", "Redesign eines bestehenden Shops"],
+    ["Conversion work on product, collection, cart and menu", "Conversion-Arbeit an Produkt, Kollektion, Warenkorb und Menü"],
+    ["Campaign and landing pages", "Kampagnen- und Landingpages"],
+    ["App integration and shop configuration", "App-Integration und Shop-Konfiguration"],
+    ["Consulting: theme, apps, structure, next steps", "Beratung: Theme, Apps, Aufbau, nächste Schritte"],
+    ["Ongoing care, and daily backups of your shop's data", "Laufende Pflege und tägliche Sicherung Ihrer Shop-Daten"]
+   ],
+   "offers": [
+    {
      "title": "New Shopify shop",
      "text": "All products, texts, payment, shipping, legal pages, the phone layout and your domain. Ready to take orders.",
      "price": "from €5,000",
@@ -44,10 +118,10 @@
     },
     {
      "title": "Your design, built in Shopify",
-     "text": "Your Figma design built to the pixel, with sections you edit yourself, clean code and a handover document.",
+     "text": "Your Figma design built to the pixel in Liquid, with Metaobjects and Metafields, sections you edit yourself, clean code and a handover document.",
      "price": "€8,000–15,000",
      "title_de": "Ihr Design, gebaut in Shopify",
-     "text_de": "Ihr Figma-Design pixelgenau umgesetzt, mit Abschnitten, die Sie selbst bearbeiten, sauberem Code und einer Übergabe-Anleitung.",
+     "text_de": "Ihr Figma-Design pixelgenau in Liquid umgesetzt, mit Metaobjects und Metafields, Abschnitten, die Sie selbst bearbeiten, sauberem Code und einer Übergabe-Anleitung.",
      "price_de": "8.000–15.000 €"
     },
     {
@@ -57,25 +131,342 @@
      "title_de": "Theme-Änderungen & Pflege",
      "text_de": "Neue Abschnitte, Layout-Änderungen, App-Einrichtung, bessere Produktseiten, Warenkorb und Menü. Abgerechnet pro Aufgabe, einmal im Monat.",
      "price_de": "Pro Aufgabe"
+    },
+    {
+     "title": "Campaign & landing pages",
+     "text": "The landing page offer, built inside your shop: one page for one campaign, with tracking, fast on every phone.",
+     "price": "from €1,000",
+     "title_de": "Kampagnen- & Landingpages",
+     "text_de": "Das Landingpage-Angebot, gebaut in Ihrem Shop: eine Seite für eine Kampagne, mit Messung, schnell auf jedem Handy.",
+     "price_de": "ab 1.000 €"
+    },
+    {
+     "title": "Redesign of an existing shop",
+     "text": "A new look for the shop you have, with your products, customers and order history kept.",
+     "price": "By scope",
+     "title_de": "Redesign eines bestehenden Shops",
+     "text_de": "Ein neuer Auftritt für den Shop, den Sie haben. Produkte, Kunden und Bestellhistorie bleiben erhalten.",
+     "price_de": "Nach Umfang"
+    },
+    {
+     "title": "Conversion work",
+     "text": "We look at where buyers stop, on product, collection, cart and menu, and change what keeps them from buying.",
+     "price": "By scope",
+     "title_de": "Conversion-Arbeit",
+     "text_de": "Wir sehen nach, wo Käufer aussteigen, bei Produkt, Kollektion, Warenkorb und Menü, und ändern, was sie vom Kauf abhält.",
+     "price_de": "Nach Umfang"
+    },
+    {
+     "title": "App integration & shop configuration",
+     "text": "Payment, shipping, taxes, markets and the apps you need, set up and connected so that they work together.",
+     "price": "By scope",
+     "title_de": "App-Integration & Shop-Konfiguration",
+     "text_de": "Zahlung, Versand, Steuern, Märkte und die Apps, die Sie brauchen, eingerichtet und so verbunden, dass sie zusammenarbeiten.",
+     "price_de": "Nach Umfang"
+    },
+    {
+     "title": "Shopify consulting",
+     "text": "Which theme, which apps, which structure, what to do first. An honest answer for your shop.",
+     "price": "Offer after a first conversation",
+     "title_de": "Shopify-Beratung",
+     "text_de": "Welches Theme, welche Apps, welcher Aufbau, was zuerst. Eine ehrliche Antwort für Ihren Shop.",
+     "price_de": "Angebot nach einem ersten Gespräch"
     }
+   ]
+  },
+  {
+   "slug": "app-development",
+   "slug_de": "app-entwicklung",
+   "motif": "app",
+   "name": "App development",
+   "name_de": "App-Entwicklung",
+   "short": "Apps",
+   "short_de": "Apps",
+   "card": "Web applications, iPhone and Android apps, dashboards and internal tools.",
+   "card_de": "Webanwendungen, iPhone- und Android-Apps, Dashboards und interne Werkzeuge.",
+   "tagline": "Software that does not exist yet, built one working piece at a time.",
+   "tagline_de": "Software, die es noch nicht gibt, gebaut ein funktionierendes Stück nach dem anderen.",
+   "intro": "Web applications, phone apps, dashboards and internal tools. You get the smallest part that does real work first, use it, and then decide about the rest.",
+   "intro_de": "Webanwendungen, Handy-Apps, Dashboards und interne Werkzeuge. Sie bekommen zuerst den kleinsten Teil, der echte Arbeit leistet, nutzen ihn und entscheiden dann über den Rest.",
+   "from": "from €1,900",
+   "from_de": "ab 1.900 €",
+   "includes": [
+    ["Web applications", "Webanwendungen"],
+    ["iPhone and Android apps", "iPhone- und Android-Apps"],
+    ["Dashboards with your own figures", "Dashboards mit Ihren eigenen Zahlen"],
+    ["Internal tools for your team", "Interne Werkzeuge für Ihr Team"],
+    ["Sign-in, roles, data export and account deletion", "Anmeldung, Rollen, Datenexport und Kontolöschung"],
+    ["Hosting, updates and support after the launch", "Hosting, Updates und Betreuung nach dem Start"]
    ],
-   "name_de": "Shops & Websites",
-   "tagline_de": "Gestaltet, gebaut und übergeben, damit Sie ihn selbst führen können.",
-   "intro_de": "Von der Landingpage bis zum kompletten Shopify-Shop, der Bestellungen annimmt.",
-   "from_de": "ab 1.000 €",
-   "price": 1000,
-   "slug_de": "shops-und-websites",
-   "card": "From a landing page to a Shopify store. Designed, built and handed over so you can run it yourself.",
-   "card_de": "Von der Landingpage bis zum Shopify-Shop. Gestaltet, gebaut und übergeben, damit Sie ihn selbst führen können.",
-   "monthly": false
+   "offers": [
+    {
+     "title": "The first working piece",
+     "text": "The smallest part that already does real work, in one to two weeks. Use it, then decide about the rest.",
+     "price": "from €1,900",
+     "title_de": "Das erste funktionierende Stück",
+     "text_de": "Der kleinste Teil, der schon echte Arbeit leistet, in ein bis zwei Wochen. Nutzen Sie ihn, dann entscheiden Sie über den Rest.",
+     "price_de": "ab 1.900 €"
+    },
+    {
+     "title": "Phone apps",
+     "text": "For iPhone and Android, from the first screen to the release in both stores.",
+     "price": "from €6,900",
+     "title_de": "Handy-Apps",
+     "text_de": "Für iPhone und Android, vom ersten Bildschirm bis zur Veröffentlichung in beiden Stores.",
+     "price_de": "ab 6.900 €"
+    },
+    {
+     "title": "Web applications",
+     "text": "Software that runs in the browser, for your customers or your team: sign-in, roles, your data, your rules.",
+     "price": "By scope",
+     "title_de": "Webanwendungen",
+     "text_de": "Software, die im Browser läuft, für Ihre Kunden oder Ihr Team: Anmeldung, Rollen, Ihre Daten, Ihre Regeln.",
+     "price_de": "Nach Umfang"
+    },
+    {
+     "title": "Dashboards & internal tools",
+     "text": "One screen with the figures that matter, from your own data, and the small tools your team uses every day.",
+     "price": "By scope",
+     "title_de": "Dashboards & interne Werkzeuge",
+     "text_de": "Ein Bildschirm mit den Zahlen, auf die es ankommt, aus Ihren eigenen Daten, und die kleinen Werkzeuge, die Ihr Team jeden Tag braucht.",
+     "price_de": "Nach Umfang"
+    }
+   ]
+  },
+  {
+   "slug": "white-label-apps",
+   "slug_de": "white-label-apps",
+   "motif": "whitelabel",
+   "name": "White-label apps",
+   "name_de": "White-Label-Apps",
+   "short": "White-label",
+   "short_de": "White-Label",
+   "card": "Our finished app foundation, in your name, look and words. For any industry, with full support.",
+   "card_de": "Unser fertiges App-Fundament, in Ihrem Namen, Ihrem Auftritt und Ihren Worten. Für jede Branche, mit voller Betreuung.",
+   "tagline": "Your own app, already built. In your name.",
+   "tagline_de": "Ihre eigene App, schon gebaut. In Ihrem Namen.",
+   "intro": "Alongo is our white-label app: a finished, tested foundation for iPhone, Android and the web. We fit it to your organisation, build what is missing and look after it.",
+   "intro_de": "Alongo ist unsere White-Label-App: ein fertiges, getestetes Fundament für iPhone, Android und das Web. Wir passen es an Ihre Organisation an, bauen, was fehlt, und betreuen es.",
+   "from": "Offer after a first conversation",
+   "from_de": "Angebot nach einem ersten Gespräch",
+   "offers": []
+  },
+  {
+   "slug": "automation",
+   "slug_de": "automatisierung",
+   "motif": "flow",
+   "name": "Automation & integrations",
+   "name_de": "Automatisierung & Integrationen",
+   "short": "Automation",
+   "short_de": "Automatisierung",
+   "card": "Shop, bookkeeping, shipping, mail and calendars connected. Routine work done by programs.",
+   "card_de": "Shop, Buchhaltung, Versand, E-Mail und Kalender verbunden. Routinearbeit, erledigt von Programmen.",
+   "tagline": "The routine work, done by programs.",
+   "tagline_de": "Die Routinearbeit, erledigt von Programmen.",
+   "intro": "You keep the decisions. Programs do the copying, tagging, booking and mailing, and connect the systems you already use.",
+   "intro_de": "Sie behalten die Entscheidungen. Programme übernehmen Abtippen, Markieren, Buchen und Versenden und verbinden die Systeme, die Sie schon nutzen.",
+   "from": "from €290",
+   "from_de": "ab 290 €",
+   "includes": [
+    ["Shop, bookkeeping, shipping, mail and calendars connected", "Shop, Buchhaltung, Versand, E-Mail und Kalender verbunden"],
+    ["Orders to invoice, label and tracking mail without typing", "Von der Bestellung zu Rechnung, Etikett und Sendungs-Mail ohne Abtippen"],
+    ["Scheduled jobs: every morning, every hour, every month", "Geplante Abläufe: jeden Morgen, jede Stunde, jeden Monat"],
+    ["Data moved from one system to another", "Daten von einem System ins andere übertragen"],
+    ["An alarm when a job fails", "Ein Alarm, wenn ein Ablauf scheitert"]
+   ],
+   "offers": [
+    {
+     "title": "One routine job, automated",
+     "text": "A low-stock warning, a tag on wholesale customers, a sales mail at seven every morning. Built and tested.",
+     "price": "from €290",
+     "title_de": "Eine Routinearbeit, automatisiert",
+     "text_de": "Eine Warnung bei knappem Lager, eine Markierung für Großkunden, ein Umsatz-Mail jeden Morgen um sieben. Gebaut und getestet.",
+     "price_de": "ab 290 €"
+    },
+    {
+     "title": "Orders without copying",
+     "text": "From order to invoice, shipping label and tracking mail without anyone typing it again.",
+     "price": "from €900",
+     "title_de": "Bestellungen ohne Abtippen",
+     "text_de": "Von der Bestellung zu Rechnung, Versandetikett und Sendungs-Mail, ohne dass jemand etwas zweimal eintippt.",
+     "price_de": "ab 900 €"
+    },
+    {
+     "title": "Bookkeeping connection",
+     "text": "Sales, refunds and fees land in your bookkeeping on the right accounts. A clean month for your bookkeeper.",
+     "price": "from €900",
+     "title_de": "Anbindung an die Buchhaltung",
+     "text_de": "Umsätze, Rückerstattungen und Gebühren landen auf den richtigen Konten. Ein sauberer Monat für Ihre Buchhaltung.",
+     "price_de": "ab 900 €"
+    },
+    {
+     "title": "Connecting your systems",
+     "text": "Shop, shipping, mail, calendar and the tools your team uses, connected so that each knows what the others know.",
+     "price": "By scope",
+     "title_de": "Ihre Systeme verbinden",
+     "text_de": "Shop, Versand, E-Mail, Kalender und die Werkzeuge Ihres Teams, so verbunden, dass jedes weiß, was die anderen wissen.",
+     "price_de": "Nach Umfang"
+    },
+    {
+     "title": "Scheduled jobs & data moves",
+     "text": "Jobs that run on their own at set times, and data moved from an old system to a new one, checked line by line.",
+     "price": "By scope",
+     "title_de": "Geplante Abläufe & Datenumzüge",
+     "text_de": "Abläufe, die zu festen Zeiten von selbst laufen, und Daten, die von einem alten System in ein neues umziehen, Zeile für Zeile geprüft.",
+     "price_de": "Nach Umfang"
+    }
+   ]
+  },
+  {
+   "slug": "programming",
+   "slug_de": "programmierung",
+   "motif": "code",
+   "name": "Custom programming",
+   "name_de": "Individuelle Programmierung",
+   "short": "Programming",
+   "short_de": "Programmierung",
+   "card": "Product builders, private apps and AI assistants that work by your rules. Or work by the hour.",
+   "card_de": "Produkt-Konfiguratoren, private Apps und KI-Assistenten, die nach Ihren Regeln arbeiten. Oder Arbeit nach Stunden.",
+   "tagline": "What no ready-made app does, built for you alone.",
+   "tagline_de": "Was keine fertige App kann, gebaut nur für Sie.",
+   "intro": "Custom features, product builders, private apps and assistants that follow written rules. For what fits nowhere else, work by the hour with a ceiling.",
+   "intro_de": "Eigene Funktionen, Produkt-Konfiguratoren, private Apps und Assistenten, die schriftlichen Regeln folgen. Für alles, was sonst nirgends passt: Arbeit nach Stunden mit Obergrenze.",
+   "from": "from €1,400",
+   "from_de": "ab 1.400 €",
+   "includes": [
+    ["Product builders with live picture and price", "Produkt-Konfiguratoren mit Bild und Preis in Echtzeit"],
+    ["Private apps inside your Shopify admin", "Private Apps in Ihrem Shopify-Admin"],
+    ["AI assistants that act on written rules, with a spending cap", "KI-Assistenten, die nach schriftlichen Regeln handeln, mit Kostendeckel"],
+    ["Scripts and tools for one specific job", "Skripte und Werkzeuge für eine bestimmte Aufgabe"],
+    ["Work by the hour, always with an agreed ceiling", "Arbeit nach Stunden, immer mit vereinbarter Obergrenze"]
+   ],
+   "offers": [
+    {
+     "title": "Product builder",
+     "text": "Engraving, sizes, sets, colours: buyers compose the product and watch picture and price change.",
+     "price": "from €1,400",
+     "title_de": "Produkt-Konfigurator",
+     "text_de": "Gravur, Größen, Sets, Farben: Kunden stellen das Produkt zusammen und sehen Bild und Preis sich ändern.",
+     "price_de": "ab 1.400 €"
+    },
+    {
+     "title": "Your own small app",
+     "text": "A program inside your shop's admin that does the one job no store app does, the way you work.",
+     "price": "from €2,400",
+     "title_de": "Ihre eigene kleine App",
+     "text_de": "Ein Programm im Admin Ihres Shops, das genau die eine Aufgabe erledigt, die keine Store-App kann, so wie Sie arbeiten.",
+     "price_de": "ab 2.400 €"
+    },
+    {
+     "title": "AI that works by your rules",
+     "text": "An assistant that reads mail, orders or documents and acts on written rules, with a spending cap. Unsure? A person decides.",
+     "price": "from €2,400",
+     "title_de": "KI, die nach Ihren Regeln arbeitet",
+     "text_de": "Ein Assistent, der E-Mails, Bestellungen oder Dokumente liest und nach schriftlichen Regeln handelt, mit Kostendeckel. Unsicher? Dann entscheidet ein Mensch.",
+     "price_de": "ab 2.400 €"
+    },
+    {
+     "title": "Work by the hour",
+     "text": "For what fits no line here. Always with a ceiling agreed before we start.",
+     "price": "€120 / hour",
+     "title_de": "Arbeit nach Stunden",
+     "text_de": "Für alles, was in keine Zeile hier passt. Immer mit einer Obergrenze, vereinbart vor dem Start.",
+     "price_de": "120 € / Stunde"
+    }
+   ]
+  },
+  {
+   "slug": "security-and-backups",
+   "slug_de": "sicherheit-und-backups",
+   "motif": "shield",
+   "name": "Security & backups",
+   "name_de": "Sicherheit & Backups",
+   "short": "Security",
+   "short_de": "Sicherheit",
+   "card": "Security checks with your written permission, hardening, tested backups and monitoring.",
+   "card_de": "Sicherheitsprüfungen mit Ihrer schriftlichen Erlaubnis, Härtung, geprüfte Backups und Überwachung.",
+   "tagline": "Checked, hardened, backed up. And a plan for the bad day.",
+   "tagline_de": "Geprüft, gehärtet, gesichert. Und ein Plan für den schlechten Tag.",
+   "intro": "We test your website, shop or app for weak points, close them, and make sure that a copy of your data exists somewhere else and can be brought back.",
+   "intro_de": "Wir prüfen Ihre Website, Ihren Shop oder Ihre App auf Schwachstellen, schließen sie und sorgen dafür, dass eine Kopie Ihrer Daten an einem anderen Ort liegt und sich zurückholen lässt.",
+   "from": "By scope",
+   "from_de": "Nach Umfang",
+   "includes": [
+    ["Security check of a website, shop or app (penetration test), with your written permission", "Sicherheitsprüfung einer Website, eines Shops oder einer App (Penetrationstest), mit Ihrer schriftlichen Erlaubnis"],
+    ["A report with every finding by severity, and how to fix it", "Ein Bericht mit jedem Befund nach Schweregrad und wie er sich beheben lässt"],
+    ["A re-test after the fixes", "Eine erneute Prüfung nach den Korrekturen"],
+    ["Hardening: accounts and access, updates, headers, secrets, rate limits", "Härtung: Konten und Zugänge, Updates, Header, Geheimnisse, Begrenzung von Anfragen"],
+    ["Daily backup of a Shopify shop's data to separate storage, with a tested restore", "Tägliche Sicherung der Daten eines Shopify-Shops auf getrenntem Speicher, mit geprüfter Wiederherstellung"],
+    ["Database and file backups for apps", "Datenbank- und Dateisicherungen für Apps"],
+    ["Monitoring, and a written routine for an emergency", "Überwachung und ein schriftlicher Ablauf für den Notfall"]
+   ],
+   "offers": [
+    {
+     "title": "Security check",
+     "text": "We test your website, shop or app the way an attacker would, only with your written permission. You get every finding by severity with how to fix it, and a re-test after the fixes.",
+     "price": "By scope",
+     "title_de": "Sicherheitsprüfung",
+     "text_de": "Wir prüfen Ihre Website, Ihren Shop oder Ihre App so, wie es ein Angreifer täte, nur mit Ihrer schriftlichen Erlaubnis. Sie erhalten jeden Befund nach Schweregrad mit dem Weg zur Behebung und eine erneute Prüfung nach den Korrekturen.",
+     "price_de": "Nach Umfang"
+    },
+    {
+     "title": "Hardening",
+     "text": "Accounts and access, two-step sign-in, updates, security headers, secrets out of the code, limits on logins and forms.",
+     "price": "By scope",
+     "title_de": "Härtung",
+     "text_de": "Konten und Zugänge, Anmeldung in zwei Schritten, Updates, Sicherheits-Header, Geheimnisse raus aus dem Code, Begrenzungen bei Logins und Formularen.",
+     "price_de": "Nach Umfang"
+    },
+    {
+     "title": "Shopify backup",
+     "text": "Your shop's data every day to separate storage, with a restore that has been tested. We run exactly this for a Shopify shop today.",
+     "price": "By scope",
+     "title_de": "Shopify-Backup",
+     "text_de": "Die Daten Ihres Shops jeden Tag auf getrennten Speicher, mit einer Wiederherstellung, die geprüft ist. Genau das betreiben wir heute für einen Shopify-Shop.",
+     "price_de": "Nach Umfang"
+    },
+    {
+     "title": "App backups",
+     "text": "Database and file backups on a schedule, kept in another place, with a restore that has been tried.",
+     "price": "By scope",
+     "title_de": "App-Backups",
+     "text_de": "Datenbank- und Dateisicherungen nach Plan, an einem anderen Ort aufbewahrt, mit einer Wiederherstellung, die ausprobiert ist.",
+     "price_de": "Nach Umfang"
+    },
+    {
+     "title": "Monitoring & emergency routine",
+     "text": "A watch that notices when something breaks, and a written plan for what happens then: who is told, what is switched off, what is restored.",
+     "price": "By scope",
+     "title_de": "Überwachung & Notfallablauf",
+     "text_de": "Eine Wache, die bemerkt, wenn etwas ausfällt, und ein schriftlicher Plan für das, was dann geschieht: wer informiert wird, was abgeschaltet wird, was wiederhergestellt wird.",
+     "price_de": "Nach Umfang"
+    }
+   ]
   },
   {
    "slug": "marketing",
-   "no": "02",
-   "name": "Marketing",
+   "slug_de": "marketing",
+   "motif": "growth",
+   "name": "Marketing & conversion",
+   "name_de": "Marketing & Conversion",
+   "short": "Marketing",
+   "short_de": "Marketing",
+   "card": "Being found, being chosen, being bought from again. One page of plain numbers a month.",
+   "card_de": "Gefunden werden, gewählt werden, wieder gekauft werden. Eine Seite mit klaren Zahlen pro Monat.",
    "tagline": "Being found, being chosen, being bought from again.",
-   "intro": "From the plan to the monthly report — one page, plain words, your numbers.",
-   "from": "€490",
+   "tagline_de": "Gefunden werden, gewählt werden, wieder gekauft werden.",
+   "intro": "From the plan to the monthly report: one page, plain words, your numbers.",
+   "intro_de": "Vom Plan bis zum Monatsbericht: eine Seite, klare Worte, Ihre Zahlen.",
+   "from": "from €490",
+   "from_de": "ab 490 €",
+   "includes": [
+    ["A plan on one page", "Ein Plan auf einer Seite"],
+    ["Posts, emails and texts for ads", "Posts, E-Mails und Texte für Anzeigen"],
+    ["Measuring, so that you know what works", "Messung, damit Sie wissen, was wirkt"],
+    ["Search basics and product lists", "Suchgrundlagen und Produktlisten"],
+    ["An email series for new and returning customers", "Eine E-Mail-Serie für neue und wiederkehrende Kunden"],
+    ["One page of report a month", "Eine Seite Bericht pro Monat"]
+   ],
    "offers": [
     {
      "title": "Starter kit",
@@ -101,110 +492,31 @@
      "text_de": "Drei Kanäle und ein Werbekonto bis 1.500 € im Monat. Eine Seite Bericht pro Monat, ein Gespräch, wann Sie wollen.",
      "price_de": "890 € / Monat"
     }
-   ],
-   "name_de": "Marketing",
-   "tagline_de": "Gefunden werden, gewählt werden, wieder gekauft werden.",
-   "intro_de": "Vom Plan bis zum Monatsbericht: eine Seite, klare Worte, Ihre Zahlen.",
-   "from_de": "ab 490 €",
-   "price": 490,
-   "slug_de": "marketing",
-   "card": "Get found. Get chosen. Bring customers back. Marketing that fits your store.",
-   "card_de": "Gefunden werden. Gewählt werden. Wieder gekauft werden. Marketing, das zu Ihrem Shop passt.",
-   "monthly": false
-  },
-  {
-   "slug": "automation",
-   "no": "03",
-   "name": "Automation",
-   "tagline": "The routine work of a shop, done by programs.",
-   "intro": "You keep the decisions. Programs do the copying, tagging, booking and mailing.",
-   "from": "€290",
-   "offers": [
-    {
-     "title": "One routine job, automated",
-     "text": "A low-stock warning, a tag on wholesale customers, a sales mail at seven every morning. Built and tested.",
-     "price": "from €290",
-     "title_de": "Eine Routinearbeit, automatisiert",
-     "text_de": "Eine Warnung bei knappem Lager, eine Markierung für Großkunden, ein Umsatz-Mail jeden Morgen um sieben. Gebaut und getestet.",
-     "price_de": "ab 290 €"
-    },
-    {
-     "title": "Orders without copying",
-     "text": "From order to invoice, shipping label and tracking mail without anyone typing it again.",
-     "price": "from €900",
-     "title_de": "Bestellungen ohne Abtippen",
-     "text_de": "Von der Bestellung zu Rechnung, Versandetikett und Sendungs-Mail, ohne dass jemand etwas zweimal eintippt.",
-     "price_de": "ab 900 €"
-    },
-    {
-     "title": "Bookkeeping connection",
-     "text": "Sales, refunds and fees land in your bookkeeping on the right accounts. A clean month for your bookkeeper.",
-     "price": "from €900",
-     "title_de": "Anbindung an die Buchhaltung",
-     "text_de": "Umsätze, Rückerstattungen und Gebühren landen auf den richtigen Konten. Ein sauberer Monat für Ihre Buchhaltung.",
-     "price_de": "ab 900 €"
-    }
-   ],
-   "name_de": "Automatisierung",
-   "tagline_de": "Die Routinearbeit eines Shops, erledigt von Programmen.",
-   "intro_de": "Sie behalten die Entscheidungen. Programme übernehmen Abtippen, Markieren, Buchen und Versenden.",
-   "from_de": "ab 290 €",
-   "price": 290,
-   "slug_de": "automatisierung",
-   "card": "Invoices, shipping, inventory and accounting. We connect the things that belong together.",
-   "card_de": "Rechnungen, Versand, Lager und Buchhaltung. Wir verbinden, was zusammengehört.",
-   "monthly": false
-  },
-  {
-   "slug": "programming",
-   "no": "04",
-   "name": "Programming",
-   "tagline": "What no app from the store does — built for your shop alone.",
-   "intro": "Custom features, product builders and private apps inside your Shopify admin.",
-   "from": "€1,400",
-   "offers": [
-    {
-     "title": "Product builder",
-     "text": "Engraving, sizes, sets, colours: buyers compose the product and watch picture and price change.",
-     "price": "from €1,400",
-     "title_de": "Produkt-Konfigurator",
-     "text_de": "Gravur, Größen, Sets, Farben: Kunden stellen das Produkt zusammen und sehen Bild und Preis sich ändern.",
-     "price_de": "ab 1.400 €"
-    },
-    {
-     "title": "Your own small app",
-     "text": "A program inside your shop's admin that does the one job no store app does, the way you work.",
-     "price": "from €2,400",
-     "title_de": "Ihre eigene kleine App",
-     "text_de": "Ein Programm im Admin Ihres Shops, das genau die eine Aufgabe erledigt, die keine Store-App kann, so wie Sie arbeiten.",
-     "price_de": "ab 2.400 €"
-    },
-    {
-     "title": "Work by the hour",
-     "text": "For what fits no line here. Always with a ceiling agreed before we start.",
-     "price": "€120 / hour",
-     "title_de": "Arbeit nach Stunden",
-     "text_de": "Für alles, was in keine Zeile hier passt. Immer mit einer Obergrenze, vereinbart vor dem Start.",
-     "price_de": "120 € / Stunde"
-    }
-   ],
-   "name_de": "Programmierung",
-   "tagline_de": "Was keine App aus dem Store kann, gebaut nur für Ihren Shop.",
-   "intro_de": "Eigene Funktionen, Produkt-Konfiguratoren und private Apps in Ihrem Shopify-Admin.",
-   "from_de": "ab 1.400 €",
-   "price": 1400,
-   "slug_de": "programmierung",
-   "card": "What no app in the store can do: custom features built specifically for your shop.",
-   "card_de": "Was keine App aus dem Store kann: individuelle Funktionen, gebaut nur für Ihren Shop.",
-   "monthly": false
+   ]
   },
   {
    "slug": "care",
-   "no": "05",
-   "name": "Ongoing care",
+   "slug_de": "betreuung",
+   "motif": "pulse",
+   "name": "Care & support",
+   "name_de": "Betreuung & Support",
+   "short": "Care",
+   "short_de": "Betreuung",
+   "card": "Hourly checks, updates, repairs and full support for everything we build.",
+   "card_de": "Stündliche Prüfungen, Updates, Reparaturen und volle Betreuung für alles, was wir bauen.",
    "tagline": "Someone watching your shop every hour.",
-   "intro": "And telling you once a month, on one page, what happened.",
-   "from": "€49 / month",
+   "tagline_de": "Jemand, der jede Stunde auf Ihren Shop schaut.",
+   "intro": "And telling you once a month, on one page, what happened. Full support for everything we build.",
+   "intro_de": "Und Ihnen einmal im Monat auf einer Seite sagt, was passiert ist. Volle Betreuung für alles, was wir bauen.",
+   "from": "from €49 / month",
+   "from_de": "ab 49 € / Monat",
+   "includes": [
+    ["An hourly check of front page, product, basket and checkout", "Eine stündliche Prüfung von Startseite, Produkt, Warenkorb und Kasse"],
+    ["Small changes and updates", "Kleine Änderungen und Updates"],
+    ["Weekly backups in the care plan", "Wöchentliche Sicherungen im Betreuungsplan"],
+    ["Repairs at a fixed price", "Reparaturen zum Festpreis"],
+    ["Full support for everything we build", "Volle Betreuung für alles, was wir bauen"]
+   ],
    "offers": [
     {
      "title": "The watch",
@@ -229,100 +541,77 @@
      "title_de": "Reparatur",
      "text_de": "Wir finden die Ursache, nennen einen Festpreis und beheben sie.",
      "price_de": "ab 190 €"
-    }
-   ],
-   "name_de": "Betreuung",
-   "tagline_de": "Jemand, der jede Stunde auf Ihren Shop schaut.",
-   "intro_de": "Und Ihnen einmal im Monat auf einer Seite sagt, was passiert ist.",
-   "from_de": "ab 49 € / Monat",
-   "price": 49,
-   "slug_de": "betreuung",
-   "card": "Someone keeping an eye on your shop. Regular checks and a heads-up when something is wrong.",
-   "card_de": "Jemand, der auf Ihren Shop schaut. Laufende Prüfungen und ein Hinweis, wenn etwas nicht stimmt.",
-   "monthly": true
-  },
-  {
-   "slug": "workshop",
-   "no": "06",
-   "name": "The workshop",
-   "tagline": "Software that doesn't exist yet.",
-   "intro": "Web applications, dashboards, AI assistants and phone apps — one working piece at a time.",
-   "from": "€1,900",
-   "offers": [
-    {
-     "title": "The first working piece",
-     "text": "The smallest part that already does real work, in one to two weeks. Use it, then decide about the rest.",
-     "price": "from €1,900",
-     "title_de": "Das erste funktionierende Stück",
-     "text_de": "Der kleinste Teil, der schon echte Arbeit leistet, in ein bis zwei Wochen. Nutzen Sie ihn, dann entscheiden Sie über den Rest.",
-     "price_de": "ab 1.900 €"
     },
     {
-     "title": "AI that works by your rules",
-     "text": "An assistant that reads mail, orders or documents and acts on written rules, with a spending cap. Unsure? A person decides.",
-     "price": "from €2,400",
-     "title_de": "KI, die nach Ihren Regeln arbeitet",
-     "text_de": "Ein Assistent, der E-Mails, Bestellungen oder Dokumente liest und nach schriftlichen Regeln handelt, mit Kostendeckel. Unsicher? Dann entscheidet ein Mensch.",
-     "price_de": "ab 2.400 €"
-    },
-    {
-     "title": "Phone apps",
-     "text": "For iPhone and Android, from the first screen to the release in both stores.",
-     "price": "from €6,900",
-     "title_de": "Handy-Apps",
-     "text_de": "Für iPhone und Android, vom ersten Bildschirm bis zur Veröffentlichung in beiden Stores.",
-     "price_de": "ab 6.900 €"
+     "title": "Full support",
+     "text": "For an app, a shop or a system we built: hosting, updates, new features and one contact who knows it.",
+     "price": "By scope",
+     "title_de": "Volle Betreuung",
+     "text_de": "Für eine App, einen Shop oder ein System, das wir gebaut haben: Hosting, Updates, neue Funktionen und ein Ansprechpartner, der es kennt.",
+     "price_de": "Nach Umfang"
     }
-   ],
-   "name_de": "Die Werkstatt",
-   "tagline_de": "Software, die es noch nicht gibt.",
-   "intro_de": "Webanwendungen, Dashboards, KI-Assistenten und Handy-Apps, ein funktionierendes Stück nach dem anderen.",
-   "from_de": "ab 1.900 €",
-   "price": 1900,
-   "slug_de": "werkstatt",
-   "card": "An idea that existing software cannot cover? We build the right solution.",
-   "card_de": "Eine Idee, für die es noch keine Software gibt? Wir bauen die passende Lösung.",
-   "monthly": false
+   ]
   }
+ ],
+ "redirects": [
+  {"en": "shops-and-websites", "de": "shops-und-websites", "to": "shopify"},
+  {"en": "workshop", "de": "werkstatt", "to": "app-development"}
  ],
  "work": [
   {
    "slug": "bearly",
-   "service": "shops-and-websites",
+   "service": "shopify",
    "name": "Bearly Straight",
-   "kind": "Shopify · design & development",
+   "kind": "Shopify shop, design and development",
+   "kind_de": "Shopify-Shop, Design und Umsetzung",
    "text": "Plush bear pairs for every kind of love, sold on pre-order. Brand design, catalog, gift pages, promotional pricing and checkout — all in Shopify.",
+   "text_de": "Plüschbären-Paare für jede Art von Liebe, auf Vorbestellung. Markenauftritt, Katalog, Geschenkseiten, Aktionspreise und Kasse — alles in Shopify.",
    "url": "https://bearlystraight.net",
    "host": "bearlystraight.net",
-   "kind_de": "Shopify · Design & Umsetzung",
-   "text_de": "Plüschbären-Paare für jede Art von Liebe, auf Vorbestellung. Markenauftritt, Katalog, Geschenkseiten, Aktionspreise und Kasse — alles in Shopify.",
+   "visual": "desktop",
    "tint": "rose"
   },
   {
    "slug": "grace",
-   "service": "workshop",
+   "service": "app-development",
    "name": "Grace for Every Day",
-   "kind": "Web & iPhone · app development",
+   "kind": "Website and iPhone app",
+   "kind_de": "Website und iPhone-App",
    "text": "A daily companion for Christian life. Bible verses, devotionals and study topics — as a website and an iPhone app, in English and Spanish.",
+   "text_de": "Ein täglicher Begleiter für das christliche Leben. Bibelverse, Andachten und Studienthemen — als Website und iPhone-App, auf Englisch und Spanisch.",
    "url": "https://graceforevery.day",
    "host": "graceforevery.day",
-   "kind_de": "Web & iPhone · App-Entwicklung",
-   "text_de": "Ein täglicher Begleiter für das christliche Leben. Bibelverse, Andachten und Studienthemen — als Website und iPhone-App, auf Englisch und Spanisch.",
+   "visual": "desktop",
+   "tint": "stone"
+  },
+  {
+   "slug": "alongo",
+   "service": "white-label-apps",
+   "name": "Alongo",
+   "kind": "White-label app, our own product",
+   "kind_de": "White-Label-App, unser eigenes Produkt",
+   "text": "Our app foundation for programmes, courses, coaching and communities: one codebase for iPhone, Android and the web, in each organisation's own look, words and languages. The demo is public: enter it with one tap.",
+   "text_de": "Unser App-Fundament für Programme, Kurse, Coaching und Gemeinschaften: eine Codebasis für iPhone, Android und das Web, im Auftritt, in den Worten und Sprachen der jeweiligen Organisation. Die Demo ist öffentlich: Sie betreten sie mit einem Tippen.",
+   "url": "https://alongo.azurenexus.com",
+   "host": "alongo.azurenexus.com",
+   "link": "Open the live demo",
+   "link_de": "Live-Demo öffnen",
+   "visual": "phones",
    "tint": "sage"
   },
   {
    "slug": "trading",
-   "service": "workshop",
-   "name": "Trading Platform",
+   "service": "app-development",
+   "name": "Trading platform",
    "name_de": "Trading-Plattform",
-   "kind": "Web application · private",
-   "kind_de": "Webanwendung · privat",
+   "kind": "Web application, private",
+   "kind_de": "Webanwendung, privat",
    "text": "A private research and trading desk for one investor: a stock scanner over about 550 US shares with 14 presets, each checked on history; a worldwide search for good companies at a low price across 34 countries; charts and studies. Every figure comes from its own data.",
    "text_de": "Ein privater Recherche- und Handelsplatz für einen Investor: ein Aktien-Scanner über rund 550 US-Aktien mit 14 Voreinstellungen, jede an der Geschichte geprüft; eine weltweite Suche nach guten Firmen zu tiefem Preis in 34 Ländern; Charts und Studien. Jede Zahl kommt aus eigenen Daten.",
    "url": "",
    "host": "",
+   "visual": "desktop",
    "tint": "slate"
   }
- ],
- "city_de": "Österreich"
+ ]
 }

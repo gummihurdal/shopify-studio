@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Builds the Kontor Studio site into docs/ (served by GitHub Pages at kontorstudio.eu).
 
-The design is the owner's Lovable design "kontor-studio-bilingual-showcase" (project f742b0c4, 2026-12-05):
-deep green on warm white, Georgia headings, Helvetica text, the same sections, class names and CSS
-(src/styles.css). Our own additions in the same look: one detail page per service with its offers and
-prices, the private trading project, the imprint and privacy texts.
+Design (2026-12-17 redo): "the merchant's office": deep Kontor green and brass on a cool paper ground,
+Instrument Serif for display, Geist for text and figures. Nine services of equal weight, one page each;
+the white-label app (Alongo) and security & backups have their own richer pages.
 
 German is the default at the root, English under /en/. Texts: T("English", "Deutsch") here,
-<key>_de in site.json. Plain CSS, no build step for styles.
+<key>_de in site.json. Plain CSS (src/styles.css), a small script (src/site.js), no outside requests.
 """
 from __future__ import annotations
 
@@ -22,26 +21,28 @@ ROOT = Path(__file__).resolve().parent
 SRC, OUT = ROOT / "src", ROOT / "docs"
 SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 SERVICES, WORK = SITE["services"], SITE["work"]
+SVC = {s["slug"]: s for s in SERVICES}
 BRAND = SITE["brand"]
 BASE = SITE["base_url"]
 B = urlparse(BASE).path
 HOST = BASE[: -len(B)] if B != "/" else BASE[:-1]
 EMAIL = SITE["contact_email"]
+DEMO = SITE["demo_url"]
 LEGAL = SITE.get("legal", {})
+V = SITE["updated"]
 
-LANG = "de"     # set per pass in main()
-CUR = ("home", None)  # page key and service slug being written, for the language switch
+LANG = "de"
+CUR = ("home", None)
 
-# page key -> (German path, English path), English under /en/
 ROUTES = {"home": ("", ""), "services": ("leistungen/", "services/"), "work": ("arbeiten/", "work/"),
           "process": ("prozess/", "process/"), "contact": ("kontakt/", "contact/"),
           "imprint": ("impressum/", "imprint/"), "privacy": ("datenschutz/", "privacy/")}
 NAMES = {"services": ("Services", "Leistungen"), "work": ("Work", "Arbeiten"), "process": ("Process", "Prozess"),
-         "contact": ("Send an inquiry", "Anfrage senden"), "imprint": ("Imprint", "Impressum"),
+         "contact": ("Contact", "Kontakt"), "imprint": ("Imprint", "Impressum"),
          "privacy": ("Privacy", "Datenschutz"), "home": ("Home", "Startseite")}
 
 
-def e(s: str) -> str:
+def e(s) -> str:
     return html.escape(str(s), quote=True)
 
 
@@ -54,11 +55,10 @@ def F(o: dict, k: str) -> str:
 
 
 def path_of(key: str, lang: str, slug: str | None = None) -> str:
-    """Site path (no leading slash) of a page in a language."""
     de, en = ROUTES[key]
     p = de if lang == "de" else "en/" + en
     if slug:
-        s = next(x for x in SERVICES if x["slug"] == slug)
+        s = SVC[slug]
         p += (s["slug_de"] if lang == "de" else s["slug"]) + "/"
     return p
 
@@ -71,40 +71,115 @@ def a(path: str) -> str:
     return B + path
 
 
-# ---- icons (Lucide shapes, drawn inline: no outside requests)
+def L(lang: str | None = None) -> str:
+    return lang or LANG
+
+
+# ---- icons (Lucide shapes, drawn inline)
 
 ICONS = {
     "up-right": '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
-    "right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-    "globe": '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
-    "menu": '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+    "menu": '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',
     "x": '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     "check": '<path d="M20 6 9 17l-5-5"/>',
-    "package": '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.7 4.73a2 2 0 0 0 2 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/>',
-    "card": '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',
-    "file": '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
-    "layers": '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
-    "book": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
     "mail": '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
-    "shield": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
-    "bag": '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
-    "megaphone": '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
-    "workflow": '<rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/>',
-    "code": '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
-    "braces": '<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',
     "copy": '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
     "lock": '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    "play": '<path d="M6 4l14 8-14 8z"/>',
 }
-SERVICE_ICONS = ["bag", "megaphone", "workflow", "code", "shield", "braces"]
 
 
-def icon(name: str, size: int = 16, stroke: float = 2) -> str:
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
-            f'stroke="currentColor" stroke-width="{stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
+def icon(name: str, size: int = 16) -> str:
+    return (f'<svg class="i" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
 
 
-def money(n: int) -> str:
-    return f"{n:,}".replace(",", " " if LANG == "de" else ",")
+# ---- the nine drawn motifs (48 x 48; class "ac" is the brass stroke that draws itself on hover)
+
+MOTIFS = {
+    "web": '<rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 16h38"/><path d="M10 12.5h.01M14 12.5h.01"/>'
+           '<rect class="ac" pathLength="1" x="10" y="21" width="12" height="13" rx="1"/><path class="ac" pathLength="1" d="M27 22h11M27 27.5h11M27 33h7"/>',
+    "shop": '<path d="M9 17h30l-2.5 23h-25z"/><path class="ac" pathLength="1" d="M18 21v-6a6 6 0 0 1 12 0v6"/><path d="M17 31h14"/>',
+    "app": '<rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 9.5h6"/>'
+           '<rect class="ac" pathLength="1" x="18.5" y="15" width="11" height="9" rx="1.5"/><path class="ac" pathLength="1" d="M18.5 29h11M18.5 33.5h7"/>',
+    "whitelabel": '<rect x="4" y="13" width="15" height="27" rx="3"/><rect x="16.5" y="9" width="15" height="29" rx="3" class="fill"/>'
+                  '<rect class="ac fill" pathLength="1" x="29" y="5" width="15" height="31" rx="3"/><path d="M33.5 9h6"/>',
+    "flow": '<rect x="5" y="7" width="14" height="14" rx="3"/><rect x="29" y="27" width="14" height="14" rx="3"/>'
+            '<path class="ac" pathLength="1" d="M19 14h7a4 4 0 0 1 4 4v6m-3-3 3 3 3-3"/><path d="M29 34h-7a4 4 0 0 1-4-4v-6m3 3-3-3-3 3"/>',
+    "code": '<path d="M16 8h-2a3 3 0 0 0-3 3v7a3 3 0 0 1-3 3 3 3 0 0 1 3 3v7a3 3 0 0 0 3 3h2"/>'
+            '<path d="M32 8h2a3 3 0 0 1 3 3v7a3 3 0 0 0 3 3 3 3 0 0 0-3 3v7a3 3 0 0 1-3 3h-2"/><path class="ac" pathLength="1" d="m21 18-4 4 4 4m6-8 4 4-4 4"/>',
+    "shield": '<path d="M24 5 39 10v11c0 10-6.5 16.5-15 21-8.5-4.5-15-11-15-21V10z"/><path class="ac" pathLength="1" d="m17 23.5 5 5 9.5-10"/>',
+    "growth": '<path d="M6 41h36"/><rect x="10" y="29" width="6" height="12"/><rect x="21" y="23" width="6" height="18"/><rect x="32" y="15" width="6" height="26"/>'
+              '<path class="ac" pathLength="1" d="m8 22 9-7 8 4 13-11m-5 0h5v5"/>',
+    "pulse": '<circle cx="24" cy="24" r="18"/><path class="ac" pathLength="1" d="M9 25h7l3.5-8 5.5 15 3.5-8H39"/>',
+}
+
+
+def motif(name: str, cls: str = "motif") -> str:
+    return (f'<svg class="{cls}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true">{MOTIFS[name]}</svg>')
+
+
+MARK = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f3d34"/>'
+        '<path d="M11 8v16M11 17l9-9M14.5 14.5 21 24" stroke="#d6b35f" stroke-width="2.6" stroke-linecap="square" fill="none"/></svg>')
+
+
+# ---- frames: browser and phone, drawn in CSS around real screens
+
+def img(src: str, alt: str, w: int, h: int, lazy: bool = True, cls: str = "", srcset: str = "", sizes: str = "", prio: bool = False) -> str:
+    attrs = f' class="{cls}"' if cls else ""
+    if srcset:
+        attrs += f' srcset="{srcset}" sizes="{sizes}"'
+    attrs += ' loading="lazy"' if lazy else ""
+    attrs += ' fetchpriority="high"' if prio else ""
+    return f'<img src="{a(src)}"{attrs} alt="{e(alt)}" width="{w}" height="{h}" decoding="async">'
+
+
+def phone_img(path: str, alt: str, lazy=True, cls="") -> str:
+    """A phone screen (560 x 1212) with a 280 px twin for screens that do not need more."""
+    small = path.replace(".webp", "-280.webp")
+    return img(path, alt, 560, 1212, lazy, cls, f"{a(small)} 280w, {a(path)} 560w", "(min-width: 1000px) 220px, 30vw")
+
+
+def desktop_img(slug: str, alt: str, lazy=True, prio=False, cls="") -> str:
+    p = f"assets/work/{slug}-desktop"
+    return img(f"{p}-1200.webp", alt, 1200, 800, lazy, cls,
+               f"{a(p + '-800.webp')} 800w, {a(p + '-1200.webp')} 1200w, {a(p + '.webp')} 1600w",
+               "(min-width: 1100px) 680px, 92vw", prio)
+
+
+def browser(inner: str, addr: str, cls: str = "") -> str:
+    return (f'<div class="browser {cls}"><div class="b-bar" aria-hidden="true"><i></i><i></i><i></i>'
+            f'<span class="b-addr">{addr}</span></div><div class="b-screen">{inner}</div></div>')
+
+
+def phone(inner: str, cls: str = "") -> str:
+    return f'<div class="phone {cls}"><div class="p-screen">{inner}</div></div>'
+
+
+def addr(w: dict) -> str:
+    if w.get("host"):
+        return e(w["host"])
+    return f'{icon("lock", 11)} {T("private", "privat")}'
+
+
+def alongo_img(screen: str, alt: str, lazy=True) -> str:
+    return phone_img(f"assets/work/alongo-{screen}-{LANG}.webp", alt, lazy)
+
+
+ALONGO_SCREENS = [
+    ("today", "Today: the next step of the programme", "Heute: der nächste Schritt im Programm"),
+    ("program", "Programme: week by week", "Programm: Woche für Woche"),
+    ("chat", "Group chat with chat rules", "Gruppenchat mit Chat-Regeln"),
+    ("results", "My results: first and latest answers", "Meine Ergebnisse: erste und letzte Antworten"),
+    ("certificate", "Certificate, ready as a PDF", "Zertifikat, fertig als PDF"),
+    ("team", "Team console: what needs attention", "Team-Konsole: was Aufmerksamkeit braucht"),
+]
+
+
+def alongo_alt(screen: str) -> str:
+    s = next(x for x in ALONGO_SCREENS if x[0] == screen)
+    return T("Alongo app screen. ", "Bildschirm der App Alongo. ") + T(s[1], s[2])
 
 
 # ---- frame
@@ -123,71 +198,122 @@ def head(title: str, desc: str) -> str:
 <link rel="alternate" hreflang="de" href="{HOST}{u(key, slug, 'de')}">
 <link rel="alternate" hreflang="en" href="{HOST}{u(key, slug, 'en')}">
 <link rel="alternate" hreflang="x-default" href="{HOST}{u(key, slug, 'de')}">
+<meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{HOST}{u(key, slug)}">
 <meta property="og:locale" content="{T('en_GB', 'de_AT')}">
 <meta property="og:image" content="{BASE}assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(T('Kontor Studio: websites, shops, apps and the systems behind them', 'Kontor Studio: Websites, Shops, Apps und die Systeme dahinter'))}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f9f8f4">
+<meta name="theme-color" content="#0f3d34">
 <link rel="icon" href="{a('assets/favicon.svg')}" type="image/svg+xml">
-<link rel="stylesheet" href="{a('assets/site.css')}?v={SITE['updated']}">
-<script src="{a('assets/site.js')}?v={SITE['updated']}" defer></script>
+<link rel="preload" href="{a('assets/fonts/geist.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{a('assets/fonts/instrument-serif.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{a('assets/site.css')}?v={V}">
+<script>document.documentElement.classList.add("js")</script>
+<script src="{a('assets/site.js')}?v={V}" defer></script>
 </head>
 <body>
-<div class="studio-site">
-<a href="#main" class="skip-link">{T('Skip to content', 'Zum Inhalt')}</a>
+<a href="#main" class="skip">{T('Skip to content', 'Zum Inhalt')}</a>
 """
 
 
-def wordmark() -> str:
-    return (f'<a href="{u("home")}" class="wordmark" aria-label="{BRAND}"><span class="brand-mark">k<span>.</span></span>'
-            f'<span>kontor<span class="wordmark-light">studio</span></span></a>')
+def brand_link() -> str:
+    return f'<a href="{u("home")}" class="brand" aria-label="{BRAND}, {T("home page", "Startseite")}">{MARK}<span>Kontor <b>Studio</b></span></a>'
+
+
+def lang_switch(cls: str = "lang") -> str:
+    key, slug = CUR
+    out = []
+    for lg in ("de", "en"):
+        if lg == LANG:
+            out.append(f'<span class="on" aria-current="true" lang="{lg}"><span class="sr">{T("Language: ", "Sprache: ")}</span>{lg.upper()}</span>')
+        else:
+            out.append(f'<a href="{u(key, slug, lg)}" hreflang="{lg}" lang="{lg}"><span class="sr">{"Auf Deutsch lesen: " if lg == "de" else "Read in English: "}</span>{lg.upper()}</a>')
+    return f'<div class="{cls}">{"".join(out)}</div>'
 
 
 def header() -> str:
     key, slug = CUR
-    other = "en" if LANG == "de" else "de"
-    nav = "".join(f'<a class="btn btn-nav" href="{u(k)}"{" aria-current=\"page\"" if key == k else ""}>{T(*NAMES[k])}</a>'
-                  for k in ("services", "work", "process"))
-    mobile = "".join(f'<a class="btn btn-nav" href="{u(k)}">{T(*NAMES[k])}</a>' for k in ("services", "work", "process", "contact"))
-    return f"""<header class="site-header">
-<div class="header-inner">
-{wordmark()}
-<nav class="desktop-nav" aria-label="{T('Main navigation', 'Hauptnavigation')}">{nav}</nav>
-<div class="header-actions">
-<a class="btn btn-nav language-link" href="{u(key, slug, other)}" hreflang="{other}" lang="{other}" aria-label="{T('Auf Deutsch wechseln', 'Switch to English')}">{icon('globe', 14)}{other.upper()}</a>
-<a class="btn btn-studio header-contact" href="{u('contact')}">{T(*NAMES['contact'])}{icon('up-right')}</a>
-<button class="btn btn-ghost mobile-toggle" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="{T('Menu', 'Menü')}">{icon('menu')}</button>
+    cur = lambda k, s=None: ' aria-current="page"' if (key == k and slug == s) else ""  # noqa: E731
+    panel = "".join(
+        f'<li><a href="{u("services", s["slug"])}"{cur("services", s["slug"])}>{motif(s["motif"], "motif sm")}'
+        f'<span><b>{e(F(s, "name"))}</b><small>{e(F(s, "card"))}</small></span></a></li>' for s in SERVICES)
+    msvc = "".join(f'<li><a href="{u("services", s["slug"])}">{motif(s["motif"], "motif sm")}{e(F(s, "name"))}</a></li>' for s in SERVICES)
+    wl = "white-label-apps"
+    return f"""<header class="hdr">
+<div class="wrap hdr-in">
+{brand_link()}
+<nav class="nav" aria-label="{T('Main navigation', 'Hauptnavigation')}">
+<ul class="nav-l">
+<li class="has-panel"><a href="{u('services')}"{cur('services')}>{T(*NAMES['services'])}<svg class="i chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+<div class="panel"><ul class="panel-grid">{panel}</ul></div></li>
+<li><a href="{u('services', wl)}"{cur('services', wl)}>{T('White-label apps', 'White-Label-Apps')}</a></li>
+<li><a href="{u('work')}"{cur('work')}>{T(*NAMES['work'])}</a></li>
+<li><a href="{u('process')}"{cur('process')}>{T(*NAMES['process'])}</a></li>
+</ul>
+</nav>
+<div class="hdr-act">
+{lang_switch()}
+<a class="btn btn-brass hdr-cta" href="{u('contact')}">{T('Send an inquiry', 'Anfrage senden')}</a>
+<button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">{T('Menu', 'Menü')}</span>{icon('menu', 22)}</button>
 </div>
 </div>
-<nav class="mobile-nav" id="menu" aria-label="{T('Mobile navigation', 'Mobile Navigation')}" hidden>{mobile}</nav>
+<div class="mnav" id="menu" hidden>
+<div class="wrap">
+<p class="mnav-h">{T(*NAMES['services'])}</p>
+<ul class="mnav-svc">{msvc}</ul>
+<ul class="mnav-pages">
+<li><a href="{u('services')}">{T('All services', 'Alle Leistungen')}</a></li>
+<li><a href="{u('work')}">{T(*NAMES['work'])}</a></li>
+<li><a href="{u('process')}">{T(*NAMES['process'])}</a></li>
+<li><a href="{u('contact')}">{T(*NAMES['contact'])}</a></li>
+</ul>
+<a class="btn btn-brass mnav-cta" href="{u('contact')}">{T('Send an inquiry', 'Anfrage senden')}</a>
+</div>
+</div>
 </header>
 <main id="main">
 """
 
 
+def vat_note() -> str:
+    if not LEGAL.get("vat_note"):
+        return ""
+    return T("Final prices. As a small business, we do not charge VAT (§ 6 (1) 27 Austrian VAT Act).",
+             "Endpreise. Als Kleinunternehmen berechnen wir keine Umsatzsteuer (§ 6 Abs. 1 Z 27 UStG).")
+
+
 def footer() -> str:
-    key, slug = CUR
-    other = "en" if LANG == "de" else "de"
+    svc = "".join(f'<li><a href="{u("services", s["slug"])}">{e(F(s, "name"))}</a></li>' for s in SERVICES)
     return f"""</main>
-<footer class="site-footer">
-<div class="footer-top">
-{wordmark()}
-<p>{T('A small studio. For good digital work.', 'Ein kleines Studio. Für gute digitale Arbeit.')}</p>
-<a href="mailto:{e(EMAIL)}">{e(EMAIL)}{icon('up-right')}</a>
+<footer class="ftr">
+<div class="wrap">
+<div class="ftr-top">
+<div class="ftr-brand">{brand_link()}
+<p>{T('Websites, shops, apps and the systems behind them. Designed and built in Vienna, for clients across Europe.', 'Websites, Shops, Apps und die Systeme dahinter. Gestaltet und gebaut in Wien, für Kunden in ganz Europa.')}</p>
+<a class="ftr-mail" href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></div>
+<nav class="ftr-cols" aria-label="{T('Footer', 'Fußzeile')}">
+<div><p class="ftr-h">{T(*NAMES['services'])}</p><ul>{svc}</ul></div>
+<div><p class="ftr-h">Studio</p><ul>
+<li><a href="{u('services')}">{T('All services', 'Alle Leistungen')}</a></li>
+<li><a href="{u('work')}">{T(*NAMES['work'])}</a></li>
+<li><a href="{u('process')}">{T(*NAMES['process'])}</a></li>
+<li><a href="{u('contact')}">{T(*NAMES['contact'])}</a></li>
+<li><a href="{DEMO}" rel="noopener">{T('Alongo live demo', 'Alongo Live-Demo')}</a></li></ul></div>
+<div><p class="ftr-h">{T('Legal', 'Rechtliches')}</p><ul>
+<li><a href="{u('imprint')}">{T(*NAMES['imprint'])}</a></li>
+<li><a href="{u('privacy')}">{T(*NAMES['privacy'])}</a></li></ul>
+<p class="ftr-h ftr-h2">{T('Language', 'Sprache')}</p>{lang_switch('lang lang-ftr')}</div>
+</nav>
 </div>
-<div class="footer-bottom">
-<span>© 2026 {BRAND} <span class="footer-location">· {T('Austria, for all of Europe', 'Österreich, für ganz Europa')}</span></span>
-<div>
-<a class="btn btn-nav" href="{u('imprint')}">{T(*NAMES['imprint'])}</a>
-<a class="btn btn-nav" href="{u('privacy')}">{T(*NAMES['privacy'])}</a>
-<a class="btn btn-nav" href="{u(key, slug, other)}" hreflang="{other}" lang="{other}">{T('Deutsch', 'English')}</a>
-</div>
+<div class="ftr-bot"><span>© 2026 {BRAND}, {T('Vienna', 'Wien')}</span><span>{vat_note()}</span></div>
 </div>
 </footer>
-</div>
 </body>
 </html>
 """
@@ -201,129 +327,237 @@ def page(key: str, title: str, desc: str, body: str, slug: str | None = None) ->
     target.write_text(head(title, desc) + header() + body + footer(), encoding="utf-8")
 
 
-# ---- sections (as in the Lovable design)
+# ---- sections
 
-TASKS = [("card", "Payment received", "Zahlung eingegangen", "09:41:07"), ("file", "Invoice sent", "Rechnung gesendet", "09:41:08"),
-         ("package", "Shipping label printed", "Versandetikett gedruckt", "09:41:08"), ("layers", "Inventory updated", "Lagerbestand aktualisiert", "09:41:09"),
-         ("book", "Added to accounting", "In der Buchhaltung verbucht", "09:41:09"), ("mail", "Thank-you email scheduled", "Danke-Mail geplant", "09:41:10")]
-
-
-def order_demo() -> str:
-    tasks = "".join(f'<div class="task">{icon(i, 17)}<div><span>{T(en, de)}</span><small>{t}</small></div>'
-                    f'<span class="task-check">{icon("check", 12)}</span></div>' for i, en, de, t in TASKS)
-    return f"""<div class="section demo-section">
-<section class="order-demo" aria-label="{T('Example of an automated order', 'Beispiel einer automatisierten Bestellung')}">
-<div class="demo-topline"><span><span class="status-dot"></span> {T('LESS ROUTINE. MORE ROOM TO GROW.', 'WENIGER ROUTINE. MEHR FREIRAUM.')}</span><span class="demo-tag">SHOPIFY × KONTOR</span></div>
-<div class="demo-body">
-<div class="order-receipt"><div class="receipt-icon">{icon('package', 21)}</div><div>
-<span class="eyebrow">{T('NEW ORDER', 'NEUE BESTELLUNG')} #1042</span>
-<h3>{T('A good start.', 'Ein guter Anfang.')}</h3>
-<p>{T('1 × House espresso', '1 × Hausespresso')}<span>16,00 €</span></p>
-<span class="payment-label">{icon('check', 12)} {T('Paid by card', 'Mit Karte bezahlt')}</span>
-</div></div>
-<div class="order-connector">{icon('up-right', 20)}</div>
-<div class="task-grid">{tasks}</div>
+def hero() -> str:
+    projects = [w for w in WORK if w["visual"] == "desktop"]
+    radios = "".join(f'<input class="sr sc-r" type="radio" name="showcase" id="sc-{w["slug"]}" value="{w["slug"]}"{" checked" if i == 0 else ""}>'
+                     for i, w in enumerate(projects))
+    shots = "".join(desktop_img(w["slug"], f'{F(w, "name")}: {T("the website on a computer", "die Website auf einem Computer")}',
+                                lazy=i > 0, prio=i == 0, cls=f"sc sc-{w['slug']}") for i, w in enumerate(projects))
+    addrs = "".join(f'<span class="sc sc-{w["slug"]}">{addr(w)}</span>' for w in projects)
+    phones = "".join(phone_img(f'assets/work/{w["slug"]}-phone.webp', f'{F(w, "name")}: {T("on a phone", "auf dem Handy")}', lazy=i > 0, cls=f"sc sc-{w['slug']}")
+                     for i, w in enumerate(projects))
+    tabs = "".join(f'<label for="sc-{w["slug"]}"><b>{e(F(w, "name"))}</b><span>{e(F(w, "kind"))}</span></label>' for w in projects)
+    return f"""<section class="hero dark">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="hero-pre">Kontor Studio, {T('Vienna', 'Wien')}</p>
+<h1>{T('Websites, shops and apps. Built exactly, looked after reliably.', 'Websites, Shops und Apps. Exakt gebaut, verlässlich betreut.')}</h1>
+<p class="lead">{T('We design and build websites, Shopify shops, apps and white-label apps, automate routine work, program what does not exist yet, and secure and back up what is running.',
+                   'Wir gestalten und bauen Websites, Shopify-Shops, Apps und White-Label-Apps, automatisieren Routinearbeit, programmieren, was es noch nicht gibt, und sichern, was läuft.')}</p>
+<div class="actions">
+<a class="btn btn-brass btn-lg" href="{u('contact')}">{T('Send an inquiry', 'Anfrage senden')}</a>
+<a class="btn btn-line btn-lg" href="{u('work')}">{T('See the work', 'Arbeiten ansehen')}</a>
 </div>
-<div class="demo-bottom"><span>{T('Six tasks. Three seconds. Nobody typed a thing.', 'Sechs Aufgaben. Drei Sekunden. Niemand hat etwas getippt.')}</span>
-<span>{icon('shield', 15)} {T('The watch', 'Die Wache')}<span class="watch-note"> · {T('Example: 720 checks / month', 'Beispiel: 720 Prüfungen / Monat')}</span></span></div>
+</div>
+<fieldset class="showcase">
+<legend class="sr">{T('Show a project', 'Projekt zeigen')}</legend>
+{radios}
+<div class="stage">
+<div class="browser hero-browser"><div class="b-bar" aria-hidden="true"><i></i><i></i><i></i><span class="b-addr">{addrs}</span></div><div class="b-screen">{shots}</div></div>
+<div class="phone hero-phone"><div class="p-screen">{phones}</div></div>
+</div>
+<div class="sc-tabs">{tabs}</div>
+</fieldset>
+</div>
 </section>
-</div>
 """
 
 
-def price_tag(s: dict) -> str:
-    month = f' <small>/ {T("month", "Monat")}</small>' if s.get("monthly") else ""
-    return f'<span>{T("from", "ab")} <strong>{money(s["price"])} €</strong>{month}</span>'
+def section_head(h2: str, lead: str = "", cls: str = "") -> str:
+    return f'<div class="sh {cls}"><h2>{h2}</h2>' + (f'<p>{lead}</p>' if lead else "") + "</div>"
 
 
-def vat_note() -> str:
-    if not LEGAL.get("vat_note"):
-        return ""
-    return T("Final prices. As a small business, we do not charge VAT (§ 6 (1) 27 Austrian VAT Act).",
-             "Endpreise. Als Kleinunternehmen berechnen wir keine Umsatzsteuer (§ 6 Abs. 1 Z 27 UStG).")
+def services_grid(h: str = "h3") -> str:
+    cells = "".join(
+        f'<li><a class="svc" href="{u("services", s["slug"])}">{motif(s["motif"])}'
+        f'<{h}>{e(F(s, "name"))}</{h}><p>{e(F(s, "card"))}</p><span class="svc-price">{e(F(s, "from"))}</span></a></li>'
+        for s in SERVICES)
+    return f'<ul class="svc-grid">{cells}</ul>'
 
 
 def services_section() -> str:
-    cards = "".join(
-        f'<a href="{u("services", s["slug"])}" class="service-card"><div class="service-top">{icon(SERVICE_ICONS[i], 22, 1.4)}<span>0{i + 1}</span></div>'
-        f'<h3>{e(F(s, "name"))}</h3><p>{e(F(s, "card"))}</p><div class="service-bottom">{price_tag(s)}{icon("up-right", 20)}</div></a>'
-        for i, s in enumerate(SERVICES))
-    return f"""<section class="section services-section">
-<div class="section-heading"><div><span class="eyebrow">{T('WHAT WE DO', 'WAS WIR MACHEN')}</span>
-<h2>{T('Six areas. <em>One studio.</em>', 'Sechs Bereiche. <em>Ein Studio.</em>')}</h2></div>
-<p>{T('A clear scope. An agreed price. And a solution that fits your business.', 'Ein klarer Umfang. Ein vereinbarter Preis. Und eine Lösung, die zu Ihnen passt.')}</p></div>
-<div class="services-grid">{cards}</div>
-<p class="price-note">{vat_note()}</p>
+    return f"""<section class="sec light" id="services">
+<div class="wrap">
+{section_head(T('Nine services. One studio.', 'Neun Leistungen. Ein Studio.'),
+              T('From the first sketch to the nightly backup. Commission one, or several together, with one contact for all of it.',
+                'Vom ersten Entwurf bis zur nächtlichen Sicherung. Beauftragen Sie eine Leistung oder mehrere zusammen, mit einem Ansprechpartner für alles.'))}
+{services_grid()}
+<p class="note">{vat_note()}</p>
+</div>
 </section>
 """
+
+
+def work_visual(w: dict, n: int, big: bool = False) -> str:
+    name = F(w, "name")
+    if w["visual"] == "phones":
+        shots = "".join(phone(alongo_img(s, alongo_alt(s))) for s in ("program", "today", "chat"))
+        return f'<div class="wv wv-phones tint-{w["tint"]}">{shots}</div>'
+    pic = desktop_img(w["slug"], f'{name}: {T("on a computer", "auf einem Computer")}')
+    ph = phone_img(f'assets/work/{w["slug"]}-phone.webp', f'{name}: {T("on a phone", "auf dem Handy")}')
+    return f'<div class="wv tint-{w["tint"]}">{browser(pic, addr(w))}{phone(ph, "wv-phone")}</div>'
 
 
 def work_item(w: dict, n: int) -> str:
     name = F(w, "name")
-    pics = (f'<img class="desktop-preview" src="{a("assets/work/" + w["slug"] + "-desktop.webp")}" alt="{e(name)} {T("on a computer screen", "auf einem Bildschirm")}" loading="lazy" decoding="async">'
-            f'<img class="phone-preview" src="{a("assets/work/" + w["slug"] + "-phone.webp")}" alt="{e(name)} {T("on a phone", "auf dem Handy")}" loading="lazy" decoding="async">')
     if w.get("url"):
-        visual = (f'<a href="{e(w["url"])}" target="_blank" rel="noreferrer" class="work-visual {w["tint"]}-visual" aria-label="{e(name)}">'
-                  f'{pics}<span class="project-open">{icon("up-right", 22)}</span></a>')
-        link = f'<a class="text-link" href="{e(w["url"])}" target="_blank" rel="noreferrer">{e(w["host"])}{icon("up-right")}</a>'
+        label = F(w, "link") if w.get("link") else w["host"]
+        link = f'<a class="tlink" href="{e(w["url"])}" rel="noopener">{e(label)}{icon("up-right", 15)}<span class="sr"> ({T("opens the site", "öffnet die Seite")})</span></a>'
     else:
-        visual = f'<div class="work-visual {w["tint"]}-visual">{pics}<span class="project-open" title="{T("Private", "Privat")}">{icon("lock", 18)}</span></div>'
-        link = f'<span class="text-link is-private">{icon("lock", 14)}{T("Private: shown as pictures, no public address", "Privat: gezeigt als Bilder, ohne öffentliche Adresse")}</span>'
-    return (f'<article class="work-item">{visual}<div class="work-meta"><span>{e(F(w, "kind")).upper()}</span><span>0{n}</span></div>'
-            f'<h3>{e(name)}</h3><p>{e(F(w, "text"))}</p>{link}</article>')
+        link = f'<span class="tlink is-private">{icon("lock", 14)}{T("Private: shown as pictures, no public address", "Privat: gezeigt als Bilder, ohne öffentliche Adresse")}</span>'
+    svc = SVC[w["service"]]
+    return (f'<article class="work reveal">{work_visual(w, n)}<div class="work-txt">'
+            f'<p class="work-kind"><a href="{u("services", svc["slug"])}">{e(F(svc, "name"))}</a><span>{e(F(w, "kind"))}</span></p>'
+            f'<h3>{e(name)}</h3><p>{e(F(w, "text"))}</p>{link}</div></article>')
 
 
-def work_section(items: list | None = None) -> str:
+def work_section(items: list | None = None, title: str | None = None, cls: str = "white") -> str:
     items = items if items is not None else WORK
-    return f"""<section class="section work-section">
-<div class="section-heading"><div><span class="eyebrow">{T('FROM THE STUDIO', 'AUS DER WERKSTATT')}</span>
-<h2>{T('Not just concepts. <em>Real work.</em>', 'Nicht nur Entwürfe. <em>Echte Arbeit.</em>')}</h2></div>
-<p>{T('Designed, built and up and running. Two of them you can try for yourself.', 'Gestaltet, gebaut und in Betrieb. Zwei davon können Sie selbst ausprobieren.')}</p></div>
-<div class="work-grid">{"".join(work_item(w, WORK.index(w) + 1) for w in items)}</div>
-</section>
-"""
-
-
-def process_section() -> str:
-    steps = T([("Send an inquiry", "Your name, your idea and what matters to you. That is all we need to get started."),
-               ("Receive a fixed price", "Within one working day: what we will build, when it will be ready and one price for everything. Take your time to decide."),
-               ("Build & handover", "A landing page in 1–2 weeks, a full shop in a few weeks. Handed over so you can run it yourself.")],
-              [("Anfrage senden", "Ihr Name, Ihre Idee und was Ihnen wichtig ist. Mehr braucht es für den Anfang nicht."),
-               ("Fixpreis erhalten", "Innerhalb eines Werktags: was wir bauen, bis wann und ein Preis für alles. Sie entscheiden in Ruhe."),
-               ("Umsetzung & Übergabe", "Eine Landingpage in 1–2 Wochen, ein kompletter Shop in wenigen Wochen. Übergeben, damit Sie ihn selbst führen.")])
-    grid = "".join(f'<div class="process-step"><span class="step-number">0{i}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(steps, 1))
-    return f"""<section class="section process-section">
-<span class="eyebrow">{T('HOW WE WORK', 'SO ARBEITEN WIR')}</span>
-<h2>{T('A good plan.<br>No <em>surprises.</em>', 'Ein guter Plan.<br>Keine <em>Überraschungen.</em>')}</h2>
-<div class="process-grid">{grid}</div>
-</section>
-"""
-
-
-def contact_section(preselect: str = "shops-and-websites") -> str:
-    opts = "".join(f'<option value="{e(F(s, "name"))}"{" selected" if s["slug"] == preselect else ""}>{e(F(s, "name"))}</option>' for s in SERVICES)
-    opts += f'<option value="{T("Something else", "Etwas anderes")}">{T("Something else", "Etwas anderes")}</option>'
-    return f"""<section class="contact-section section">
-<div class="contact-layout">
-<div><span class="eyebrow">{T('THE FIRST STEP', 'DER ERSTE SCHRITT')}</span>
-<h2>{T('What do you have <em>in mind?</em>', 'Was haben Sie <em>vor?</em>')}</h2>
-<p>{T('Tell us about your project. Within one working day, you will receive a fixed-price quote. No commitment, no payment details.', 'Erzählen Sie uns von Ihrem Projekt. Innerhalb eines Werktags erhalten Sie ein Fixpreis-Angebot. Unverbindlich, ohne Zahlungsdaten.')}</p>
-<a class="contact-email" href="mailto:{e(EMAIL)}">{e(EMAIL)}{icon('up-right', 18)}</a></div>
-<form class="inquiry-form" id="brief" data-email="{e(EMAIL)}" novalidate>
-<div class="form-row">
-<label>{T('Your name', 'Ihr Name')}<input class="field" name="name" autocomplete="name" required maxlength="100" placeholder="{T('First and last name', 'Vor- und Nachname')}"></label>
-<label>{T('Email address', 'E-Mail-Adresse')}<input class="field" name="email" type="email" autocomplete="email" required maxlength="255" placeholder="name@unternehmen.at"></label>
+    head_ = section_head(title or T('Real work, running today.', 'Echte Arbeit, heute in Betrieb.'),
+                         T('A shop, a website with an iPhone app, our own white-label app and a private platform. Three of them you can open yourself.',
+                           'Ein Shop, eine Website mit iPhone-App, unsere eigene White-Label-App und eine private Plattform. Drei davon können Sie selbst öffnen.')
+                         if items is WORK else "")
+    return f"""<section class="sec {cls}">
+<div class="wrap">
+{head_}
+<div class="work-grid{' one' if len(items) == 1 else ''}">{"".join(work_item(w, WORK.index(w) + 1) for w in items)}</div>
 </div>
-<label>{T('What is your project?', 'Worum geht es?')}<select class="field project-select" name="project">{opts}</select></label>
-<label>{T('Your project', 'Ihr Projekt')}<textarea class="field" name="message" required maxlength="3000" rows="4" placeholder="{T('What would you like to build? What matters to you?', 'Was möchten Sie bauen? Was ist Ihnen wichtig?')}"></textarea></label>
-<div class="form-bottom"><span>{T('Your inquiry is prepared as an email.', 'Ihre Anfrage wird als E-Mail vorbereitet.')}</span>
-<button type="submit" class="btn btn-studio">{T('Prepare inquiry', 'Anfrage vorbereiten')}{icon('up-right')}</button></div>
-<p role="alert" class="form-error" id="brief-error" hidden data-msg="{T('Please enter your name, a valid email address and a message.', 'Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und eine Nachricht ein.')}"></p>
-<div class="draft-result" id="brief-note" role="status" hidden>
-<p>{icon('check')}{T('Your inquiry is ready. Send it with your email app.', 'Ihre Anfrage ist bereit. Senden Sie sie mit Ihrem E-Mail-Programm.')}</p>
-<div class="draft-actions">
-<a class="btn btn-studio" id="brief-mail" href="#">{icon('mail')}{T('Open email', 'E-Mail öffnen')}</a>
-<button type="button" class="btn btn-outline" id="brief-copy" data-done="{T('Copied', 'Kopiert')}" data-fail="{T('Could not copy. Please open your email app.', 'Kopieren nicht möglich. Bitte öffnen Sie Ihr E-Mail-Programm.')}">{icon('copy')}<span>{T('Copy inquiry', 'Anfrage kopieren')}</span></button>
+</section>
+"""
+
+
+def wl_teaser() -> str:
+    phones = "".join(phone(alongo_img(s, alongo_alt(s)), f"wlp wlp-{i}") for i, s in enumerate(("program", "today", "results")))
+    facts = [T("One codebase for iPhone, Android and the web", "Eine Codebasis für iPhone, Android und das Web"),
+             T("Your look, your words, your languages, your modules", "Ihr Auftritt, Ihre Worte, Ihre Sprachen, Ihre Module"),
+             T("Programmes, questionnaires, group chat, certificates, team console", "Programme, Fragebögen, Gruppenchat, Zertifikate, Team-Konsole"),
+             T("Database in Switzerland, in Zurich", "Datenbank in der Schweiz, in Zürich")]
+    lis = "".join(f'<li>{icon("check", 16)}{f}</li>' for f in facts)
+    return f"""<section class="sec dark wl-teaser">
+<div class="wrap wl-grid">
+<div class="wl-copy">
+<p class="pre">{T('White-label apps', 'White-Label-Apps')}</p>
+<h2>{T('A finished app. In your name.', 'Eine fertige App. In Ihrem Namen.')}</h2>
+<p class="lead">{T('Alongo is our own app foundation, tested and running. We give it your look and your words, build what is missing, and look after it. For seminars, courses, coaching, prevention programmes, onboarding or a members’ community.',
+                   'Alongo ist unser eigenes App-Fundament, getestet und in Betrieb. Wir geben ihm Ihren Auftritt und Ihre Worte, bauen, was fehlt, und betreuen es. Für Seminare, Kurse, Coaching, Präventionsprogramme, Onboarding oder eine Mitglieder-Gemeinschaft.')}</p>
+<ul class="ticks">{lis}</ul>
+<div class="actions">
+<a class="btn btn-brass btn-lg" href="{DEMO}" rel="noopener">{icon('play', 14)}{T('Open the live demo', 'Live-Demo öffnen')}</a>
+<a class="btn btn-line btn-lg" href="{u('services', 'white-label-apps')}">{T('How it works', 'So funktioniert es')}</a>
+</div>
+<p class="small">{T('In the demo you enter with one tap. The people and data in it are invented.', 'In die Demo gelangen Sie mit einem Tippen. Personen und Daten darin sind erfunden.')}</p>
+</div>
+<div class="wl-stage">{phones}</div>
+</div>
+</section>
+"""
+
+
+FINDINGS = [("h", "Admin sign-in without a second step", "Admin-Anmeldung ohne zweiten Schritt"),
+            ("h", "Outdated library with a known weakness", "Veraltete Bibliothek mit bekannter Schwachstelle"),
+            ("m", "Login form without a limit on attempts", "Login-Formular ohne Begrenzung der Versuche"),
+            ("m", "Security headers missing (CSP, HSTS)", "Sicherheits-Header fehlen (CSP, HSTS)"),
+            ("l", "Server names its software version", "Server nennt seine Softwareversion")]
+SEV = {"h": ("High", "Hoch"), "m": ("Medium", "Mittel"), "l": ("Low", "Niedrig")}
+
+
+def report_card() -> str:
+    rows = "".join(f'<li><span class="sev sev-{k}">{T(*SEV[k])}</span><span class="rp-t">{T(en, de)}</span>'
+                   f'<span class="rp-s">{icon("check", 13)}{T("Fixed, re-tested", "Behoben, erneut geprüft")}</span></li>' for k, en, de in FINDINGS)
+    counts = "".join(f'<div class="rp-c rp-c-{k}"><b>{n}</b><span>{T(*SEV[k])}</span></div>' for k, n in (("h", 2), ("m", 2), ("l", 1)))
+    return f"""<figure class="report">
+<div class="rp-head"><div><p class="rp-k">{T('Security check, report', 'Sicherheitsprüfung, Bericht')}</p><p class="rp-host">{T('your-shop.example', 'ihr-shop.example')}</p></div><span class="rp-tag">{T('Example', 'Beispiel')}</span></div>
+<div class="rp-sum">{counts}<div class="rp-c rp-done"><b>5/5</b><span>{T('closed', 'geschlossen')}</span></div></div>
+<ol class="rp-list">{rows}</ol>
+<figcaption>{T('An example with typical findings, not a client’s report.', 'Ein Beispiel mit typischen Befunden, kein Bericht eines Kunden.')}</figcaption>
+</figure>"""
+
+
+def security_teaser() -> str:
+    pts = [T("Only your own systems, only with your written permission", "Nur Ihre eigenen Systeme, nur mit Ihrer schriftlichen Erlaubnis"),
+           T("Every finding by severity, with how to fix it, and a re-test", "Jeder Befund nach Schweregrad, mit Lösungsweg, und eine erneute Prüfung"),
+           T("Daily backups to separate storage, with a restore that has been tested", "Tägliche Sicherungen auf getrenntem Speicher, mit geprüfter Wiederherstellung")]
+    lis = "".join(f'<li>{icon("check", 16)}{p}</li>' for p in pts)
+    return f"""<section class="sec light">
+<div class="wrap sec-split">
+<div>
+<p class="pre">{T('Security & backups', 'Sicherheit & Backups')}</p>
+<h2>{T('Checked, hardened, backed up.', 'Geprüft, gehärtet, gesichert.')}</h2>
+<p class="lead">{T('We look for the weak points of your website, shop or app before someone else does, close them, and keep a copy of your data somewhere else. We run a daily Shopify backup with a tested restore for a shop today.',
+                   'Wir suchen die Schwachstellen Ihrer Website, Ihres Shops oder Ihrer App, bevor es jemand anderer tut, schließen sie und bewahren eine Kopie Ihrer Daten an einem anderen Ort auf. Eine tägliche Shopify-Sicherung mit geprüfter Wiederherstellung betreiben wir heute für einen Shop.')}</p>
+<ul class="ticks">{lis}</ul>
+<a class="btn btn-green btn-lg" href="{u('services', 'security-and-backups')}">{T('Security & backups', 'Sicherheit & Backups')}</a>
+</div>
+{report_card()}
+</div>
+</section>
+"""
+
+
+def steps() -> list:
+    return T([("Inquiry", "You write what you have in mind. A few sentences are enough."),
+              ("First conversation", "We answer within one working day and talk through what you need, and what you do not."),
+              ("A fixed offer", "What we build, by when, and one price: fixed, or by the hour with an agreed ceiling. You decide in your own time."),
+              ("Building in steps", "You see a working piece early and have your say at every step."),
+              ("Handover & care", "Handed over so that you can run it yourself, or looked after by us if you prefer.")],
+             [("Anfrage", "Sie schreiben, was Sie vorhaben. Ein paar Sätze genügen."),
+              ("Erstes Gespräch", "Wir antworten innerhalb eines Werktags und klären im Gespräch, was Sie brauchen und was nicht."),
+              ("Ein festes Angebot", "Was wir bauen, bis wann, und ein Preis: fest oder nach Stunden mit vereinbarter Obergrenze. Sie entscheiden in Ruhe."),
+              ("Bauen in Schritten", "Sie sehen früh ein funktionierendes Stück und reden bei jedem Schritt mit."),
+              ("Übergabe & Betreuung", "Übergeben, damit Sie es selbst führen können, oder von uns betreut, wenn Sie das möchten.")])
+
+
+def steps_list(items: list, cls: str = "") -> str:
+    lis = "".join(f'<li><span class="st-n" aria-hidden="true">{i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(items, 1))
+    return f'<ol class="steps {cls}">{lis}</ol>'
+
+
+def process_section(cls: str = "white") -> str:
+    return f"""<section class="sec {cls}">
+<div class="wrap">
+{section_head(T('How a project runs.', 'So läuft ein Projekt.'), T('Five steps, the same for a landing page and for an app. No surprises in between.', 'Fünf Schritte, gleich für eine Landingpage wie für eine App. Ohne Überraschungen dazwischen.'))}
+{steps_list(steps())}
+</div>
+</section>
+"""
+
+
+def contact_section(preselect: str | None = None, compact: bool = False) -> str:
+    chips = "".join(
+        f'<label class="chip"><input type="radio" name="project" value="{e(F(s, "name"))}"{" checked" if s["slug"] == preselect else ""}>'
+        f'{motif(s["motif"], "motif xs")}<span>{e(F(s, "name"))}</span></label>' for s in SERVICES)
+    other = T("Something else", "Etwas anderes")
+    chips += f'<label class="chip"><input type="radio" name="project" value="{other}"{" checked" if preselect is None else ""}><span>{other}</span></label>'
+    nxt = T(["We read your inquiry and answer within one working day.", "A first conversation, by phone or video, about what you need.", "A written offer: scope, date and price."],
+            ["Wir lesen Ihre Anfrage und antworten innerhalb eines Werktags.", "Ein erstes Gespräch, am Telefon oder per Video, über das, was Sie brauchen.", "Ein schriftliches Angebot: Umfang, Termin und Preis."])
+    nx = "".join(f"<li>{x}</li>" for x in nxt)
+    head_ = "" if compact else (f"<h2>{T('Tell us what you have in mind.', 'Erzählen Sie uns, was Sie vorhaben.')}</h2>\n"
+                                f"<p class=\"lead\">{T('A few sentences are enough. No commitment, no payment details.', 'Ein paar Sätze genügen. Unverbindlich, ohne Zahlungsdaten.')}</p>\n")
+    return f"""<section class="sec dark contact" id="inquiry">
+<div class="wrap contact-grid">
+<div class="contact-copy">
+{head_}<p class="nx-h">{T('What happens next', 'Wie es weitergeht')}</p>
+<ol class="nx">{nx}</ol>
+<p class="contact-mail">{T('Or write directly:', 'Oder direkt schreiben:')} <a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></p>
+</div>
+<form class="form" id="brief" data-email="{e(EMAIL)}" novalidate>
+<fieldset class="chips"><legend>{T('What is it about?', 'Worum geht es?')}</legend>{chips}</fieldset>
+<div class="row2">
+<label class="fl">{T('Your name', 'Ihr Name')}<input class="field" name="name" autocomplete="name" required maxlength="100"></label>
+<label class="fl">{T('Email address', 'E-Mail-Adresse')}<input class="field" name="email" type="email" autocomplete="email" required maxlength="255"></label>
+</div>
+<label class="fl">{T('Company (optional)', 'Unternehmen (optional)')}<input class="field" name="company" autocomplete="organization" maxlength="120"></label>
+<label class="fl">{T('Your project', 'Ihr Vorhaben')}<textarea class="field" name="message" required maxlength="3000" rows="5" placeholder="{T('What would you like to build or change? What matters to you?', 'Was möchten Sie bauen oder ändern? Was ist Ihnen wichtig?')}"></textarea></label>
+<div class="form-bot"><p>{T('Nothing is sent from this page: your inquiry is prepared as an email for your own mail app.', 'Diese Seite sendet nichts: Ihre Anfrage wird als E-Mail für Ihr eigenes E-Mail-Programm vorbereitet.')}</p>
+<button type="submit" class="btn btn-green btn-lg">{T('Prepare inquiry', 'Anfrage vorbereiten')}</button></div>
+<p role="alert" class="form-err" id="brief-error" hidden data-msg="{T('Please enter your name, a valid email address and a few words about your project.', 'Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und ein paar Worte zu Ihrem Vorhaben ein.')}"></p>
+<div class="draft" id="brief-note" role="status" hidden>
+<p>{icon('check', 18)}{T('Your inquiry is ready. Send it with your email app, or copy it.', 'Ihre Anfrage ist bereit. Senden Sie sie mit Ihrem E-Mail-Programm oder kopieren Sie sie.')}</p>
+<div class="draft-act">
+<a class="btn btn-green" id="brief-mail" href="mailto:{e(EMAIL)}">{icon('mail')}{T('Open email', 'E-Mail öffnen')}</a>
+<button type="button" class="btn btn-ghost" id="brief-copy" data-done="{T('Copied', 'Kopiert')}" data-fail="{T('Could not copy. Please open your email app.', 'Kopieren nicht möglich. Bitte öffnen Sie Ihr E-Mail-Programm.')}">{icon('copy')}<span>{T('Copy inquiry', 'Anfrage kopieren')}</span></button>
 </div></div>
 </form>
 </div>
@@ -331,86 +565,357 @@ def contact_section(preselect: str = "shops-and-websites") -> str:
 """
 
 
-def intro(key: str, h1: str) -> str:
-    return f'<section class="page-intro"><span class="eyebrow">KONTOR STUDIO · {T(*NAMES[key]).upper()}</span><h1>{h1}</h1></section>\n'
+def intro(h1: str, lead: str = "", crumb: str = "", extra: str = "", cls: str = "") -> str:
+    c = f'<nav class="crumb" aria-label="{T("You are here", "Sie sind hier")}">{crumb}</nav>' if crumb else ""
+    ld = f'<p class="lead">{lead}</p>' if lead else ""
+    return f'<section class="intro dark {cls}"><div class="wrap intro-grid"><div class="intro-copy">{c}<h1>{h1}</h1>{ld}</div>{extra}</div></section>\n'
 
 
 # ---- pages
 
 def home() -> str:
-    return f"""<section class="home-hero">
-<div class="hero-eyebrow"><span class="status-dot"></span>{T('SMALL WEB STUDIO · AUSTRIA', 'KLEINES WEBSTUDIO · ÖSTERREICH')}</div>
-<h1>{T('Shops, built<br>to <em>sell.</em>', 'Shops, gebaut,<br>um zu <em>verkaufen.</em>')}</h1>
-<p>{T('We build Shopify stores, websites and everything around them. <br>One clear fixed price. Agreed before we begin.', 'Wir gestalten Shopify-Shops, Websites und alles rundherum. <br>Ein klarer Fixpreis. Vereinbart, bevor wir anfangen.')}</p>
-<div class="hero-actions">
-<a class="btn btn-studio" href="{u('contact')}">{T(*NAMES['contact'])}{icon('up-right')}</a>
-<a class="btn btn-quiet" href="{u('work')}">{T('View our work', 'Arbeiten ansehen')}{icon('right')}</a>
+    return hero() + services_section() + work_section() + wl_teaser() + security_teaser() + process_section() + contact_section()
+
+
+def services_page() -> str:
+    rows = []
+    for s in SERVICES:
+        offers = "".join(f'<li><span>{e(F(o, "title"))}</span><i aria-hidden="true"></i><b>{e(F(o, "price"))}</b></li>' for o in s["offers"])
+        if not offers:
+            offers = f'<li><span>{T("Foundation, adaptation and support", "Fundament, Anpassung und Betreuung")}</span><i aria-hidden="true"></i><b>{e(F(s, "from"))}</b></li>'
+        rows.append(f'<article class="idx reveal"><a class="idx-h" href="{u("services", s["slug"])}">{motif(s["motif"])}<h2>{e(F(s, "name"))}</h2></a>'
+                    f'<p>{e(F(s, "card"))}</p><ul class="ledger">{offers}</ul>'
+                    f'<a class="tlink" href="{u("services", s["slug"])}">{T("More about ", "Mehr zu ")}{e(F(s, "short"))}</a></article>')
+    return (intro(T("Nine services, equal in weight. One studio for all of them.", "Neun Leistungen, gleich gewichtet. Ein Studio für alle."),
+                  T("Each service has its own page with what it includes and what it costs. New services without a published price get a written offer after a first conversation.",
+                    "Jede Leistung hat eine eigene Seite mit Umfang und Preis. Für Leistungen ohne veröffentlichten Preis erhalten Sie nach einem ersten Gespräch ein schriftliches Angebot."))
+            + f'<section class="sec light"><div class="wrap">{services_grid("h2")}</div></section>'
+            + f'<section class="sec white"><div class="wrap">{section_head(T("The price list", "Die Preisliste"), vat_note())}<div class="idx-grid">{"".join(rows)}</div></div></section>'
+            + process_section("light") + contact_section())
+
+
+def offers_block(s: dict) -> str:
+    rows = "".join(f'<li class="offer"><div><h3>{e(F(o, "title"))}</h3><p>{e(F(o, "text"))}</p></div><i aria-hidden="true"></i>'
+                   f'<b class="{"price" if any(ch.isdigit() for ch in o["price"]) else "price scope"}">{e(F(o, "price"))}</b></li>' for o in s["offers"])
+    return f"""<section class="sec white">
+<div class="wrap">
+{section_head(T('Offers and prices', 'Angebote und Preise'), T('Prices with a figure are fixed. “By scope” means a written offer after a first conversation.', 'Preise mit Zahl sind fest. „Nach Umfang“ heißt: ein schriftliches Angebot nach einem ersten Gespräch.'))}
+<ul class="offers">{rows}</ul>
+<p class="note">{vat_note()}</p>
 </div>
-<div class="hero-signature">{BRAND} <span>—</span> {T('Good work. Clear price.', 'Gute Arbeit. Klarer Preis.')}</div>
 </section>
-{order_demo()}{services_section()}{work_section()}{process_section()}{contact_section()}"""
+"""
+
+
+def includes_block(s: dict) -> str:
+    lis = "".join(f'<li>{icon("check", 16)}<span>{T(en, de)}</span></li>' for en, de in s.get("includes", []))
+    return f"""<section class="sec light">
+<div class="wrap sec-split narrow-l">
+<div>{section_head(T('What it covers', 'Was dazugehört'))}</div>
+<ul class="incl">{lis}</ul>
+</div>
+</section>
+"""
+
+
+def other_services(s: dict) -> str:
+    others = [o for o in SERVICES if o is not s]
+    cells = "".join(f'<li><a href="{u("services", o["slug"])}">{motif(o["motif"], "motif sm")}<span>{e(F(o, "name"))}</span></a></li>' for o in others)
+    return f'<section class="sec light others"><div class="wrap"><p class="others-h">{T("The other eight services", "Die anderen acht Leistungen")}</p><ul class="others-grid">{cells}</ul></div></section>\n'
+
+
+def crumb(s: dict) -> str:
+    return f'<a href="{u("services")}">{T(*NAMES["services"])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(F(s, "name"))}</span>'
+
+
+def service_intro(s: dict, extra: str = "") -> str:
+    side = extra or f'<div class="intro-motif">{motif(s["motif"], "motif xl")}<p class="intro-price"><span>{T("Price", "Preis")}</span><b>{e(F(s, "from"))}</b></p></div>'
+    acts = (f'<div class="actions"><a class="btn btn-brass btn-lg" href="#inquiry">{T("Send an inquiry", "Anfrage senden")}</a>'
+            f'<a class="btn btn-line btn-lg" href="{u("work")}">{T("See the work", "Arbeiten ansehen")}</a></div>')
+    return (f'<section class="intro dark svc-intro"><div class="wrap intro-grid"><div class="intro-copy">'
+            f'<nav class="crumb" aria-label="{T("You are here", "Sie sind hier")}">{crumb(s)}</nav>'
+            f'<h1>{e(F(s, "tagline"))}</h1><p class="lead">{e(F(s, "intro"))}</p>{acts}</div>{side}</div></section>\n')
 
 
 def service_page(s: dict) -> str:
-    i = SERVICES.index(s)
-    offers = "".join(
-        f'<div class="service-card offer-card"><div class="service-top">{icon(SERVICE_ICONS[i], 22, 1.4)}<span>0{n}</span></div>'
-        f'<h3>{e(F(o, "title"))}</h3><p>{e(F(o, "text"))}</p><div class="service-bottom"><span><strong>{e(F(o, "price"))}</strong></span></div></div>'
-        for n, o in enumerate(s["offers"], 1))
-    others = "".join(f'<a class="chip" href="{u("services", o["slug"])}">{e(F(o, "name"))}</a>' for o in SERVICES if o is not s)
+    if s["slug"] == "white-label-apps":
+        return wl_page(s)
     work = [w for w in WORK if w["service"] == s["slug"]]
-    return (f'<section class="page-intro"><a class="back-link" href="{u("services")}">← {T("All services", "Alle Leistungen")}</a>'
-            f'<span class="eyebrow">KONTOR STUDIO · {e(F(s, "name")).upper()}</span><h1>{e(F(s, "tagline"))}</h1>'
-            f'<p class="intro-text">{e(F(s, "intro"))}</p></section>\n'
-            f'<section class="section services-section"><div class="services-grid offers-grid">{offers}</div><p class="price-note">{vat_note()}</p>'
-            f'<div class="chips"><span class="eyebrow">{T("OTHER AREAS", "WEITERE BEREICHE")}</span>{others}</div></section>\n'
-            + (work_section(work) if work else "") + contact_section(s["slug"]))
+    mid = security_extra() if s["slug"] == "security-and-backups" else ""
+    return (service_intro(s) + includes_block(s) + mid + offers_block(s)
+            + (work_section(work, T("From our work", "Aus unserer Arbeit"), "light") if work else "")
+            + other_services(s) + contact_section(s["slug"]))
+
+
+def security_extra() -> str:
+    days = T(["Mon", "Tue", "Wed", "Thu", "Fri"], ["Mo", "Di", "Mi", "Do", "Fr"])
+    rows = "".join(f'<li><span class="bk-d">{d}</span><span class="bk-t">03:00</span><span class="bk-w">{T("Products, customers, orders", "Produkte, Kunden, Bestellungen")}</span>'
+                   f'<span class="bk-ok">{icon("check", 13)}{T("complete", "vollständig")}</span></li>' for d in days)
+    rows += f'<li class="bk-restore"><span class="bk-d">{icon("check", 14)}</span><span class="bk-w">{T("Restore tested on a separate copy", "Wiederherstellung an einer getrennten Kopie geprüft")}</span></li>'
+    perm = T("We test only systems that belong to you, or that you are entitled to have tested, and only after you have given us written permission that names what we may test and when. We never test systems of third parties.",
+             "Wir prüfen nur Systeme, die Ihnen gehören oder die Sie prüfen lassen dürfen, und erst nach Ihrer schriftlichen Erlaubnis, die festhält, was wir prüfen dürfen und wann. Systeme Dritter prüfen wir nie.")
+    sec_steps = T([("Scope & written permission", "What we test, from where, in which time window. Signed by you before we start."),
+                   ("The check", "We test from outside like an attacker would, carefully, without harming your data or your customers."),
+                   ("The report", "Every finding by severity: what it is, why it matters and how to fix it, in plain words."),
+                   ("Fixes", "Your team fixes it, or we do. Hardening where it is needed."),
+                   ("Re-test", "We test again and confirm in writing what is closed.")],
+                  [("Umfang & schriftliche Erlaubnis", "Was wir prüfen, von wo, in welchem Zeitfenster. Von Ihnen unterschrieben, bevor wir beginnen."),
+                   ("Die Prüfung", "Wir prüfen von außen, wie es ein Angreifer täte, sorgfältig und ohne Ihren Daten oder Kunden zu schaden."),
+                   ("Der Bericht", "Jeder Befund nach Schweregrad: was er ist, warum er zählt und wie er sich beheben lässt, in klaren Worten."),
+                   ("Korrekturen", "Ihr Team behebt, oder wir tun es. Härtung, wo sie nötig ist."),
+                   ("Erneute Prüfung", "Wir prüfen noch einmal und bestätigen schriftlich, was geschlossen ist.")])
+    return f"""<section class="sec white">
+<div class="wrap">
+<div class="permit"><svg class="permit-i" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 5h17l8 8v30H13z"/><path d="M30 5v8h8"/><path d="M19 23h13M19 29h13M19 35h7"/><path d="m33 38 3 3 6-7" stroke-width="2"/></svg>
+<div><h2>{T('Only your own systems. Only with written permission.', 'Nur Ihre eigenen Systeme. Nur mit schriftlicher Erlaubnis.')}</h2><p>{perm}</p></div></div>
+</div>
+</section>
+<section class="sec light">
+<div class="wrap sec-split">
+<div>{section_head(T('A security check, step by step', 'Eine Sicherheitsprüfung, Schritt für Schritt'))}{steps_list(sec_steps, 'steps-v')}</div>
+{report_card()}
+</div>
+</section>
+<section class="sec white">
+<div class="wrap sec-split rev">
+<div>
+<h2 class="h2">{T('A backup only counts once it has been restored.', 'Eine Sicherung zählt erst, wenn sie zurückgespielt wurde.')}</h2>
+<p class="lead">{T('A Shopify shop keeps products, customers, orders and pages on Shopify’s servers, and a mistake or a bad app can still delete them. We copy your shop’s data every day to separate storage, and test the restore on a separate copy. We run exactly this for a Shopify shop today. For apps we back up databases and files the same way.',
+                   'Ein Shopify-Shop hält Produkte, Kunden, Bestellungen und Seiten auf den Servern von Shopify, und ein Fehler oder eine schlechte App kann sie trotzdem löschen. Wir kopieren die Daten Ihres Shops jeden Tag auf getrennten Speicher und prüfen die Wiederherstellung an einer getrennten Kopie. Genau das betreiben wir heute für einen Shopify-Shop. Für Apps sichern wir Datenbanken und Dateien auf dieselbe Weise.')}</p>
+<p class="small">{T('We hold no security certification and do not claim one.', 'Wir haben keine Sicherheitszertifizierung und behaupten keine.')}</p>
+</div>
+<figure class="backup"><div class="rp-head"><div><p class="rp-k">{T('Backup log', 'Sicherungsprotokoll')}</p><p class="rp-host">{T('your-shop.example', 'ihr-shop.example')}</p></div><span class="rp-tag">{T('Example', 'Beispiel')}</span></div>
+<ul class="bk">{rows}</ul></figure>
+</div>
+</section>
+"""
+
+
+def wl_modules() -> list:
+    return [
+        ("One codebase", "Eine Codebasis", "iPhone, Android and the web from the same code, so every improvement reaches all three.", "iPhone, Android und das Web aus demselben Code, so erreicht jede Verbesserung alle drei."),
+        ("Your look and words", "Ihr Auftritt und Ihre Worte", "Each organisation gets its own colours, type, name, vocabulary, languages and modules.", "Jede Organisation bekommt eigene Farben, Schrift, Namen, Begriffe, Sprachen und Module."),
+        ("Programmes, week by week", "Programme, Woche für Woche", "What is next and what is done, assignments from the team, own goals and habits.", "Was als Nächstes kommt und was erledigt ist, Aufgaben vom Team, eigene Ziele und Gewohnheiten."),
+        ("Questionnaires and results", "Fragebögen und Ergebnisse", "Scored questionnaires at the start and the end. Each person sees their first and latest answers side by side.", "Ausgewertete Fragebögen zu Beginn und am Ende. Jede Person sieht ihre ersten und letzten Antworten nebeneinander."),
+        ("Group chat with moderation", "Gruppenchat mit Moderation", "Chat rules before the first message; members report a message, the team sees the report and decides.", "Chat-Regeln vor der ersten Nachricht; Mitglieder melden eine Nachricht, das Team sieht die Meldung und entscheidet."),
+        ("Daily messages", "Tägliche Impulse", "A message a day on the Today screen, written by the team for a programme or for one group.", "Eine Nachricht pro Tag auf dem Heute-Bildschirm, vom Team geschrieben für ein Programm oder eine Gruppe."),
+        ("Certificates as PDF", "Zertifikate als PDF", "Issued when a person completes: name, programme, dates and what they achieved, on one A4 page.", "Ausgestellt, wenn eine Person abschließt: Name, Programm, Daten und was sie erreicht hat, auf einer A4-Seite."),
+        ("Bookings and catalogue", "Buchungen und Katalog", "The organisation lists what it offers; people join, or ask to join, with one button.", "Die Organisation zeigt, was sie anbietet; Menschen treten bei oder fragen um Aufnahme, mit einem Knopf."),
+        ("Team console with reports", "Team-Konsole mit Berichten", "What needs attention today, groups, messages, and a report per group and per person.", "Was heute Aufmerksamkeit braucht, Gruppen, Nachrichten und ein Bericht pro Gruppe und pro Person."),
+        ("Sign-in by emailed code", "Anmeldung per E-Mail-Code", "No password to forget: a code by email, sent in the organisation’s name.", "Kein Passwort zum Vergessen: ein Code per E-Mail, im Namen der Organisation."),
+        ("Works offline", "Funktioniert offline", "What is saved on the phone stays readable without a connection.", "Was auf dem Handy gespeichert ist, bleibt ohne Verbindung lesbar."),
+        ("Data export and deletion", "Datenexport und Löschung", "Each person downloads their data and deletes their account in the app, without writing to anyone.", "Jede Person lädt ihre Daten herunter und löscht ihr Konto in der App, ohne jemandem schreiben zu müssen."),
+        ("Database in Switzerland", "Datenbank in der Schweiz", "The data is stored in Zurich.", "Die Daten liegen in Zürich."),
+        ("Languages", "Sprachen", "English and German ship today. Further languages are added per customer.", "Englisch und Deutsch sind enthalten. Weitere Sprachen kommen pro Kunde dazu."),
+    ]
+
+
+VOCAB = [  # (key, EN label, DE label, EN next, DE next, EN lead, DE lead, EN people, DE people)
+    ("seminar", "Seminar", "Seminar", "Evening 3 of 8 is next", "Abend 3 von 8 ist der nächste", "Your seminar leader", "Ihre Seminarleitung", "12 participants", "12 Teilnehmende"),
+    ("course", "Course", "Kurs", "Lesson 3 of 8 is next", "Lektion 3 von 8 ist die nächste", "Your teacher", "Ihre Kursleitung", "12 learners", "12 Lernende"),
+    ("coaching", "Coaching", "Coaching", "Session 3 of 8 is next", "Sitzung 3 von 8 ist die nächste", "Your coach", "Ihr Coach", "12 clients", "12 Klientinnen und Klienten"),
+    ("community", "Community", "Community", "Meeting 3 of 8 is next", "Treffen 3 von 8 ist das nächste", "Your host", "Ihre Gruppenleitung", "12 members", "12 Mitglieder"),
+]
+
+
+def vocab_demo() -> str:
+    radios = "".join(f'<input class="sr vc-r" type="radio" name="vocab" id="vc-{k}"{" checked" if i == 0 else ""}>' for i, (k, *_r) in enumerate(VOCAB))
+    labels = "".join(f'<label for="vc-{k}">{T(en, de)}</label>' for k, en, de, *_r in VOCAB)
+    cards = "".join(f'<div class="vc vc-{k}"><p class="vc-k">{T(en, de)}</p><p class="vc-next">{T(n_en, n_de)}</p>'
+                    f'<p class="vc-row"><span>{T(l_en, l_de)}</span><span>{T(p_en, p_de)}</span></p></div>'
+                    for k, en, de, n_en, n_de, l_en, l_de, p_en, p_de in VOCAB)
+    return f"""<fieldset class="vocab">
+<legend>{T('Same app, other words. Choose a kind:', 'Dieselbe App, andere Worte. Wählen Sie eine Art:')}</legend>
+{radios}<div class="vc-tabs">{labels}</div>
+<div class="vc-card" aria-live="polite">{cards}</div>
+<p class="small">{T('These are the app’s real vocabulary sets, shown here as text.', 'Das sind die echten Begriffssätze der App, hier als Text gezeigt.')}</p>
+</fieldset>"""
+
+
+def wl_page(s: dict) -> str:
+    trio = "".join(phone(alongo_img(x, alongo_alt(x), lazy=False), f"wlp wlp-{i}") for i, x in enumerate(("program", "today", "chat")))
+    acts = (f'<div class="actions"><a class="btn btn-brass btn-lg" href="{DEMO}" rel="noopener">{icon("play", 14)}{T("Open the live demo", "Live-Demo öffnen")}</a>'
+            f'<a class="btn btn-line btn-lg" href="#inquiry">{T("Send an inquiry", "Anfrage senden")}</a></div>'
+            f'<p class="small">{T("In the demo you enter with one tap, as a participant, as the team or as the admin. The people and data in it are invented.", "In die Demo gelangen Sie mit einem Tippen, als teilnehmende Person, als Team oder als Admin. Personen und Daten darin sind erfunden.")}</p>')
+    intro_ = (f'<section class="intro dark svc-intro wl-intro"><div class="wrap intro-grid"><div class="intro-copy">'
+              f'<nav class="crumb" aria-label="{T("You are here", "Sie sind hier")}">{crumb(s)}</nav>'
+              f'<h1>{e(F(s, "tagline"))}</h1><p class="lead">{e(F(s, "intro"))}</p>{acts}</div><div class="wl-stage">{trio}</div></div></section>\n')
+    mods = "".join(f'<li><h3>{T(a_, b_)}</h3><p>{T(c_, d_)}</p></li>' for a_, b_, c_, d_ in wl_modules())
+    gallery = "".join(f'<figure>{phone(alongo_img(k, alongo_alt(k)))}<figcaption>{T(en, de)}</figcaption></figure>' for k, en, de in ALONGO_SCREENS)
+    inds = T([("Seminar companion", "Between the evenings: what comes next, materials, the group chat, the questionnaire at the start and at the end."),
+              ("Course app", "Lessons week by week, assignments, progress, and a certificate when the course is done."),
+              ("Coaching programme", "Sessions, goals and habits of the week, and a direct line to the coach."),
+              ("Patient or prevention programme", "A guided programme with daily messages, questionnaires and results over time."),
+              ("Onboarding & training", "New colleagues get their first weeks as a programme, the team sees who is where."),
+              ("Association or community", "A members’ app with groups, chat, a catalogue of what is on and daily news.")],
+             [("Seminar-Begleiter", "Zwischen den Abenden: was als Nächstes kommt, Materialien, der Gruppenchat, der Fragebogen zu Beginn und am Ende."),
+              ("Kurs-App", "Lektionen Woche für Woche, Aufgaben, Fortschritt und ein Zertifikat, wenn der Kurs abgeschlossen ist."),
+              ("Coaching-Programm", "Sitzungen, Ziele und Gewohnheiten der Woche und ein direkter Draht zum Coach."),
+              ("Patienten- oder Präventionsprogramm", "Ein begleitetes Programm mit täglichen Impulsen, Fragebögen und Ergebnissen über die Zeit."),
+              ("Onboarding & Schulung", "Neue Kolleginnen und Kollegen erhalten ihre ersten Wochen als Programm, das Team sieht, wer wo steht."),
+              ("Verein oder Gemeinschaft", "Eine Mitglieder-App mit Gruppen, Chat, einem Katalog der Angebote und täglichen Nachrichten.")])
+    ind = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in inds)
+    work_steps = T([("First conversation and the demo with your case", "You tell us about your organisation; we go through the live demo together with your own programme in mind."),
+                    ("Your look, your words, your languages", "We set the foundation up in your colours, type and name, with your vocabulary and languages, and choose the modules you need."),
+                    ("What is missing, designed and built", "New modules, features and connections to your systems: we design and build them, one working piece at a time."),
+                    ("Launch", "Your own app in the stores under your name, or your own space inside Alongo that your people open with a company code."),
+                    ("Full support", "Hosting, updates, new features and a named contact who knows your app.")],
+                   [("Erstes Gespräch und die Demo mit Ihrem Fall", "Sie erzählen von Ihrer Organisation; wir gehen die Live-Demo gemeinsam durch, mit Ihrem eigenen Programm vor Augen."),
+                    ("Ihr Auftritt, Ihre Worte, Ihre Sprachen", "Wir richten das Fundament in Ihren Farben, Ihrer Schrift und Ihrem Namen ein, mit Ihren Begriffen und Sprachen, und wählen die Module, die Sie brauchen."),
+                    ("Was fehlt, gestaltet und gebaut", "Neue Module, Funktionen und Verbindungen zu Ihren Systemen: Wir gestalten und bauen sie, ein funktionierendes Stück nach dem anderen."),
+                    ("Start", "Ihre eigene App in den Stores unter Ihrem Namen, oder Ihr eigener Bereich in Alongo, den Ihre Leute mit einem Firmencode öffnen."),
+                    ("Volle Betreuung", "Hosting, Updates, neue Funktionen und ein fester Ansprechpartner, der Ihre App kennt.")])
+    own = T([("Yours", ["Your brand: name, logo, colours, type", "Your content: programmes, texts, questionnaires, materials", "Your data, and your people’s data, which they can export or delete themselves"]),
+             ("Licensed", ["The Alongo foundation: its code and its modules", "Updates and improvements to the foundation, as part of the licence"]),
+             ("Built for you", ["Your vocabulary, languages and module choice", "New modules, features and connections, scoped in the offer"])],
+            [("Gehört Ihnen", ["Ihre Marke: Name, Logo, Farben, Schrift", "Ihre Inhalte: Programme, Texte, Fragebögen, Materialien", "Ihre Daten und die Ihrer Leute, die diese selbst exportieren oder löschen können"]),
+             ("Lizenziert", ["Das Alongo-Fundament: sein Code und seine Module", "Updates und Verbesserungen am Fundament, als Teil der Lizenz"]),
+             ("Für Sie gebaut", ["Ihre Begriffe, Sprachen und Modulauswahl", "Neue Module, Funktionen und Verbindungen, im Angebot festgehalten"])])
+    owncols = "".join(f'<div class="own-c own-{i}"><h3>{h}</h3><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul></div>' for i, (h, xs) in enumerate(own))
+    depends = T(["which modules you need", "your own app in the stores, or your space inside Alongo", "how many languages", "what we design and build new", "hosting and the support you want"],
+                ["welche Module Sie brauchen", "eigene App in den Stores oder Ihr Bereich in Alongo", "wie viele Sprachen", "was wir neu gestalten und bauen", "Hosting und die gewünschte Betreuung"])
+    dep = "".join(f"<li>{x}</li>" for x in depends)
+    return (intro_ + f"""<section class="sec light">
+<div class="wrap">
+{section_head(T('The skeleton: what is already in it', 'Das Fundament: was schon drin ist'), T('A finished, tested app foundation. You do not pay for building what already exists, only for what makes it yours.', 'Ein fertiges, getestetes App-Fundament. Sie bezahlen nicht dafür, Vorhandenes neu zu bauen, sondern für das, was es zu Ihrem macht.'))}
+<ul class="mods">{mods}</ul>
+</div>
+</section>
+<section class="sec white">
+<div class="wrap">
+{section_head(T('Real screens from the demo', 'Echte Bildschirme aus der Demo'), T('Shown here in the demo organisation’s look. Yours will carry your name and colours.', 'Hier im Auftritt der Demo-Organisation. Ihre App trägt Ihren Namen und Ihre Farben.'))}
+<div class="gallery" tabindex="0" role="region" aria-label="{T('Screens of the app, scroll sideways', 'Bildschirme der App, seitlich scrollen')}">{gallery}</div>
+<p class="center"><a class="btn btn-green btn-lg" href="{DEMO}" rel="noopener">{icon('play', 14)}{T('Open the live demo', 'Live-Demo öffnen')}</a></p>
+</div>
+</section>
+<section class="sec light">
+<div class="wrap sec-split">
+<div>
+{section_head(T('For any industry', 'Für jede Branche'), T('The same foundation becomes very different apps. Examples of what it can become; not client references.', 'Dasselbe Fundament wird zu sehr verschiedenen Apps. Beispiele dafür, was daraus werden kann; keine Kundenreferenzen.'))}
+{vocab_demo()}
+</div>
+<ul class="inds">{ind}</ul>
+</div>
+</section>
+<section class="sec dark">
+<div class="wrap">
+{section_head(T('How we work with you', 'So arbeiten wir mit Ihnen'), T('From the first look at the demo to an app in your name, and beyond.', 'Vom ersten Blick in die Demo bis zur App in Ihrem Namen, und darüber hinaus.'))}
+{steps_list(work_steps, 'steps-dark')}
+</div>
+</section>
+<section class="sec white">
+<div class="wrap">
+{section_head(T('What is yours, what is licensed', 'Was Ihnen gehört, was lizenziert ist'))}
+<div class="own">{owncols}</div>
+</div>
+</section>
+<section class="sec light">
+<div class="wrap price-box">
+<div><h2 class="h2">{T('Price', 'Preis')}</h2><p class="price-big">{e(F(s, 'from'))}</p>
+<p class="lead">{T('Every organisation needs something different, so we do not publish a figure. After the first conversation you receive a written offer.', 'Jede Organisation braucht etwas anderes, deshalb veröffentlichen wir keine Zahl. Nach dem ersten Gespräch erhalten Sie ein schriftliches Angebot.')}</p></div>
+<div><p class="dep-h">{T('The offer depends on', 'Das Angebot hängt ab von')}</p><ul class="dep">{dep}</ul>
+<a class="btn btn-green btn-lg" href="#inquiry">{T('Ask for an offer', 'Angebot anfragen')}</a></div>
+</div>
+</section>
+"""
+            + other_services(s) + contact_section(s["slug"]))
+
+
+def process_page() -> str:
+    promises = T([("A written offer", "Scope, date and price on paper before any work starts."),
+                   ("Fixed price or a ceiling", "Prices with a figure are fixed. Work by the hour always has a ceiling agreed before we start."),
+                   ("Working pieces early", "You see and use real parts long before the end."),
+                   ("Handover you can use", "A handover document, and editors your team can use."),
+                   ("Support afterwards", "Care plans and full support for everything we build.")],
+                  [("Ein schriftliches Angebot", "Umfang, Termin und Preis auf Papier, bevor die Arbeit beginnt."),
+                   ("Fixpreis oder Obergrenze", "Preise mit Zahl sind fest. Arbeit nach Stunden hat immer eine Obergrenze, vereinbart vor dem Start."),
+                   ("Früh funktionierende Stücke", "Sie sehen und nutzen echte Teile lange vor dem Ende."),
+                   ("Eine Übergabe, die hilft", "Eine Übergabe-Anleitung und Oberflächen, die Ihr Team selbst bedienen kann."),
+                   ("Betreuung danach", "Betreuungspläne und volle Betreuung für alles, was wir bauen.")])
+    pr = "".join(f'<li>{icon("check", 18)}<div><h3>{t}</h3><p>{d}</p></div></li>' for t, d in promises)
+    return (intro(T("From your idea to a finished project, in five clear steps.", "Von Ihrer Idee zum fertigen Projekt, in fünf klaren Schritten."),
+                  T("The same way for a landing page, a shop, an app or a security check.", "Gleich für eine Landingpage, einen Shop, eine App oder eine Sicherheitsprüfung."))
+            + process_section("light")
+            + f'<section class="sec white"><div class="wrap sec-split narrow-l"><div>{section_head(T("What you can rely on", "Worauf Sie sich verlassen können"))}</div><ul class="promises">{pr}</ul></div></section>'
+            + contact_section())
+
+
+def work_page() -> str:
+    return (intro(T("Built, handed over, running.", "Gebaut, übergeben, in Betrieb."),
+                  T("Four projects: a Shopify shop, a website with an iPhone app, our own white-label app and a private platform shown as pictures only.",
+                    "Vier Projekte: ein Shopify-Shop, eine Website mit iPhone-App, unsere eigene White-Label-App und eine private Plattform, nur als Bilder gezeigt."))
+            + work_section(WORK, T("Our work", "Unsere Arbeiten"), "white") + contact_section())
+
+
+def contact_page() -> str:
+    return (intro(T("Let’s talk about your project.", "Sprechen wir über Ihr Vorhaben."),
+                  T(f"Choose a service, write a few sentences, and we answer within one working day. Or write to {EMAIL}.",
+                    f"Wählen Sie eine Leistung, schreiben Sie ein paar Sätze, und wir antworten innerhalb eines Werktags. Oder schreiben Sie an {EMAIL}."))
+            + contact_section(compact=True))
 
 
 def legal(key: str) -> str:
-    L = LEGAL
-    mail = f'<a href="mailto:{e(L["email"])}">{e(L["email"])}</a>'
-    who = f'{e(L["name"])}, {e(L["address"])}.<br>{mail}'
+    Lg = LEGAL
+    mail = f'<a href="mailto:{e(Lg["email"])}">{e(Lg["email"])}</a>'
+    who = f'{e(Lg["name"])}, {e(Lg["address"])}.<br>{mail}'
     if key == "imprint":
-        rows = "".join(f"<br>{e(k)}: {e(v)}" for k, v in [(T("VAT ID", "UID-Nummer"), L.get("vat_id")), (T("Phone", "Telefon"), L.get("phone")),
-                                                          (T("Business", "Gewerbe"), L.get("trade")), (T("Trade authority", "Gewerbebehörde"), L.get("authority"))] if v)
-        return f"""<section class="section legal-content">
-<h1>{T('Imprint', 'Impressum')}</h1>
-<p>{T('Information under § 5 E-Commerce-Gesetz and § 25 Mediengesetz (Austria).', 'Informationen nach § 5 E-Commerce-Gesetz und Offenlegung nach § 25 Mediengesetz.')}</p>
+        rows = "".join(f"<br>{e(k)}: {e(v)}" for k, v in [(T("VAT ID", "UID-Nummer"), Lg.get("vat_id")), (T("Phone", "Telefon"), Lg.get("phone")),
+                                                          (T("Business", "Gewerbe"), Lg.get("trade")), (T("Trade authority", "Gewerbebehörde"), Lg.get("authority"))] if v)
+        body = f"""<p>{T('Information under § 5 E-Commerce-Gesetz and § 25 Mediengesetz (Austria).', 'Informationen nach § 5 E-Commerce-Gesetz und Offenlegung nach § 25 Mediengesetz.')}</p>
 <h2>{BRAND}</h2>
-<p>{T('Owner', 'Inhaberin')}: {e(L['name'])}<br>{e(L['address'])}<br>{mail}{rows}</p>
+<p>{T('Owner', 'Inhaberin')}: {e(Lg['name'])}<br>{e(Lg['address'])}<br>{mail}{rows}</p>
 <h2>{T('VAT', 'Umsatzsteuer')}</h2>
 <p>{T('Final prices: as a small business, no VAT is charged (§ 6 (1) 27 Austrian VAT Act).', 'Endpreise: Kleinunternehmerin, gemäß § 6 Abs. 1 Z 27 UStG wird keine Umsatzsteuer berechnet.')}</p>
 <h2>{T('Purpose of this site', 'Blattlinie')}</h2>
-<p>{T(f'Information about the services of {BRAND}.', f'Information über die Leistungen von {BRAND}.')}</p>
-</section>
-"""
+<p>{T(f'Information about the services of {BRAND}.', f'Information über die Leistungen von {BRAND}.')}</p>"""
+        return intro(T("Imprint", "Impressum"), cls="intro-s") + f'<section class="sec white"><div class="wrap prose">{body}</div></section>\n'
     if LANG == "de":
         body = f"""<p>Diese Website verwendet keine Cookies, keine Analyse- oder Werbe-Trackingdienste. Schriften und Skripte werden nicht von fremden Anbietern geladen.</p>
 <h2>Verantwortlich</h2><p>{who}</p>
 <h2>Hosting</h2><p>Die Seiten werden über GitHub Pages ausgeliefert (GitHub, Inc., USA). Beim Aufruf einer Seite verarbeitet GitHub Ihre IP-Adresse und die üblichen technischen Angaben der Anfrage, um die Seite auszuliefern und den Dienst zu schützen. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Den Namensdienst der Domain betreibt Cloudflare, Inc.; er beantwortet nur, wo die Website liegt. Rechtsgrundlage: unser berechtigtes Interesse an einer sicheren Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
 <h2>Ihre Anfrage</h2><p>Das Anfrageformular sendet selbst nichts. Es bereitet eine E-Mail vor, die Sie in Ihrem eigenen E-Mail-Programm öffnen oder kopieren können. Wir erhalten sie nur, wenn Sie sie absenden. Wir verwenden Ihre Angaben, um Ihnen zu antworten und ein Angebot zu erstellen (Art. 6 Abs. 1 lit. b DSGVO), und bewahren sie so lange auf, wie es dafür und für gesetzliche Fristen nötig ist.</p>
-<h2>Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Schreiben Sie an die oben genannte Adresse. Sie können sich auch bei der Österreichischen Datenschutzbehörde beschweren: <a href="https://dsb.gv.at" target="_blank" rel="noreferrer">dsb.gv.at</a>.</p>"""
+<h2>Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Schreiben Sie an die oben genannte Adresse. Sie können sich auch bei der Österreichischen Datenschutzbehörde beschweren: <a href="https://dsb.gv.at" rel="noopener">dsb.gv.at</a>.</p>"""
     else:
         body = f"""<p>This website uses no cookies, no analytics and no advertising trackers. Fonts and scripts are not loaded from outside providers.</p>
 <h2>Who is responsible</h2><p>{who}</p>
 <h2>Hosting</h2><p>The pages are served by GitHub Pages (GitHub, Inc., USA). When you open a page, GitHub processes your IP address and the usual technical details of the request to deliver it and to protect its service. GitHub is certified under the EU-US Data Privacy Framework. The domain's name service is run by Cloudflare, Inc.; it only answers where the site is. Legal basis: our legitimate interest in running a secure website (Art. 6(1)(f) GDPR).</p>
 <h2>Your inquiry</h2><p>The inquiry form sends nothing by itself. It prepares an email that you can open in your own email app or copy. We only receive it when you send it. We use your details to reply and prepare a quote (Art. 6(1)(b) GDPR), and keep them for as long as necessary for that purpose and legal retention periods.</p>
-<h2>Your rights</h2><p>You have the right to access, correction, deletion, restriction, data portability and objection. Write to the address above. You may also complain to the Austrian data protection authority: <a href="https://dsb.gv.at" target="_blank" rel="noreferrer">dsb.gv.at</a>.</p>"""
-    return f'<section class="section legal-content">\n<h1>{T("Privacy", "Datenschutz")}</h1>\n{body}\n</section>\n'
+<h2>Your rights</h2><p>You have the right to access, correction, deletion, restriction, data portability and objection. Write to the address above. You may also complain to the Austrian data protection authority: <a href="https://dsb.gv.at" rel="noopener">dsb.gv.at</a>.</p>"""
+    return intro(T("Privacy", "Datenschutz"), cls="intro-s") + f'<section class="sec white"><div class="wrap prose">{body}</div></section>\n'
 
 
 def not_found() -> str:
-    return f"""<section class="section legal-content">
-<h1>Seite nicht gefunden</h1>
-<p lang="en">Page not found.</p>
-<p><a href="{u('home', lang='de')}">Zur Startseite →</a><br><a href="{u('home', lang='en')}" lang="en">Home page in English →</a></p>
-</section>
+    lis = "".join(f'<li><a href="{u("services", s["slug"], "de")}">{e(s["name_de"])}</a></li>' for s in SERVICES)
+    return (intro("Seite nicht gefunden", '<span lang="en">Page not found.</span> Diese Adresse gibt es nicht (mehr).', cls="intro-s")
+            + f'<section class="sec white"><div class="wrap prose"><p class="actions"><a class="btn btn-green" href="{u("home", lang="de")}">Zur Startseite</a>'
+            f'<a class="btn btn-ghost" href="{u("home", lang="en")}" lang="en">Home page in English</a></p>'
+            f'<h2>Leistungen</h2><ul class="plain">{lis}</ul></div></section>\n')
+
+
+def redirect_page(target: str, lang: str) -> str:
+    de = lang == "de"
+    title = "Diese Seite ist umgezogen" if de else "This page has moved"
+    return f"""<!doctype html>
+<html lang="{'de-AT' if de else 'en'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — {BRAND}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{HOST}{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+<style>body{{font:17px/1.6 system-ui,sans-serif;background:#f2f4f0;color:#12201b;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px}}a{{color:#0f5c4c}}</style>
+</head>
+<body>
+<main><h1>{title}</h1><p>{'Die neue Adresse' if de else 'The new address'}: <a href="{target}">{HOST}{target}</a></p></main>
+</body>
+</html>
 """
 
 
-TITLES = {"home": ("Shopify stores, built to sell", "Shopify-Shops, gebaut, um zu verkaufen"), "services": ("Services & fixed prices", "Leistungen & Fixpreise"),
-          "work": ("Our work", "Unsere Arbeiten"), "process": ("How we work", "So arbeiten wir"), "contact": ("Contact & project inquiry", "Kontakt & Projektanfrage"),
+TITLES = {"home": ("Websites, shops, apps and the systems behind them", "Websites, Shops, Apps und die Systeme dahinter"),
+          "services": ("Services and prices", "Leistungen und Preise"), "work": ("Our work", "Unsere Arbeiten"),
+          "process": ("How we work", "So arbeiten wir"), "contact": ("Contact and project inquiry", "Kontakt und Projektanfrage"),
           "imprint": ("Imprint", "Impressum"), "privacy": ("Privacy", "Datenschutz")}
 
 
@@ -422,30 +927,40 @@ def main() -> None:
         shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
     for LANG in ("de", "en"):
-        desc = T("Kontor Studio in Austria: Shopify stores, websites, marketing and custom software. Fixed prices, agreed before we start.",
-                 "Kontor Studio in Österreich: Shopify-Shops, Websites, Marketing und individuelle Software. Fixpreise, vereinbart vor dem Start.")
+        desc = T("Kontor Studio in Vienna: web design, Shopify, app development, white-label apps, automation, custom programming, security and backups, marketing, care and support.",
+                 "Kontor Studio in Wien: Webdesign, Shopify, App-Entwicklung, White-Label-Apps, Automatisierung, Programmierung, Sicherheit und Backups, Marketing, Betreuung und Support.")
         t = lambda k: f"{T(*TITLES[k])} — {BRAND}"  # noqa: E731
         page("home", t("home"), desc, home())
-        page("services", t("services"), desc, intro("services", T("Good solutions.<br><em>Clear prices.</em>", "Gute Lösungen.<br><em>Klare Preise.</em>"))
-             + services_section() + order_demo() + contact_section())
+        page("services", t("services"), desc, services_page())
         for s in SERVICES:
             page("services", f"{F(s, 'name')} — {BRAND}", f"{F(s, 'tagline')} {F(s, 'intro')}", service_page(s), s["slug"])
-        page("work", t("work"), desc, intro("work", T("Built. Handed over.<br><em>Up and running.</em>", "Gebaut. Übergeben.<br><em>In Betrieb.</em>")) + work_section() + contact_section())
-        page("process", t("process"), desc, intro("process", T("From your idea<br>to a <em>finished project.</em>", "Von Ihrer Idee<br>zum <em>fertigen Projekt.</em>")) + process_section() + contact_section())
-        page("contact", t("contact"), desc, intro("contact", T("A conversation.<br>A <em>good beginning.</em>", "Ein Gespräch.<br>Ein <em>guter Anfang.</em>")) + contact_section())
+        page("work", t("work"), desc, work_page())
+        page("process", t("process"), desc, process_page())
+        page("contact", t("contact"), desc, contact_page())
         page("imprint", t("imprint"), desc, legal("imprint"))
         page("privacy", t("privacy"), desc, legal("privacy"))
+        for r in SITE.get("redirects", []):
+            old = OUT / (f"leistungen/{r['de']}" if LANG == "de" else f"en/services/{r['en']}") / "index.html"
+            old.parent.mkdir(parents=True, exist_ok=True)
+            old.write_text(redirect_page(u("services", r["to"]), LANG), encoding="utf-8")
     LANG, CUR = "de", ("home", None)
-    (OUT / "404.html").write_text(head(f"Seite nicht gefunden — {BRAND}", "Diese Seite gibt es nicht.") + header() + not_found() + footer(), encoding="utf-8")
+    (OUT / "404.html").write_text(head(f"Seite nicht gefunden — {BRAND}", "Diese Seite gibt es nicht.").replace(
+        f'<link rel="canonical" href="{HOST}{B}">', "") + header() + not_found() + footer(), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     host = urlparse(BASE).hostname or ""
     if not host.endswith("github.io"):
         (OUT / "CNAME").write_text(host + "\n")
-    shutil.copytree(SRC / "work", OUT / "assets" / "work")
+    (OUT / "assets" / "work").mkdir()
+    for f in (SRC / "work").glob("*.webp"):
+        shutil.copy(f, OUT / "assets" / "work" / f.name)
+    (OUT / "assets" / "fonts").mkdir()
+    shutil.copy(SRC / "fonts" / "geist-sub.woff2", OUT / "assets" / "fonts" / "geist.woff2")
+    shutil.copy(SRC / "fonts" / "instrument-serif-sub.woff2", OUT / "assets" / "fonts" / "instrument-serif.woff2")
     for f in ["favicon.svg", "og.png", "site.js"]:
         shutil.copy(SRC / f, OUT / "assets" / f)
     shutil.copy(SRC / "styles.css", OUT / "assets" / "site.css")
-    print(f"built {len(list(OUT.rglob('*.html')))} pages into docs/" + ("" if SITE["launch"] else " (preview: search engines are told not to list it)"))
+    n = len([p for p in OUT.rglob("*.html")])
+    print(f"built {n} pages into docs/" + ("" if SITE["launch"] else " (preview: search engines are told not to list it)"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+{
+  "name": "kontor-site-axe",
+  "private": true,
+  "description": "axe-core for tools/check.mjs (accessibility run); installed here only",
+  "dependencies": {
+    "axe-core": "^4.14.1"
+  }
+}

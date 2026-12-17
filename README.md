@@ -3,35 +3,37 @@
 Plain static pages in German (default, at the root) and English (under /en/), built by `build.py` into `docs/` and served by GitHub Pages
 (https://kontorstudio.eu/, DNS at Cloudflare, domain at INWX).
 
-**Design:** the owner's Lovable design "kontor-studio-bilingual-showcase" (project f742b0c4, 2026-12-05):
-deep green on warm white, Georgia headings, Helvetica text. Its CSS is in `src/styles.css` as published
-(block DESIGN), plain CSS, no Tailwind step any more. Pages: home, Leistungen (+ one page per service
-with its offers), Arbeiten, Prozess, Kontakt, Impressum, Datenschutz; English under /en/.
+**Design (redo 2026-12-17):** "the merchant's office": Kontor green (`#0f3d34`) and brass (`#d6b35f`) on a cool paper
+ground; Instrument Serif for display, Geist for text and figures (both self-hosted, subset, OFL, `src/fonts`). Nine
+services of equal weight, each with its own page; the white-label app (Alongo) and security & backups have the richest
+pages. Real screens only, in browser and phone frames drawn in CSS. No outside requests of any kind.
 
-**Prices:** Shopify work at christa.dev's prices (her figures in EUR, shown here as the same numbers
-in CHF): landing page from 1,000, complete Shopify shop from 5,000, own design built in Shopify
-8,000–15,000, theme changes and care by task. Nothing is free.
+Pages: home, Leistungen (+ nine service pages), Arbeiten, Prozess, Kontakt, Impressum, Datenschutz, 404; English under
+/en/. Old service addresses (`shops-und-websites`, `werkstatt` and their English twins) are small redirect pages to
+the Shopify and app development pages (`redirects` in `site.json`).
+
+**Prices:** the owner's figures in `site.json` (EUR). New offers carry no figure: "Nach Umfang" / "Angebot nach einem
+ersten Gespräch". Nothing is free (the test checks the wording).
 
 | To change | Edit |
 |---|---|
-| Services, texts of the offers, prices | `site.json` |
+| Services, offers, prices, work, redirects | `site.json` |
 | Page layouts and other texts | `build.py` |
-| Colours and type | `src/styles.css` |
-| Phone menu and brief form | `src/site.js` |
+| Colours, type, layout | `src/styles.css` |
+| Phone menu, reveal, inquiry form | `src/site.js` |
+| Pictures | `src/work/*.webp` (Alongo screens copied from the app's `public/site/`) |
 
-Build and check (`npm i` in tools/tw is no longer needed):
+Build and check:
 
 ```
-(cd tools/tw && npm i)        # once: Tailwind v4
 python3 build.py
 python3 -m http.server 4321 --bind 127.0.0.1 --directory docs &
-node tools/check.mjs test     # also: shots <dir>, og
+(cd tools/axe && npm i)           # once: axe-core for the accessibility run (installed in tools/axe only)
+node tools/check.mjs test         # also: shots [dir], og, size
 ```
 
-The site is a preview (`"launch": false`: search engines are asked not to list it). Until
-`contact_email` is set in `site.json`, the brief form copies the brief instead of mailing it.
+The site is a preview (`"launch": false`: search engines are asked not to list it).
 
-**Languages:** German is the default (`/`), English sits under `/en/`. In `site.json` every text has
-its German twin in `<key>_de`; in `build.py` texts are written `T("English", "Deutsch")`.
-**Legal:** the privacy page is built always; the imprint (Impressum) is built as soon as
-`legal.name`, `legal.address` and `legal.email` are filled in `site.json`.
+**Languages:** German is the default (`/`), English sits under `/en/`. In `site.json` every text has its German twin
+in `<key>_de`; in `build.py` texts are written `T("English", "Deutsch")`.
+**Legal:** the imprint and privacy texts are built from `legal` in `site.json`.

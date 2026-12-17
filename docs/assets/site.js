@@ -1,21 +1,28 @@
-// Kontor Studio: phone menu, the order example and the inquiry form.
+// Kontor Studio: phone menu, gentle reveal of the work pictures, and the inquiry form.
 // Nothing is sent anywhere: the form prepares an email for the visitor's own mail program.
 (() => {
   const btn = document.getElementById("menu-btn"), menu = document.getElementById("menu");
-  if (btn && menu) btn.addEventListener("click", () => {
-    menu.hidden = !menu.hidden;
-    btn.setAttribute("aria-expanded", String(!menu.hidden));
-  });
-
-  // the order example: the six tasks tick off one by one, then start again
-  const tasks = [...document.querySelectorAll(".order-demo .task")];
-  if (tasks.length) {
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let step = still ? tasks.length : 0;
-    const paint = () => tasks.forEach((t, i) => t.classList.toggle("is-complete", step > i));
-    paint();
-    if (!still) setInterval(() => { step = step >= 10 ? 0 : step + 1; paint(); }, 500);
+  if (btn && menu) {
+    const set = (open) => {
+      menu.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      document.documentElement.style.overflow = open ? "hidden" : "";
+    };
+    btn.addEventListener("click", () => set(menu.hidden));
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && !menu.hidden) { set(false); btn.focus(); }
+    });
+    matchMedia("(min-width: 1101px)").addEventListener("change", (m) => { if (m.matches) set(false); });
   }
+
+  // reveal: pictures fade in once when they come into view
+  const items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    items.forEach((el) => io.observe(el));
+  } else items.forEach((el) => el.classList.add("in"));
 
   const form = document.getElementById("brief");
   if (!form) return;
@@ -26,15 +33,20 @@
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
     const f = new FormData(form);
-    const name = String(f.get("name") || "").trim(), email = String(f.get("email") || "").trim(), msg = String(f.get("message") || "").trim();
+    const v = (k) => String(f.get(k) || "").trim();
+    const name = v("name"), email = v("email"), msg = v("message"), company = v("company");
     if (!name || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      err.textContent = err.dataset.msg; err.hidden = false; note.hidden = true; return;
+      err.textContent = err.dataset.msg; err.hidden = false; note.hidden = true;
+      form.querySelector(!name ? '[name="name"]' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '[name="email"]' : '[name="message"]').focus();
+      return;
     }
     err.hidden = true;
-    text = `${name}\n${email}\n${f.get("project")}\n\n${msg}`;
-    const subject = de ? "Projektanfrage — Kontor Studio" : "Project inquiry — Kontor Studio";
+    const project = v("project") || (de ? "Etwas anderes" : "Something else");
+    text = [name, company, email, project].filter(Boolean).join("\n") + "\n\n" + msg;
+    const subject = (de ? "Anfrage: " : "Inquiry: ") + project + " — Kontor Studio";
     mail.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
     note.hidden = false;
+    mail.focus();
   });
   copy.addEventListener("click", async () => {
     const label = copy.querySelector("span");
