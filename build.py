@@ -445,7 +445,7 @@ def wl_teaser() -> str:
 <p class="pre">{T('White-label apps', 'White-Label-Apps')}</p>
 <h2>{T('A finished app. In your name.', 'Eine fertige App. In Ihrem Namen.')}</h2>
 <p class="lead">{T('Alongo is our own app foundation, tested and running. We give it your look and your words, build what is missing, and look after it. For seminars, courses, coaching, prevention programmes, onboarding or a members’ community.',
-                   'Alongo ist unser eigenes App-Fundament, getestet und in Betrieb. Wir geben ihm Ihren Auftritt und Ihre Worte, bauen, was fehlt, und betreuen es. Für Seminare, Kurse, Coaching, Präventionsprogramme, Einarbeitung oder eine Mitglieder-Gemeinschaft.')}</p>
+                   'Alongo ist unser eigenes App-Fundament, getestet und in Betrieb. Wir geben ihm Ihren Auftritt und Ihre Worte, bauen, was fehlt, und betreuen es. Für Seminare, Kurse, Coaching, Präventionsprogramme, Onboarding oder eine Mitglieder-Gemeinschaft.')}</p>
 <ul class="ticks">{lis}</ul>
 <div class="actions">
 <a class="btn btn-brass btn-lg" href="{DEMO}" rel="noopener">{icon('play', 14)}{T('Open the live demo', 'Live-Demo öffnen')}</a>
@@ -459,10 +459,10 @@ def wl_teaser() -> str:
 """
 
 
-FINDINGS = [("h", "Admin sign-in without a second step", "Verwaltungszugang ohne zweiten Anmeldeschritt"),
+FINDINGS = [("h", "Admin sign-in without a second step", "Admin-Anmeldung ohne zweiten Schritt"),
             ("h", "Outdated library with a known weakness", "Veraltete Bibliothek mit bekannter Schwachstelle"),
-            ("m", "Login form without a limit on attempts", "Anmeldeformular ohne Begrenzung der Versuche"),
-            ("m", "Security headers missing (CSP, HSTS)", "Schutzvorgaben für den Browser fehlen (CSP, HSTS)"),
+            ("m", "Login form without a limit on attempts", "Login-Formular ohne Begrenzung der Versuche"),
+            ("m", "Security headers missing (CSP, HSTS)", "Sicherheits-Header fehlen (CSP, HSTS)"),
             ("l", "Server names its software version", "Server nennt seine Softwareversion")]
 SEV = {"h": ("High", "Hoch"), "m": ("Medium", "Mittel"), "l": ("Low", "Niedrig")}
 
@@ -487,12 +487,12 @@ def security_teaser() -> str:
     return f"""<section class="sec light">
 <div class="wrap sec-split">
 <div>
-<p class="pre">{T('Security & backups', 'Sicherheit & Datensicherung')}</p>
+<p class="pre">{T('Security & backups', 'Sicherheit & Backups')}</p>
 <h2>{T('Checked, hardened, backed up.', 'Geprüft, gehärtet, gesichert.')}</h2>
 <p class="lead">{T('We look for the weak points of your website, shop or app before someone else does, close them, and keep a copy of your data somewhere else. We run a daily Shopify backup with a tested restore for a shop today.',
                    'Wir suchen die Schwachstellen Ihrer Website, Ihres Shops oder Ihrer App, bevor es jemand anderer tut, schließen sie und bewahren eine Kopie Ihrer Daten an einem anderen Ort auf. Eine tägliche Shopify-Sicherung mit geprüfter Wiederherstellung betreiben wir heute für einen Shop.')}</p>
 <ul class="ticks">{lis}</ul>
-<a class="btn btn-green btn-lg" href="{u('services', 'security-and-backups')}">{T('Security & backups', 'Sicherheit & Datensicherung')}</a>
+<a class="btn btn-green btn-lg" href="{u('services', 'security-and-backups')}">{T('Security & backups', 'Sicherheit & Backups')}</a>
 </div>
 {report_card()}
 </div>
@@ -653,7 +653,7 @@ def service_page(s: dict) -> str:
 
 def security_extra() -> str:
     days = T(["Mon", "Tue", "Wed", "Thu", "Fri"], ["Mo", "Di", "Mi", "Do", "Fr"])
-    rows = "".join(f'<li><span class="bk-d">{d}</span><span class="bk-t">03:00</span><span class="bk-w">{T("Daily backup", "Tägliche Sicherung")}</span>'
+    rows = "".join(f'<li><span class="bk-d">{d}</span><span class="bk-t">03:00</span><span class="bk-w">{T("Daily backup", "Tägliches Backup")}</span>'
                    f'<span class="bk-ok">{icon("check", 13)}{T("complete", "vollständig")}</span></li>' for d in days)
     rows += f'<li class="bk-restore"><span class="bk-d">{icon("check", 14)}</span><span class="bk-w">{T("Restore tested", "Wiederherstellung geprüft")}</span></li>'
     perm = T("We test only systems that belong to you, or that you are entitled to have tested, and only after you have given us written permission that names what we may test and when. We never test systems of third parties.",
@@ -707,7 +707,7 @@ def wl_modules() -> list:
         ("Bookings and catalogue", "Buchungen und Katalog", "The organisation lists what it offers; people join, or ask to join, with one button.", "Die Organisation zeigt, was sie anbietet; Menschen treten bei oder fragen um Aufnahme, mit einem Knopf."),
         ("Team console with reports", "Team-Konsole mit Berichten", "What needs attention today, groups, messages, and a report per group and per person.", "Was heute Aufmerksamkeit braucht, Gruppen, Nachrichten und ein Bericht pro Gruppe und pro Person."),
         ("Sign-in by emailed code", "Anmeldung per E-Mail-Code", "No password to forget: a code by email, sent in the organisation’s name.", "Kein Passwort zum Vergessen: ein Code per E-Mail, im Namen der Organisation."),
-        ("Works offline", "Funktioniert ohne Verbindung", "What is saved on the phone stays readable without a connection.", "Was auf dem Handy gespeichert ist, bleibt ohne Verbindung lesbar."),
+        ("Works offline", "Funktioniert offline", "What is saved on the phone stays readable without a connection.", "Was auf dem Handy gespeichert ist, bleibt ohne Verbindung lesbar."),
         ("Data export and deletion", "Datenexport und Löschung", "Each person downloads their data and deletes their account in the app, without writing to anyone.", "Jede Person lädt ihre Daten herunter und löscht ihr Konto in der App, ohne jemandem schreiben zu müssen."),
         ("Database in Switzerland", "Datenbank in der Schweiz", "The data is stored in Zurich.", "Die Daten liegen in Zürich."),
         ("Languages", "Sprachen", "English and German ship today. Further languages are added per customer.", "Englisch und Deutsch sind enthalten. Weitere Sprachen kommen pro Kunde dazu."),
@@ -740,7 +740,7 @@ def wl_page(s: dict) -> str:
     trio = "".join(phone(alongo_img(x, alongo_alt(x), lazy=False), f"wlp wlp-{i}") for i, x in enumerate(("program", "today", "chat")))
     acts = (f'<div class="actions"><a class="btn btn-brass btn-lg" href="{DEMO}" rel="noopener">{icon("play", 14)}{T("Open the live demo", "Live-Demo öffnen")}</a>'
             f'<a class="btn btn-line btn-lg" href="#inquiry">{T("Send an inquiry", "Anfrage senden")}</a></div>'
-            f'<p class="small">{T("In the demo you enter with one tap, as a participant, as the team or as the admin. The people and data in it are invented.", "In die Demo gelangen Sie mit einem Tippen, als teilnehmende Person, als Team oder als Leitung der Organisation. Personen und Daten darin sind erfunden.")}</p>')
+            f'<p class="small">{T("In the demo you enter with one tap, as a participant, as the team or as the admin. The people and data in it are invented.", "In die Demo gelangen Sie mit einem Tippen, als teilnehmende Person, als Team oder als Admin. Personen und Daten darin sind erfunden.")}</p>')
     intro_ = (f'<section class="intro dark svc-intro wl-intro"><div class="wrap intro-grid"><div class="intro-copy">'
               f'<nav class="crumb" aria-label="{T("You are here", "Sie sind hier")}">{crumb(s)}</nav>'
               f'<h1>{e(F(s, "tagline"))}</h1><p class="lead">{e(F(s, "intro"))}</p>{acts}</div><div class="wl-stage">{trio}</div></div></section>\n')
@@ -756,7 +756,7 @@ def wl_page(s: dict) -> str:
               ("Kurs-App", "Lektionen Woche für Woche, Aufgaben, Fortschritt und ein Zertifikat, wenn der Kurs abgeschlossen ist."),
               ("Coaching-Programm", "Sitzungen, Ziele und Gewohnheiten der Woche und ein direkter Draht zum Coach."),
               ("Patienten- oder Präventionsprogramm", "Ein begleitetes Programm mit täglichen Impulsen, Fragebögen und Ergebnissen über die Zeit."),
-              ("Einarbeitung & Schulung", "Neue Kolleginnen und Kollegen erhalten ihre ersten Wochen als Programm, das Team sieht, wer wo steht."),
+              ("Onboarding & Schulung", "Neue Kolleginnen und Kollegen erhalten ihre ersten Wochen als Programm, das Team sieht, wer wo steht."),
               ("Verein oder Gemeinschaft", "Eine Mitglieder-App mit Gruppen, Chat, einem Katalog der Angebote und täglichen Nachrichten.")])
     ind = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in inds)
     work_steps = T([("First conversation and the demo with your case", "You tell us about your organisation; we go through the live demo together with your own programme in mind."),
@@ -768,7 +768,7 @@ def wl_page(s: dict) -> str:
                     ("Ihr Auftritt, Ihre Worte, Ihre Sprachen", "Wir richten das Fundament in Ihren Farben, Ihrer Schrift und Ihrem Namen ein, mit Ihren Begriffen und Sprachen, und wählen die Module, die Sie brauchen."),
                     ("Was fehlt, gestaltet und gebaut", "Neue Module, Funktionen und Verbindungen zu Ihren Systemen: Wir gestalten und bauen sie, ein funktionierendes Stück nach dem anderen."),
                     ("Start", "Ihre eigene App in den Stores unter Ihrem Namen, oder Ihr eigener Bereich in Alongo, den Ihre Leute mit einem Firmencode öffnen."),
-                    ("Volle Betreuung", "Betrieb auf unseren Servern, Updates, neue Funktionen und ein fester Ansprechpartner, der Ihre App kennt.")])
+                    ("Volle Betreuung", "Hosting, Updates, neue Funktionen und ein fester Ansprechpartner, der Ihre App kennt.")])
     own = T([("Yours", ["Your brand: name, logo, colours, type", "Your content: programmes, texts, questionnaires, materials", "Your data, and your people’s data, which they can export or delete themselves"]),
              ("Licensed", ["The Alongo foundation: its code and its modules", "Updates and improvements to the foundation, as part of the licence"]),
              ("Built for you", ["Your vocabulary, languages and module choice", "New modules, features and connections, scoped in the offer"])],
@@ -777,7 +777,7 @@ def wl_page(s: dict) -> str:
              ("Für Sie gebaut", ["Ihre Begriffe, Sprachen und Modulauswahl", "Neue Module, Funktionen und Verbindungen, im Angebot festgehalten"])])
     owncols = "".join(f'<div class="own-c own-{i}"><h3>{h}</h3><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul></div>' for i, (h, xs) in enumerate(own))
     depends = T(["which modules you need", "your own app in the stores, or your space inside Alongo", "how many languages", "what we design and build new", "hosting and the support you want"],
-                ["welche Module Sie brauchen", "eigene App in den Stores oder Ihr Bereich in Alongo", "wie viele Sprachen", "was wir neu gestalten und bauen", "Betrieb und die gewünschte Betreuung"])
+                ["welche Module Sie brauchen", "eigene App in den Stores oder Ihr Bereich in Alongo", "wie viele Sprachen", "was wir neu gestalten und bauen", "Hosting und die gewünschte Betreuung"])
     dep = "".join(f"<li>{x}</li>" for x in depends)
     return (intro_ + f"""<section class="sec light">
 <div class="wrap">
@@ -932,7 +932,7 @@ def main() -> None:
     (OUT / "assets").mkdir(parents=True)
     for LANG in ("de", "en"):
         desc = T("Kontor Studio in Vienna: web design, Shopify, app development, white-label apps, automation, custom programming, security and backups, marketing, care and support.",
-                 "Kontor Studio in Wien: Webdesign, Shopify, App-Entwicklung, White-Label-Apps, Automatisierung, Programmierung, Sicherheit und Datensicherung, Marketing, Betreuung und Unterstützung.")
+                 "Kontor Studio in Wien: Webdesign, Shopify, App-Entwicklung, White-Label-Apps, Automatisierung, Programmierung, Sicherheit und Backups, Marketing, Betreuung und Support.")
         t = lambda k: f"{T(*TITLES[k])} — {BRAND}"  # noqa: E731
         page("home", t("home"), desc, home())
         page("services", t("services"), desc, services_page())

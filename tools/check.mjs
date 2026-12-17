@@ -157,7 +157,7 @@ async function test(browser) {
     await ctx.close();
   }
   // the inquiry form, in both languages
-  for (const [p, lang, pick] of [["en/contact/", "en", "Security & backups"], ["kontakt/", "de-AT", "Betreuung & Unterstützung"]]) {
+  for (const [p, lang, pick] of [["en/contact/", "en", "Security & backups"], ["kontakt/", "de-AT", "Betreuung & Support"]]) {
     const { ctx, page } = await open(browser, BASE + p, 1280);
     ok((await page.getAttribute("html", "lang")) === lang, `/${p}: wrong language`);
     ok((await page.locator('#brief input[name="project"]').count()) === SITE.services.length + 1, `/${p}: the chooser does not list all nine services`);
@@ -216,7 +216,7 @@ async function shots(browser) {
   fs.mkdirSync(dir, { recursive: true });
   const list = [["", 390, "home-de-390"], ["", 1440, "home-de-1440"], ["en/", 390, "home-en-390"], ["en/", 1440, "home-en-1440"],
     ["leistungen/white-label-apps/", 1440, "white-label-de-1440"], ["en/services/white-label-apps/", 390, "white-label-en-390"],
-    ["leistungen/sicherheit-und-datensicherung/", 1440, "security-de-1440"], ["en/services/security-and-backups/", 390, "security-en-390"],
+    ["leistungen/sicherheit-und-backups/", 1440, "security-de-1440"], ["en/services/security-and-backups/", 390, "security-en-390"],
     ["en/services/shopify/", 1440, "shopify-en-1440"], ["leistungen/", 1440, "services-de-1440"],
     ["arbeiten/", 1440, "work-de-1440"], ["en/work/", 390, "work-en-390"], ["kontakt/", 1440, "contact-de-1440"], ["en/contact/", 390, "contact-en-390"]];
   for (const [p, w, name] of list) {
