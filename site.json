@@ -89,21 +89,21 @@
    "short": "Shopify",
    "short_de": "Shopify",
    "card": "New shops, Figma to Shopify, theme work, redesigns, conversion, set-up and care.",
-   "card_de": "Neue Shops, Figma zu Shopify, Theme-Arbeit, Redesigns, Conversion, Einrichtung und Pflege.",
+   "card_de": "Neue Shops, Figma zu Shopify, Theme-Arbeit, Neugestaltungen, Verkaufsoptimierung, Einrichtung und Pflege.",
    "tagline": "Everything Shopify, from the first product to the thousandth order.",
    "tagline_de": "Alles rund um Shopify, vom ersten Produkt bis zur tausendsten Bestellung.",
    "intro": "A new shop, your design built in Liquid, a redesign or a single better product page: we do the whole range, and connect the shop to everything around it.",
-   "intro_de": "Ein neuer Shop, Ihr Entwurf in Liquid gebaut, ein Redesign oder eine einzelne bessere Produktseite: Wir übernehmen das ganze Spektrum und verbinden den Shop mit allem, was dazugehört.",
+   "intro_de": "Ein neuer Shop, Ihr Entwurf in Liquid gebaut, eine Neugestaltung oder eine einzelne bessere Produktseite: Wir übernehmen das ganze Spektrum und verbinden den Shop mit allem, was dazugehört.",
    "from": "from €1,000",
    "from_de": "ab 1.000 €",
    "includes": [
     ["New Shopify shop, ready to take orders", "Neuer Shopify-Shop, bereit für Bestellungen"],
     ["Figma to Shopify: Liquid, Metaobjects and Metafields", "Figma zu Shopify: Liquid, Metaobjects und Metafields"],
     ["Theme changes and custom sections", "Theme-Änderungen und eigene Abschnitte"],
-    ["Redesign of an existing shop", "Redesign eines bestehenden Shops"],
-    ["Conversion work on product, collection, cart and menu", "Conversion-Arbeit an Produkt, Kollektion, Warenkorb und Menü"],
+    ["Redesign of an existing shop", "Neugestaltung eines bestehenden Shops"],
+    ["Conversion work on product, collection, cart and menu", "Verkaufsoptimierung an Produkt, Kollektion, Warenkorb und Menü"],
     ["Campaign and landing pages", "Kampagnen- und Landingpages"],
-    ["App integration and shop configuration", "App-Integration und Shop-Konfiguration"],
+    ["App integration and shop configuration", "Einbindung von Apps und Einrichtung des Shops"],
     ["Consulting: theme, apps, structure, next steps", "Beratung: Theme, Apps, Aufbau, nächste Schritte"],
     ["Ongoing care, and daily backups of your shop's data", "Laufende Pflege und tägliche Sicherung Ihrer Shop-Daten"]
    ],
@@ -144,7 +144,7 @@
      "title": "Redesign of an existing shop",
      "text": "A new look for the shop you have, with your products, customers and order history kept.",
      "price": "By scope",
-     "title_de": "Redesign eines bestehenden Shops",
+     "title_de": "Neugestaltung eines bestehenden Shops",
      "text_de": "Ein neuer Auftritt für den Shop, den Sie haben. Produkte, Kunden und Bestellhistorie bleiben erhalten.",
      "price_de": "Nach Umfang"
     },
@@ -152,7 +152,7 @@
      "title": "Conversion work",
      "text": "We look at where buyers stop, on product, collection, cart and menu, and change what keeps them from buying.",
      "price": "By scope",
-     "title_de": "Conversion-Arbeit",
+     "title_de": "Verkaufsoptimierung",
      "text_de": "Wir sehen nach, wo Käufer aussteigen, bei Produkt, Kollektion, Warenkorb und Menü, und ändern, was sie vom Kauf abhält.",
      "price_de": "Nach Umfang"
     },
@@ -160,7 +160,7 @@
      "title": "App integration & shop configuration",
      "text": "Payment, shipping, taxes, markets and the apps you need, set up and connected so that they work together.",
      "price": "By scope",
-     "title_de": "App-Integration & Shop-Konfiguration",
+     "title_de": "Einbindung von Apps & Einrichtung des Shops",
      "text_de": "Zahlung, Versand, Steuern, Märkte und die Apps, die Sie brauchen, eingerichtet und so verbunden, dass sie zusammenarbeiten.",
      "price_de": "Nach Umfang"
     },
@@ -183,20 +183,20 @@
    "short": "Apps",
    "short_de": "Apps",
    "card": "Web applications, iPhone and Android apps, dashboards and internal tools.",
-   "card_de": "Webanwendungen, iPhone- und Android-Apps, Dashboards und interne Werkzeuge.",
+   "card_de": "Webanwendungen, iPhone- und Android-Apps, Kennzahlen-Übersichten und interne Werkzeuge.",
    "tagline": "Software that does not exist yet, built one working piece at a time.",
    "tagline_de": "Software, die es noch nicht gibt, gebaut ein funktionierendes Stück nach dem anderen.",
    "intro": "Web applications, phone apps, dashboards and internal tools. You get the smallest part that does real work first, use it, and then decide about the rest.",
-   "intro_de": "Webanwendungen, Handy-Apps, Dashboards und interne Werkzeuge. Sie bekommen zuerst den kleinsten Teil, der echte Arbeit leistet, nutzen ihn und entscheiden dann über den Rest.",
+   "intro_de": "Webanwendungen, Handy-Apps, Kennzahlen-Übersichten und interne Werkzeuge. Sie bekommen zuerst den kleinsten Teil, der echte Arbeit leistet, nutzen ihn und entscheiden dann über den Rest.",
    "from": "from €1,900",
    "from_de": "ab 1.900 €",
    "includes": [
     ["Web applications", "Webanwendungen"],
     ["iPhone and Android apps", "iPhone- und Android-Apps"],
-    ["Dashboards with your own figures", "Dashboards mit Ihren eigenen Zahlen"],
+    ["Dashboards with your own figures", "Kennzahlen-Übersichten mit Ihren eigenen Zahlen"],
     ["Internal tools for your team", "Interne Werkzeuge für Ihr Team"],
     ["Sign-in, roles, data export and account deletion", "Anmeldung, Rollen, Datenexport und Kontolöschung"],
-    ["Hosting, updates and support after the launch", "Hosting, Updates und Betreuung nach dem Start"]
+    ["Hosting, updates and support after the launch", "Betrieb, Updates und Betreuung nach dem Start"]
    ],
    "offers": [
     {
@@ -227,7 +227,7 @@
      "title": "Dashboards & internal tools",
      "text": "One screen with the figures that matter, from your own data, and the small tools your team uses every day.",
      "price": "By scope",
-     "title_de": "Dashboards & interne Werkzeuge",
+     "title_de": "Kennzahlen-Übersichten & interne Werkzeuge",
      "text_de": "Ein Bildschirm mit den Zahlen, auf die es ankommt, aus Ihren eigenen Daten, und die kleinen Werkzeuge, die Ihr Team jeden Tag braucht.",
      "price_de": "Nach Umfang"
     }
@@ -335,7 +335,7 @@
    "from_de": "ab 1.400 €",
    "includes": [
     ["Product builders with live picture and price", "Produkt-Konfiguratoren mit Bild und Preis in Echtzeit"],
-    ["Private apps inside your Shopify admin", "Private Apps in Ihrem Shopify-Admin"],
+    ["Private apps inside your Shopify admin", "Private Apps im Verwaltungsbereich Ihres Shopify-Shops"],
     ["AI assistants that act on written rules, with a spending cap", "KI-Assistenten, die nach schriftlichen Regeln handeln, mit Kostendeckel"],
     ["Scripts and tools for one specific job", "Skripte und Werkzeuge für eine bestimmte Aufgabe"],
     ["Work by the hour, always with an agreed ceiling", "Arbeit nach Stunden, immer mit vereinbarter Obergrenze"]
@@ -354,7 +354,7 @@
      "text": "A program inside your shop's admin that does the one job no store app does, the way you work.",
      "price": "from €2,400",
      "title_de": "Ihre eigene kleine App",
-     "text_de": "Ein Programm im Admin Ihres Shops, das genau die eine Aufgabe erledigt, die keine Store-App kann, so wie Sie arbeiten.",
+     "text_de": "Ein Programm im Verwaltungsbereich Ihres Shops, das genau die eine Aufgabe erledigt, die keine App aus dem App-Store kann, so wie Sie arbeiten.",
      "price_de": "ab 2.400 €"
     },
     {
@@ -377,14 +377,14 @@
   },
   {
    "slug": "security-and-backups",
-   "slug_de": "sicherheit-und-backups",
+   "slug_de": "sicherheit-und-datensicherung",
    "motif": "shield",
    "name": "Security & backups",
-   "name_de": "Sicherheit & Backups",
+   "name_de": "Sicherheit & Datensicherung",
    "short": "Security",
    "short_de": "Sicherheit",
    "card": "Security checks with your written permission, hardening, tested backups and monitoring.",
-   "card_de": "Sicherheitsprüfungen mit Ihrer schriftlichen Erlaubnis, Härtung, geprüfte Backups und Überwachung.",
+   "card_de": "Sicherheitsprüfungen mit Ihrer schriftlichen Erlaubnis, Härtung, geprüfte Datensicherung und Überwachung.",
    "tagline": "Checked, hardened, backed up. And a plan for the bad day.",
    "tagline_de": "Geprüft, gehärtet, gesichert. Und ein Plan für den schlechten Tag.",
    "intro": "We test your website, shop or app for weak points, close them, and make sure that a copy of your data exists somewhere else and can be brought back.",
@@ -395,7 +395,7 @@
     ["Security check of a website, shop or app (penetration test), with your written permission", "Sicherheitsprüfung einer Website, eines Shops oder einer App (Penetrationstest), mit Ihrer schriftlichen Erlaubnis"],
     ["A report with every finding by severity, and how to fix it", "Ein Bericht mit jedem Befund nach Schweregrad und wie er sich beheben lässt"],
     ["A re-test after the fixes", "Eine erneute Prüfung nach den Korrekturen"],
-    ["Hardening: accounts and access, updates, headers, secrets, rate limits", "Härtung: Konten und Zugänge, Updates, Header, Geheimnisse, Begrenzung von Anfragen"],
+    ["Hardening: accounts and access, updates, headers, secrets, rate limits", "Härtung: Konten und Zugänge, Updates, Schutzvorgaben für den Browser, Geheimnisse, Begrenzung von Anfragen"],
     ["Daily backup of a Shopify shop's data to separate storage, with a tested restore", "Tägliche Sicherung der Daten eines Shopify-Shops auf getrenntem Speicher, mit geprüfter Wiederherstellung"],
     ["Database and file backups for apps", "Datenbank- und Dateisicherungen für Apps"],
     ["Monitoring, and a written routine for an emergency", "Überwachung und ein schriftlicher Ablauf für den Notfall"]
@@ -414,23 +414,23 @@
      "text": "Accounts and access, two-step sign-in, updates, security headers, secrets out of the code, limits on logins and forms.",
      "price": "By scope",
      "title_de": "Härtung",
-     "text_de": "Konten und Zugänge, Anmeldung in zwei Schritten, Updates, Sicherheits-Header, Geheimnisse raus aus dem Code, Begrenzungen bei Logins und Formularen.",
+     "text_de": "Konten und Zugänge, Anmeldung in zwei Schritten, Updates, Schutzvorgaben für den Browser, Geheimnisse raus aus dem Code, Begrenzungen bei Anmeldungen und Formularen.",
      "price_de": "Nach Umfang"
     },
     {
      "title": "Shopify backup",
      "text": "Your shop's data every day to separate storage, with a restore that has been tested. We run exactly this for a Shopify shop today.",
      "price": "By scope",
-     "title_de": "Shopify-Backup",
+     "title_de": "Shopify-Datensicherung",
      "text_de": "Die Daten Ihres Shops jeden Tag auf getrennten Speicher, mit einer Wiederherstellung, die geprüft ist. Genau das betreiben wir heute für einen Shopify-Shop.",
      "price_de": "Nach Umfang"
     },
     {
      "title": "App backups",
-     "text": "Database and file backups on a schedule, kept in another place, with a restore that has been tried.",
+     "text": "Database and file backups set up on a schedule, kept in another place, with a restore that has been tried.",
      "price": "By scope",
-     "title_de": "App-Backups",
-     "text_de": "Datenbank- und Dateisicherungen nach Plan, an einem anderen Ort aufbewahrt, mit einer Wiederherstellung, die ausprobiert ist.",
+     "title_de": "Datensicherung für Apps",
+     "text_de": "Datenbank- und Dateisicherungen nach Plan eingerichtet, an einem anderen Ort aufbewahrt, mit einer Wiederherstellung, die ausprobiert ist.",
      "price_de": "Nach Umfang"
     },
     {
@@ -448,7 +448,7 @@
    "slug_de": "marketing",
    "motif": "growth",
    "name": "Marketing & conversion",
-   "name_de": "Marketing & Conversion",
+   "name_de": "Marketing & Verkaufsoptimierung",
    "short": "Marketing",
    "short_de": "Marketing",
    "card": "Being found, being chosen, being bought from again. One page of plain numbers a month.",
@@ -461,7 +461,7 @@
    "from_de": "ab 490 €",
    "includes": [
     ["A plan on one page", "Ein Plan auf einer Seite"],
-    ["Posts, emails and texts for ads", "Posts, E-Mails und Texte für Anzeigen"],
+    ["Posts, emails and texts for ads", "Beiträge, E-Mails und Texte für Anzeigen"],
     ["Measuring, so that you know what works", "Messung, damit Sie wissen, was wirkt"],
     ["Search basics and product lists", "Suchgrundlagen und Produktlisten"],
     ["An email series for new and returning customers", "Eine E-Mail-Serie für neue und wiederkehrende Kunden"],
@@ -472,8 +472,8 @@
      "title": "Starter kit",
      "text": "A plan on one page plus a month of finished material: ten posts, two emails and texts for your first ads.",
      "price": "€490",
-     "title_de": "Starter-Paket",
-     "text_de": "Ein Plan auf einer Seite und ein Monat fertiges Material: zehn Posts, zwei E-Mails und Texte für Ihre ersten Anzeigen.",
+     "title_de": "Einstiegspaket",
+     "text_de": "Ein Plan auf einer Seite und ein Monat fertiges Material: zehn Beiträge, zwei E-Mails und Texte für Ihre ersten Anzeigen.",
      "price_de": "490 €"
     },
     {
@@ -499,7 +499,7 @@
    "slug_de": "betreuung",
    "motif": "pulse",
    "name": "Care & support",
-   "name_de": "Betreuung & Support",
+   "name_de": "Betreuung & Unterstützung",
    "short": "Care",
    "short_de": "Betreuung",
    "card": "Hourly checks, updates, repairs and full support for everything we build.",
@@ -547,7 +547,7 @@
      "text": "For an app, a shop or a system we built: hosting, updates, new features and one contact who knows it.",
      "price": "By scope",
      "title_de": "Volle Betreuung",
-     "text_de": "Für eine App, einen Shop oder ein System, das wir gebaut haben: Hosting, Updates, neue Funktionen und ein Ansprechpartner, der es kennt.",
+     "text_de": "Für eine App, einen Shop oder ein System, das wir gebaut haben: Betrieb, Updates, neue Funktionen und ein Ansprechpartner, der es kennt.",
      "price_de": "Nach Umfang"
     }
    ]
@@ -603,7 +603,7 @@
    "slug": "trading",
    "service": "app-development",
    "name": "Trading platform",
-   "name_de": "Trading-Plattform",
+   "name_de": "Handelsplattform",
    "kind": "Web application, private",
    "kind_de": "Webanwendung, privat",
    "text": "A private research and trading desk for one investor: a stock scanner over about 550 US shares with 14 presets, each checked on history; a worldwide search for good companies at a low price across 34 countries; charts and studies. Every figure comes from its own data.",

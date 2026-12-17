@@ -141,15 +141,23 @@ async function test(browser) {
     ok(await page.isVisible(".panel"), "the services panel does not open on keyboard focus");
     await ctx.close();
   }
-  // the hero shows another project when its tab is chosen
-  {
-    const { ctx, page } = await open(browser, BASE + "en/", 1280);
-    await page.click('label[for="sc-grace"]');
-    ok(await page.isVisible(".hero-browser img.sc-grace") && !(await page.isVisible(".hero-browser img.sc-bearly")), "hero tabs do not switch the project");
+  // the hero: Alongo first, each tab shows its project alone, the showcase keeps its size, at every width and in both languages
+  for (const p of ["", "en/"]) for (const width of WIDTHS) {
+    const { ctx, page } = await open(browser, BASE + p, width);
+    ok(await page.isVisible(".slide-alongo") && (await page.locator(".slide:visible").count()) === 1, `/${p} ${width}: the hero does not open on Alongo alone`);
+    const box = () => page.evaluate(() => { const r = document.querySelector(".showcase").getBoundingClientRect(); return [r.width, r.height, r.top + scrollY, document.documentElement.scrollHeight].map(Math.round).join(","); });
+    const before = await box();
+    for (const k of ["grace", "bearly", "trading", "alongo"]) {
+      await page.click(`label[for="sc-${k}"]`);
+      ok(await page.isVisible(`.slide-${k}`) && (await page.locator(".slide:visible").count()) === 1, `/${p} ${width}: hero tab ${k} does not show its project alone`);
+      ok((await box()) === before, `/${p} ${width}: hero tab ${k} changes the size of the showcase`);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      ok(over <= 0, `/${p} ${width}: hero tab ${k} makes the page ${over}px wider than the screen`);
+    }
     await ctx.close();
   }
   // the inquiry form, in both languages
-  for (const [p, lang, pick] of [["en/contact/", "en", "Security & backups"], ["kontakt/", "de-AT", "Betreuung & Support"]]) {
+  for (const [p, lang, pick] of [["en/contact/", "en", "Security & backups"], ["kontakt/", "de-AT", "Betreuung & Unterstützung"]]) {
     const { ctx, page } = await open(browser, BASE + p, 1280);
     ok((await page.getAttribute("html", "lang")) === lang, `/${p}: wrong language`);
     ok((await page.locator('#brief input[name="project"]').count()) === SITE.services.length + 1, `/${p}: the chooser does not list all nine services`);
@@ -208,7 +216,7 @@ async function shots(browser) {
   fs.mkdirSync(dir, { recursive: true });
   const list = [["", 390, "home-de-390"], ["", 1440, "home-de-1440"], ["en/", 390, "home-en-390"], ["en/", 1440, "home-en-1440"],
     ["leistungen/white-label-apps/", 1440, "white-label-de-1440"], ["en/services/white-label-apps/", 390, "white-label-en-390"],
-    ["leistungen/sicherheit-und-backups/", 1440, "security-de-1440"], ["en/services/security-and-backups/", 390, "security-en-390"],
+    ["leistungen/sicherheit-und-datensicherung/", 1440, "security-de-1440"], ["en/services/security-and-backups/", 390, "security-en-390"],
     ["en/services/shopify/", 1440, "shopify-en-1440"], ["leistungen/", 1440, "services-de-1440"],
     ["arbeiten/", 1440, "work-de-1440"], ["en/work/", 390, "work-en-390"], ["kontakt/", 1440, "contact-de-1440"], ["en/contact/", 390, "contact-en-390"]];
   for (const [p, w, name] of list) {
