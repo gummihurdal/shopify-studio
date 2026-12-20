@@ -907,7 +907,8 @@ def plans_block(s: dict) -> str:
     for o in plans:
         amount, _, per = F(o, "price").partition(" / ")
         pts = "".join(f'<li>{icon("check", 15)}<span>{e(x)}</span></li>' for x in F(o, "points"))
-        cells += (f'<li class="plan{" plan-hi" if o.get("highlight") else ""}"><h4>{e(F(o, "title"))}</h4>'
+        tag = f'<span class="plan-tag">{e(F(o, "tag"))}</span>' if o.get("tag") else ""
+        cells += (f'<li class="plan{" plan-hi" if o.get("highlight") else ""}"><div class="plan-top"><h4>{e(F(o, "title"))}</h4>{tag}</div>'
                   f'<p class="plan-price"><b>{e(amount)}</b><span>{T("per month", "pro Monat") if per else ""}</span></p>'
                   f'<ul class="plan-pts">{pts}</ul><p class="plan-term">{e(F(o, "term"))}</p></li>')
     note = f'<p class="plans-note">{e(F(s, "plans_note"))}</p>' if s.get("plans_note") else ""
@@ -984,7 +985,7 @@ def service_page(s: dict) -> str:
         return wl_page(s)
     work = [w for w in WORK if w["service"] == s["slug"]]
     mid = security_extra() if s["slug"] == "security-and-backups" else ""
-    return (service_intro(s) + (does_block(s) if s.get("does") else "") + includes_block(s) + mid + offers_block(s)
+    return (service_intro(s) + (does_block(s) if s.get("does") else includes_block(s)) + mid + offers_block(s)
             + (weeks_block(s) if s.get("weeks") else "") + (faq_block(s) if s.get("faq") else "")
             + (work_section(work, T("From our work", "Aus unserer Arbeit"), "light") if work else "")
             + other_services(s) + contact_section(s["slug"]))

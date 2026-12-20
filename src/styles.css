@@ -358,6 +358,8 @@ textarea.field{resize:vertical;min-height:130px;line-height:1.5}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;align-items:stretch}
 .plan{display:flex;flex-direction:column;padding:clamp(24px,2.6vw,36px);border-radius:var(--r);background:var(--paper);border-top:3px solid var(--line)}
 .plan h4{font-size:1.1rem;font-weight:600;letter-spacing:-.01em}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.plan-tag{font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--brass-d);color:var(--brass-d);white-space:nowrap}
 .plan-price{margin-top:14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .plan-price b{font:400 clamp(2.1rem,1.6rem + 1.6vw,2.9rem)/1 var(--serif);font-variant-numeric:lining-nums;color:var(--g8)}
 .plan-price span{font-size:.92rem;color:var(--ink2)}
