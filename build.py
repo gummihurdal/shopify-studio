@@ -11,7 +11,9 @@ German is the default at the root, English under /en/. Texts: T("English", "Deut
 from __future__ import annotations
 
 import html
+import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -30,16 +32,19 @@ EMAIL = SITE["contact_email"]
 DEMO = SITE["demo_url"]
 LEGAL = SITE.get("legal", {})
 V = SITE["updated"]
+GUIDES = SITE.get("guides", [])
+GDE = {g["slug"]: g for g in GUIDES}
+LIVE = bool(SITE["launch"])
 
 LANG = "de"
 CUR = ("home", None)
 
 ROUTES = {"home": ("", ""), "services": ("leistungen/", "services/"), "work": ("arbeiten/", "work/"),
-          "process": ("prozess/", "process/"), "contact": ("kontakt/", "contact/"),
+          "process": ("prozess/", "process/"), "contact": ("kontakt/", "contact/"), "guides": ("ratgeber/", "guides/"),
           "imprint": ("impressum/", "imprint/"), "privacy": ("datenschutz/", "privacy/")}
 NAMES = {"services": ("Services", "Leistungen"), "work": ("Work", "Arbeiten"), "process": ("Process", "Prozess"),
          "contact": ("Contact", "Kontakt"), "imprint": ("Imprint", "Impressum"),
-         "privacy": ("Privacy", "Datenschutz"), "home": ("Home", "Startseite")}
+         "privacy": ("Privacy", "Datenschutz"), "home": ("Home", "Startseite"), "guides": ("Guides", "Ratgeber")}
 
 
 def e(s) -> str:
@@ -58,7 +63,7 @@ def path_of(key: str, lang: str, slug: str | None = None) -> str:
     de, en = ROUTES[key]
     p = de if lang == "de" else "en/" + en
     if slug:
-        s = SVC[slug]
+        s = SVC[slug] if key == "services" else GDE[slug]
         p += (s["slug_de"] if lang == "de" else s["slug"]) + "/"
     return p
 
@@ -184,9 +189,14 @@ def alongo_alt(screen: str) -> str:
 
 # ---- frame
 
-def head(title: str, desc: str) -> str:
+INLINE_JS = 'document.documentElement.classList.add("js")'
+
+
+def head(title: str, desc: str, ld: list | None = None, noindex: bool = False, kind: str = "website") -> str:
     key, slug = CUR
-    robots = "" if SITE["launch"] else '<meta name="robots" content="noindex, nofollow">\n'
+    robots = '<meta name="robots" content="noindex, nofollow">\n' if not LIVE else ('<meta name="robots" content="noindex">\n' if noindex else "")
+    data = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
+                   for x in (ld or []))
     return f"""<!doctype html>
 <html lang="{T('en', 'de-AT')}">
 <head>
@@ -201,7 +211,7 @@ def head(title: str, desc: str) -> str:
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{kind}">
 <meta property="og:url" content="{HOST}{u(key, slug)}">
 <meta property="og:locale" content="{T('en_GB', 'de_AT')}">
 <meta property="og:image" content="{BASE}assets/og.png">
@@ -214,9 +224,9 @@ def head(title: str, desc: str) -> str:
 <link rel="preload" href="{a('assets/fonts/geist.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{a('assets/fonts/instrument-serif.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a('assets/site.css')}?v={V}">
-<script>document.documentElement.classList.add("js")</script>
+<script>{INLINE_JS}</script>
 <script src="{a('assets/site.js')}?v={V}" defer></script>
-</head>
+{data}</head>
 <body>
 <a href="#main" class="skip">{T('Skip to content', 'Zum Inhalt')}</a>
 """
@@ -271,6 +281,7 @@ def header() -> str:
 <li><a href="{u('services')}">{T('All services', 'Alle Leistungen')}</a></li>
 <li><a href="{u('work')}">{T(*NAMES['work'])}</a></li>
 <li><a href="{u('process')}">{T(*NAMES['process'])}</a></li>
+<li><a href="{u('guides')}">{T(*NAMES['guides'])}</a></li>
 <li><a href="{u('contact')}">{T(*NAMES['contact'])}</a></li>
 </ul>
 <a class="btn btn-brass mnav-cta" href="{u('contact')}">{T('Send an inquiry', 'Anfrage senden')}</a>
@@ -303,6 +314,7 @@ def footer() -> str:
 <li><a href="{u('services')}">{T('All services', 'Alle Leistungen')}</a></li>
 <li><a href="{u('work')}">{T(*NAMES['work'])}</a></li>
 <li><a href="{u('process')}">{T(*NAMES['process'])}</a></li>
+<li><a href="{u('guides')}">{T(*NAMES['guides'])}</a></li>
 <li><a href="{u('contact')}">{T(*NAMES['contact'])}</a></li>
 <li><a href="{DEMO}" rel="noopener">{T('Alongo live demo', 'Alongo Live-Demo')}</a></li></ul></div>
 <div><p class="ftr-h">{T('Legal', 'Rechtliches')}</p><ul>
@@ -319,12 +331,17 @@ def footer() -> str:
 """
 
 
-def page(key: str, title: str, desc: str, body: str, slug: str | None = None) -> None:
+PAGES: list = []   # (key, slug) of every listed page, for the sitemap
+
+
+def page(key: str, title: str, desc: str, body: str, slug: str | None = None, ld: list | None = None, kind: str = "website") -> None:
     global CUR
     CUR = (key, slug)
+    if (key, slug) not in PAGES:
+        PAGES.append((key, slug))
     target = OUT / path_of(key, LANG, slug) / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(head(title, desc) + header() + body + footer(), encoding="utf-8")
+    target.write_text(head(title, desc, ld, kind=kind) + header() + body + footer(), encoding="utf-8")
 
 
 # ---- sections
@@ -575,21 +592,287 @@ def intro(h1: str, lead: str = "", crumb: str = "", extra: str = "", cls: str = 
     return f'<section class="intro dark {cls}"><div class="wrap intro-grid"><div class="intro-copy">{c}<h1>{h1}</h1>{ld}</div>{extra}</div></section>\n'
 
 
+# ---- guides: texts in src/guides/<slug>.<lang>.md (a few header lines, "---", then a small markdown subset)
+
+def guide_text(g: dict, lang: str | None = None) -> tuple:
+    raw = (SRC / "guides" / f'{g["slug"]}.{lang or LANG}.md').read_text(encoding="utf-8")
+    top, body = raw.split("\n---\n", 1)
+    return dict(line.split(": ", 1) for line in top.strip().splitlines()), body
+
+
+def inline(t: str) -> str:
+    def link(m):
+        text, target = m.group(1), m.group(2)
+        kind, _, rest = target.partition(":")
+        if kind == "svc":
+            return f'<a href="{u("services", rest)}">{text}</a>'
+        if kind == "guide":
+            return f'<a href="{u("guides", rest)}">{text}</a>'
+        if kind == "page":
+            return f'<a href="{u(rest)}">{text}</a>'
+        if kind == "demo":
+            return f'<a href="{DEMO}" rel="noopener">{text}</a>'
+        return f'<a href="{target}" rel="noopener">{text}</a>'
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", e(t))
+    return re.sub(r"\[(.+?)\]\((.+?)\)", link, t)
+
+
+def ledger(s: dict, picks: list | None = None) -> str:
+    offers = [s["offers"][i] for i in picks] if picks else s["offers"]
+    return '<ul class="ledger">' + "".join(
+        f'<li><span>{e(F(o, "title"))}</span><i aria-hidden="true"></i><b>{e(F(o, "price"))}</b></li>' for o in offers) + "</ul>"
+
+
+def md(body: str) -> str:
+    out, para, items = [], [], []
+
+    def flush():
+        if para:
+            out.append(f'<p>{inline(" ".join(para))}</p>')
+            para.clear()
+        if items:
+            out.append('<ul class="dots">' + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>")
+            items.clear()
+    for line in body.splitlines() + [""]:
+        if line.startswith("## "):
+            flush()
+            out.append(f"<h2>{inline(line[3:])}</h2>")
+        elif line.startswith("- "):
+            if para:
+                flush()
+            items.append(line[2:])
+        elif line.startswith("{{prices "):
+            flush()
+            slug, *picks = line.strip("{} \n").split()[1:]
+            out.append(ledger(SVC[slug], [int(x) for x in picks]) + (f'<p class="art-note">{vat_note()}</p>' if vat_note() else ""))
+        elif not line.strip():
+            flush()
+        else:
+            if items:
+                flush()
+            para.append(line.strip())
+    return "\n".join(out)
+
+
+def guide_card(g: dict, h: str = "h3") -> str:
+    m, _ = guide_text(g)
+    return (f'<article class="idx gd"><a class="idx-h" href="{u("guides", g["slug"])}"><{h}>{e(m["h1"])}</{h}></a>'
+            f'<p>{e(m["desc"])}</p><a class="tlink" href="{u("guides", g["slug"])}">{T("Read the guide", "Ratgeber lesen")}'
+            f'<span class="sr">: {e(m["short"])}</span></a></article>')
+
+
+def guides_section() -> str:
+    if not GUIDES:
+        return ""
+    return f"""<section class="sec light">
+<div class="wrap">
+{section_head(T('Before you commission anything.', 'Bevor Sie etwas beauftragen.'), T('Short guides with real figures: what a shop, a website or an app costs, what drives the price and what to ask.', 'Kurze Ratgeber mit echten Zahlen: was ein Shop, eine Website oder eine App kostet, was den Preis bestimmt und was Sie fragen sollten.'))}
+<div class="idx-grid gd-grid">{"".join(guide_card(g) for g in GUIDES)}</div>
+</div>
+</section>
+"""
+
+
+def guides_page() -> str:
+    return (intro(T("Guides: clear answers before you commission.", "Ratgeber: klare Antworten vor dem Auftrag."),
+                  T("What a Shopify shop, a website or a white-label app costs, what drives the price, and what you should ask any studio, ours included.",
+                    "Was ein Shopify-Shop, eine Website oder eine White-Label-App kostet, was den Preis bestimmt und was Sie jedes Studio fragen sollten, auch unseres."))
+            + f'<section class="sec light"><div class="wrap"><div class="idx-grid gd-grid">{"".join(guide_card(g, "h2") for g in GUIDES)}</div></div></section>\n'
+            + contact_section())
+
+
+def svc_card(s: dict, h: str = "h2") -> str:
+    offers = ledger(s) if s["offers"] else ('<ul class="ledger">' + f'<li><span>{T("Foundation, adaptation and support", "Fundament, Anpassung und Betreuung")}</span><i aria-hidden="true"></i><b>{e(F(s, "from"))}</b></li></ul>')
+    return (f'<article class="idx reveal"><a class="idx-h" href="{u("services", s["slug"])}">{motif(s["motif"])}<{h}>{e(F(s, "name"))}</{h}></a>'
+            f'<p>{e(F(s, "card"))}</p>{offers}'
+            f'<a class="tlink" href="{u("services", s["slug"])}">{T("More about ", "Mehr zu ")}{e(F(s, "short"))}</a></article>')
+
+
+def guide_page(g: dict) -> str:
+    m, body = guide_text(g)
+    s = SVC[g["service"]]
+    crumb_ = (f'<a href="{u("guides")}">{T(*NAMES["guides"])}</a><span aria-hidden="true">/</span>'
+              f'<span aria-current="page">{e(m["short"])}</span>')
+    others = "".join(f'<li><a href="{u("guides", o["slug"])}"><span>{e(guide_text(o)[0]["short"])}</span></a></li>' for o in GUIDES if o is not g)
+    stand = T("As of December 2026. Prices are those of our own price list.", "Stand: Dezember 2026. Die Preise sind die unserer eigenen Preisliste.")
+    return (intro(e(m["h1"]), e(m["lead"]), crumb_, cls="intro-s art-intro")
+            + f'<section class="sec white art"><div class="wrap prose article">{md(body)}<p class="art-note">{stand}</p></div></section>\n'
+            + f'<section class="sec light"><div class="wrap sec-split narrow-l"><div>{section_head(T("The service behind this guide", "Die Leistung zu diesem Ratgeber"))}</div>{svc_card(s, "h3")}</div></section>\n'
+            + f'<section class="sec white others"><div class="wrap"><p class="others-h">{T("More guides", "Weitere Ratgeber")}</p><ul class="others-grid">{others}</ul></div></section>\n'
+            + contact_section(g["service"]))
+
+
+# ---- what search engines read: titles, descriptions, structured data
+
+SEO = {  # key or service slug: (title EN, title DE, description EN, description DE); {0}, {1} … are that service's offer prices
+    "home": ("Kontor Studio, Vienna: websites, Shopify shops and apps", "Kontor Studio Wien: Websites, Shopify-Shops und Apps",
+             "A studio in Vienna for web design, Shopify shops, apps and white-label apps. Published prices, a written offer, one contact for everything. For clients across Europe.",
+             "Studio in Wien für Webdesign, Shopify-Shops, Apps und White-Label-Apps. Veröffentlichte Preise, schriftliches Angebot, ein Ansprechpartner. Für Kunden in ganz Europa."),
+    "services": ("Services and prices", "Leistungen und Preise",
+                 "Nine services with a price list: web design, Shopify, app development, white-label apps, automation, custom programming, security and backups, marketing, care and support.",
+                 "Neun Leistungen mit Preisliste: Webdesign, Shopify, Apps, White-Label-Apps, Automatisierung, Programmierung, Sicherheit und Backups, Marketing, Betreuung und Support."),
+    "work": ("Our work: a shop, a website with an app, a white-label app", "Unsere Arbeiten: Shop, Website mit App, White-Label-App",
+             "Four projects that run today: the Shopify shop Bearly Straight, Grace for Every Day as a website and iPhone app, the white-label app Alongo and a private platform.",
+             "Vier Projekte, die heute laufen: der Shopify-Shop Bearly Straight, Grace for Every Day als Website und iPhone-App, die White-Label-App Alongo und eine private Plattform."),
+    "process": ("How we work: five steps from idea to finished project", "So arbeiten wir: fünf Schritte vom Vorhaben zum Projekt",
+                "Inquiry, first conversation, a fixed offer, building in steps, handover and care. A fixed price, or work by the hour with a ceiling agreed before we start.",
+                "Anfrage, erstes Gespräch, festes Angebot, Bauen in Schritten, Übergabe und Betreuung. Fixpreis oder Arbeit nach Stunden mit einer Obergrenze, vereinbart vor dem Start."),
+    "contact": ("Contact and project inquiry", "Kontakt und Projektanfrage",
+                "Write a few sentences about your project. Kontor Studio in Vienna answers within one working day and sends a written offer after a first conversation.",
+                "Schreiben Sie ein paar Sätze zu Ihrem Vorhaben. Kontor Studio in Wien antwortet innerhalb eines Werktags und sendet nach einem ersten Gespräch ein schriftliches Angebot."),
+    "guides": ("Guides: costs and questions before you commission", "Ratgeber: Kosten und Fragen vor dem Auftrag",
+               "Short guides with real figures: what a Shopify shop, a website or a white-label app costs, what drives the price, and how to back up a Shopify shop.",
+               "Kurze Ratgeber mit echten Zahlen: was ein Shopify-Shop, eine Website oder eine White-Label-App kostet, was den Preis bestimmt und wie man einen Shopify-Shop sichert."),
+    "imprint": ("Imprint", "Impressum", "Imprint of Kontor Studio, Vienna: owner, address and contact.", "Impressum von Kontor Studio, Wien: Inhaberin, Anschrift und Kontakt."),
+    "privacy": ("Privacy", "Datenschutz", "How Kontor Studio handles data on this website: no tracking scripts, no advertising, and what the hosting providers process.",
+                "Wie Kontor Studio auf dieser Website mit Daten umgeht: keine Tracking-Skripte, keine Werbung, und was die Hosting-Anbieter verarbeiten."),
+    "web-design": ("Web design in Vienna: websites and landing pages", "Webdesign Wien: Websites und Landingpages",
+                   "Web design from Vienna: company websites and landing pages, designed and built in Webflow or as a fast static site. Landing page {0}, with a written offer.",
+                   "Webdesign aus Wien: Firmen-Websites und Landingpages, gestaltet und gebaut in Webflow oder als schnelle statische Seite. Landingpage {0}, mit schriftlichem Angebot."),
+    "shopify": ("Shopify shops built in Vienna: new shops, themes, redesigns", "Shopify-Shop erstellen lassen: Studio in Wien",
+                "Have your Shopify shop built by a studio in Vienna: a new shop {0}, your Figma design in Liquid, theme changes, redesign, conversion work and care.",
+                "Shopify-Shop erstellen lassen, vom Studio in Wien: neuer Shop {0}, Ihr Figma-Design in Liquid, Theme-Änderungen, Redesign, Conversion-Arbeit und Pflege."),
+    "app-development": ("App development in Vienna: web, iPhone and Android", "App-Entwicklung Wien: Web, iPhone und Android",
+                        "App development from Vienna: web applications, iPhone and Android apps, dashboards. The first working piece {0}, mobile apps {1}.",
+                        "App-Entwicklung aus Wien: Webanwendungen, iPhone- und Android-Apps, Dashboards. Das erste funktionierende Stück {0}, Handy-Apps {1}."),
+    "white-label-apps": ("White-label app: your own app, already built", "White-Label-App: Ihre eigene App, schon gebaut",
+                         "Alongo is a finished white-label app for iPhone, Android and the web: programmes, courses, coaching, communities. In your name, with a live demo and full support.",
+                         "Alongo ist eine fertige White-Label-App für iPhone, Android und Web: Programme, Kurse, Coaching, Community. In Ihrem Namen, mit Live-Demo und voller Betreuung."),
+    "automation": ("Automation and integrations for shops and offices", "Automatisierung und Integrationen für Shop und Büro",
+                   "Shop, accounting, shipping, email and calendar connected, so programs do the routine work. One automated routine {0}, orders without retyping {1}.",
+                   "Shop, Buchhaltung, Versand, E-Mail und Kalender verbunden: Routinearbeit erledigen Programme. Eine automatisierte Aufgabe {0}, Bestellungen ohne Abtippen {1}."),
+    "programming": ("Custom programming: configurators, private apps, AI", "Individuelle Programmierung: Konfigurator, private App, KI",
+                    "What no ready-made app does: a product configurator {0}, your own small Shopify app {1}, an AI assistant with written rules, or other work at {3}.",
+                    "Was keine fertige App kann: Produkt-Konfigurator {0}, eigene kleine Shopify-App {1}, KI-Assistent nach schriftlichen Regeln oder andere Arbeit zu {3}."),
+    "security-and-backups": ("Security checks and backups for websites, shops, apps", "Sicherheitsprüfung und Backups für Website, Shop und App",
+                             "Security checks only with your written permission, hardening, a daily Shopify backup with a tested restore, monitoring and a plan for the bad day.",
+                             "Sicherheitsprüfung nur mit Ihrer schriftlichen Erlaubnis, Härtung, tägliches Shopify-Backup mit geprüfter Wiederherstellung, Überwachung und ein Plan für den schlechten Tag."),
+    "marketing": ("Marketing and conversion for shops", "Marketing und Conversion für Shops",
+                  "Being found, chosen and bought from again: a starter package for {0}, the foundation for {1}, ongoing marketing at {2} with a one-page monthly report.",
+                  "Gefunden, gewählt, wieder gekauft: Starter-Paket für {0}, die Basis für {1}, laufendes Marketing zu {2} mit einem Monatsbericht auf einer Seite."),
+    "care": ("Shopify care and support: hourly checks, updates, repairs", "Shopify-Betreuung und Support: Wache, Updates, Reparatur",
+             "An hourly check of your shop for {0}, a care plan with updates, backups and a monthly report for {1}, repairs at a fixed price {2}.",
+             "Stündliche Prüfung Ihres Shops für {0}, Betreuungsplan mit Updates, Sicherungen und Monatsbericht für {1}, Reparaturen zum Festpreis {2}."),
+}
+
+
+def seo(key: str) -> tuple:
+    en, de, den, dde = SEO[key]
+    prices = [F(o, "price") for o in SVC[key]["offers"]] if key in SVC else []
+    return titled(T(en, de)), T(den, dde).format(*prices)
+
+
+def titled(title: str) -> str:
+    """The studio's name closes a title only where the whole still fits a search result line."""
+    full = f"{title} — {BRAND}"
+    return title if BRAND in title or len(full) > 65 else full
+
+
+def org_ld() -> dict:
+    street, town, _ = [x.strip() for x in LEGAL["address"].split(",")]
+    code, city = town.split(" ", 1)
+    return {"@type": "ProfessionalService", "@id": HOST + B + "#studio", "name": BRAND, "url": BASE, "email": EMAIL,
+            "image": BASE + "assets/og.png", "logo": BASE + "assets/favicon.svg",
+            "description": seo("home")[1],
+            "address": {"@type": "PostalAddress", "streetAddress": street, "postalCode": code, "addressLocality": city, "addressCountry": "AT"},
+            "areaServed": {"@type": "Place", "name": "Europe"}, "knowsLanguage": ["de", "en"],
+            "hasOfferCatalog": {"@type": "OfferCatalog", "name": T(*NAMES["services"]),
+                                "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": F(s, "name"), "url": HOST + u("services", s["slug"])}} for s in SERVICES]}}
+
+
+def crumbs_ld(items: list) -> dict:
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": HOST + href} for i, (n, href) in enumerate(items, 1)]}
+
+
+def price_ld(text: str) -> dict | None:
+    """'from €1,000', '€8,000–15,000', '€49 / month', '€490' as a schema.org price; None for 'By scope'."""
+    nums = [int(x.replace(",", "")) for x in re.findall(r"\d[\d,]*", text)]
+    if not nums:
+        return None
+    spec = {"@type": "UnitPriceSpecification", "priceCurrency": "EUR"}
+    if len(nums) == 2:
+        spec.update(minPrice=nums[0], maxPrice=nums[1])
+    elif text.startswith("from"):
+        spec["minPrice"] = nums[0]
+    else:
+        spec["price"] = nums[0]
+    if "/" in text:
+        spec["unitText"] = text.split("/")[1].strip()
+    return spec
+
+
+def home_ld() -> list:
+    return [{"@context": "https://schema.org", **org_ld()},
+            {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": BASE, "inLanguage": ["de-AT", "en"], "publisher": {"@id": HOST + B + "#studio"}}]
+
+
+def service_ld(s: dict) -> list:
+    offers = []
+    for o in s["offers"]:
+        x = {"@type": "Offer", "name": F(o, "title"), "description": F(o, "text")}
+        spec = price_ld(o["price"])
+        if spec:
+            x["priceSpecification"] = spec
+        offers.append(x)
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": F(s, "name"), "serviceType": F(s, "name"), "description": F(s, "intro"),
+           "url": HOST + u("services", s["slug"]), "provider": org_ld(), "areaServed": {"@type": "Place", "name": "Europe"}}
+    if offers:
+        svc["offers"] = offers
+    return [svc, crumbs_ld([(T(*NAMES["services"]), u("services")), (F(s, "name"), u("services", s["slug"]))])]
+
+
+def guide_ld(g: dict) -> list:
+    m, _ = guide_text(g)
+    here = HOST + u("guides", g["slug"])
+    return [{"@context": "https://schema.org", "@type": "Article", "headline": m["h1"], "description": m["desc"], "inLanguage": T("en", "de-AT"),
+             "datePublished": g["published"], "dateModified": g.get("modified", g["published"]), "mainEntityOfPage": here, "image": BASE + "assets/og.png",
+             "author": {"@type": "Organization", "name": BRAND, "url": BASE}, "publisher": {"@type": "Organization", "name": BRAND, "url": BASE}},
+            crumbs_ld([(T(*NAMES["guides"]), u("guides")), (m["short"], u("guides", g["slug"]))])]
+
+
+def sitemap() -> str:
+    rows = []
+    for key, slug in PAGES:
+        de, en = HOST + B + path_of(key, "de", slug), HOST + B + path_of(key, "en", slug)
+        alts = (f'<xhtml:link rel="alternate" hreflang="de" href="{de}"/><xhtml:link rel="alternate" hreflang="en" href="{en}"/>'
+                f'<xhtml:link rel="alternate" hreflang="x-default" href="{de}"/>')
+        mod = GDE[slug].get("modified", GDE[slug]["published"]) if key == "guides" and slug else V
+        rows += [f"<url><loc>{loc}</loc><lastmod>{mod}</lastmod>{alts}</url>" for loc in (de, en)]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "\n".join(rows) + "\n</urlset>\n")
+
+
+def llms() -> str:
+    global LANG
+    LANG = "en"
+    out = [f"# {BRAND}", "",
+           "> A small studio in Vienna, Austria, that designs and builds websites, Shopify shops, apps and white-label apps, automates routine work, "
+           "writes custom software, and checks, hardens and backs up what is running. Clients across Europe; pages in German (default) and English. "
+           "Prices with a figure are fixed and published; the rest gets a written offer after a first conversation.", "",
+           f"Contact: {EMAIL}. The inquiry form on every page prepares an email; it sends nothing by itself.", "", "## Services"]
+    for s in SERVICES:
+        out.append(f'- [{s["name"]}]({HOST}{u("services", s["slug"])}): {s["card"]} Price: {s["from"]}.')
+    out += ["", "## Guides"]
+    for g in GUIDES:
+        m, _ = guide_text(g)
+        out.append(f'- [{m["h1"]}]({HOST}{u("guides", g["slug"])}): {m["desc"]}')
+    out += ["", "## Studio", f'- [Work]({HOST}{u("work")}): four projects that run today, three of them public.',
+            f'- [Process]({HOST}{u("process")}): five steps from inquiry to handover.',
+            f'- [Alongo live demo]({DEMO}): the white-label app, with invented people and data.',
+            f'- [Deutsch]({HOST}{u("home", lang="de")}): the same pages in German.', ""]
+    LANG = "de"
+    return "\n".join(out)
+
+
 # ---- pages
 
 def home() -> str:
-    return hero() + services_section() + work_section() + wl_teaser() + security_teaser() + process_section() + contact_section()
+    return hero() + services_section() + work_section() + wl_teaser() + security_teaser() + process_section() + guides_section() + contact_section()
 
 
 def services_page() -> str:
-    rows = []
-    for s in SERVICES:
-        offers = "".join(f'<li><span>{e(F(o, "title"))}</span><i aria-hidden="true"></i><b>{e(F(o, "price"))}</b></li>' for o in s["offers"])
-        if not offers:
-            offers = f'<li><span>{T("Foundation, adaptation and support", "Fundament, Anpassung und Betreuung")}</span><i aria-hidden="true"></i><b>{e(F(s, "from"))}</b></li>'
-        rows.append(f'<article class="idx reveal"><a class="idx-h" href="{u("services", s["slug"])}">{motif(s["motif"])}<h2>{e(F(s, "name"))}</h2></a>'
-                    f'<p>{e(F(s, "card"))}</p><ul class="ledger">{offers}</ul>'
-                    f'<a class="tlink" href="{u("services", s["slug"])}">{T("More about ", "Mehr zu ")}{e(F(s, "short"))}</a></article>')
+    rows = [svc_card(s) for s in SERVICES]
     return (intro(T("Nine services, equal in weight. One studio for all of them.", "Neun Leistungen, gleich gewichtet. Ein Studio für alle."),
                   T("Each service has its own page with what it includes and what it costs. New services without a published price get a written offer after a first conversation.",
                     "Jede Leistung hat eine eigene Seite mit Umfang und Preis. Für Leistungen ohne veröffentlichten Preis erhalten Sie nach einem ersten Gespräch ein schriftliches Angebot."))
@@ -625,7 +908,9 @@ def includes_block(s: dict) -> str:
 def other_services(s: dict) -> str:
     others = [o for o in SERVICES if o is not s]
     cells = "".join(f'<li><a href="{u("services", o["slug"])}">{motif(o["motif"], "motif sm")}<span>{e(F(o, "name"))}</span></a></li>' for o in others)
-    return f'<section class="sec light others"><div class="wrap"><p class="others-h">{T("The other eight services", "Die anderen acht Leistungen")}</p><ul class="others-grid">{cells}</ul></div></section>\n'
+    mine = "".join(f'<li><a href="{u("guides", g["slug"])}"><span>{e(guide_text(g)[0]["h1"])}</span></a></li>' for g in GUIDES if g["service"] == s["slug"])
+    read = f'<p class="others-h">{T("Guides on this", "Ratgeber dazu")}</p><ul class="others-grid gd-links">{mine}</ul>' if mine else ""
+    return f'<section class="sec light others"><div class="wrap">{read}<p class="others-h">{T("The other eight services", "Die anderen acht Leistungen")}</p><ul class="others-grid">{cells}</ul></div></section>\n'
 
 
 def crumb(s: dict) -> str:
@@ -874,15 +1159,17 @@ def legal(key: str) -> str:
 <p>{T(f'Information about the services of {BRAND}.', f'Information über die Leistungen von {BRAND}.')}</p>"""
         return intro(T("Imprint", "Impressum"), cls="intro-s") + f'<section class="sec white"><div class="wrap prose">{body}</div></section>\n'
     if LANG == "de":
-        body = f"""<p>Diese Website verwendet keine Cookies, keine Analyse- oder Werbe-Trackingdienste. Schriften und Skripte werden nicht von fremden Anbietern geladen.</p>
+        body = f"""<p>Diese Website setzt keine Cookies und verwendet keine Tracking-Skripte und keine Werbedienste. Schriften und Skripte werden nicht von fremden Anbietern geladen.</p>
 <h2>Verantwortlich</h2><p>{who}</p>
-<h2>Hosting</h2><p>Die Seiten werden über GitHub Pages ausgeliefert (GitHub, Inc., USA). Beim Aufruf einer Seite verarbeitet GitHub Ihre IP-Adresse und die üblichen technischen Angaben der Anfrage, um die Seite auszuliefern und den Dienst zu schützen. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Den Namensdienst der Domain betreibt Cloudflare, Inc.; er beantwortet nur, wo die Website liegt. Rechtsgrundlage: unser berechtigtes Interesse an einer sicheren Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<h2>Hosting und Schutz</h2><p>Die Seiten liegen bei GitHub Pages (GitHub, Inc., USA) und werden über das Netz von Cloudflare, Inc. (USA) ausgeliefert, das die Website auch vor Angriffen schützt. Beim Aufruf einer Seite verarbeiten Cloudflare und GitHub Ihre IP-Adresse und die üblichen technischen Angaben der Anfrage, um die Seite auszuliefern und den Dienst zu schützen. Beide Unternehmen sind nach dem EU-US Data Privacy Framework zertifiziert. Stuft Cloudflare einen Aufruf als verdächtig ein, kann es eine Sicherheitsprüfung zeigen und dafür ein technisch notwendiges Cookie setzen. Rechtsgrundlage: unser berechtigtes Interesse an einer sicheren Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<h2>Besucherzahlen</h2><p>Wir zählen Besuche ohne Skript und ohne Cookie: Cloudflare nennt uns zusammengefasste Zahlen aus seinen Auslieferungsdaten, etwa wie oft eine Seite abgerufen wurde und aus welchen Ländern. Wir sehen dabei keine einzelnen Personen und bilden keine Profile.</p>
 <h2>Ihre Anfrage</h2><p>Das Anfrageformular sendet selbst nichts. Es bereitet eine E-Mail vor, die Sie in Ihrem eigenen E-Mail-Programm öffnen oder kopieren können. Wir erhalten sie nur, wenn Sie sie absenden. Wir verwenden Ihre Angaben, um Ihnen zu antworten und ein Angebot zu erstellen (Art. 6 Abs. 1 lit. b DSGVO), und bewahren sie so lange auf, wie es dafür und für gesetzliche Fristen nötig ist.</p>
 <h2>Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Schreiben Sie an die oben genannte Adresse. Sie können sich auch bei der Österreichischen Datenschutzbehörde beschweren: <a href="https://dsb.gv.at" rel="noopener">dsb.gv.at</a>.</p>"""
     else:
-        body = f"""<p>This website uses no cookies, no analytics and no advertising trackers. Fonts and scripts are not loaded from outside providers.</p>
+        body = f"""<p>This website sets no cookies and uses no tracking scripts and no advertising services. Fonts and scripts are not loaded from outside providers.</p>
 <h2>Who is responsible</h2><p>{who}</p>
-<h2>Hosting</h2><p>The pages are served by GitHub Pages (GitHub, Inc., USA). When you open a page, GitHub processes your IP address and the usual technical details of the request to deliver it and to protect its service. GitHub is certified under the EU-US Data Privacy Framework. The domain's name service is run by Cloudflare, Inc.; it only answers where the site is. Legal basis: our legitimate interest in running a secure website (Art. 6(1)(f) GDPR).</p>
+<h2>Hosting and protection</h2><p>The pages are stored at GitHub Pages (GitHub, Inc., USA) and delivered through the network of Cloudflare, Inc. (USA), which also protects the website against attacks. When you open a page, Cloudflare and GitHub process your IP address and the usual technical details of the request to deliver it and to protect the service. Both companies are certified under the EU-US Data Privacy Framework. If Cloudflare considers a request suspicious, it may show a security check and set a technically necessary cookie for it. Legal basis: our legitimate interest in running a secure website (Art. 6(1)(f) GDPR).</p>
+<h2>Visitor figures</h2><p>We count visits without a script and without a cookie: Cloudflare gives us summed-up figures from its delivery data, such as how often a page was opened and from which countries. We see no individual people in them and build no profiles.</p>
 <h2>Your inquiry</h2><p>The inquiry form sends nothing by itself. It prepares an email that you can open in your own email app or copy. We only receive it when you send it. We use your details to reply and prepare a quote (Art. 6(1)(b) GDPR), and keep them for as long as necessary for that purpose and legal retention periods.</p>
 <h2>Your rights</h2><p>You have the right to access, correction, deletion, restriction, data portability and objection. Write to the address above. You may also complain to the Austrian data protection authority: <a href="https://dsb.gv.at" rel="noopener">dsb.gv.at</a>.</p>"""
     return intro(T("Privacy", "Datenschutz"), cls="intro-s") + f'<section class="sec white"><div class="wrap prose">{body}</div></section>\n'
@@ -894,6 +1181,9 @@ def not_found() -> str:
             + f'<section class="sec white"><div class="wrap prose"><p class="actions"><a class="btn btn-green" href="{u("home", lang="de")}">Zur Startseite</a>'
             f'<a class="btn btn-ghost" href="{u("home", lang="en")}" lang="en">Home page in English</a></p>'
             f'<h2>Leistungen</h2><ul class="plain">{lis}</ul></div></section>\n')
+
+
+REDIRECT_CSS = "body{font:17px/1.6 system-ui,sans-serif;background:#f2f4f0;color:#12201b;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px}a{color:#0f5c4c}"
 
 
 def redirect_page(target: str, lang: str) -> str:
@@ -908,7 +1198,7 @@ def redirect_page(target: str, lang: str) -> str:
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{HOST}{target}">
 <meta http-equiv="refresh" content="0; url={target}">
-<style>body{{font:17px/1.6 system-ui,sans-serif;background:#f2f4f0;color:#12201b;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px}}a{{color:#0f5c4c}}</style>
+<style>{REDIRECT_CSS}</style>
 </head>
 <body>
 <main><h1>{title}</h1><p>{'Die neue Adresse' if de else 'The new address'}: <a href="{target}">{HOST}{target}</a></p></main>
@@ -931,25 +1221,36 @@ def main() -> None:
         shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
     for LANG in ("de", "en"):
-        desc = T("Kontor Studio in Vienna: web design, Shopify, app development, white-label apps, automation, custom programming, security and backups, marketing, care and support.",
-                 "Kontor Studio in Wien: Webdesign, Shopify, App-Entwicklung, White-Label-Apps, Automatisierung, Programmierung, Sicherheit und Backups, Marketing, Betreuung und Support.")
-        t = lambda k: f"{T(*TITLES[k])} — {BRAND}"  # noqa: E731
-        page("home", t("home"), desc, home())
-        page("services", t("services"), desc, services_page())
+        page("home", *seo("home"), home(), ld=home_ld())
+        page("services", *seo("services"), services_page(), ld=[crumbs_ld([(T(*NAMES["services"]), u("services"))])])
         for s in SERVICES:
-            page("services", f"{F(s, 'name')} — {BRAND}", f"{F(s, 'tagline')} {F(s, 'intro')}", service_page(s), s["slug"])
-        page("work", t("work"), desc, work_page())
-        page("process", t("process"), desc, process_page())
-        page("contact", t("contact"), desc, contact_page())
-        page("imprint", t("imprint"), desc, legal("imprint"))
-        page("privacy", t("privacy"), desc, legal("privacy"))
+            page("services", *seo(s["slug"]), service_page(s), s["slug"], ld=service_ld(s))
+        page("work", *seo("work"), work_page())
+        page("process", *seo("process"), process_page())
+        page("contact", *seo("contact"), contact_page())
+        if GUIDES:
+            page("guides", *seo("guides"), guides_page(), ld=[crumbs_ld([(T(*NAMES["guides"]), u("guides"))])])
+        for g in GUIDES:
+            m, _ = guide_text(g)
+            page("guides", titled(m["title"]), m["desc"], guide_page(g), g["slug"], ld=guide_ld(g), kind="article")
+        page("imprint", *seo("imprint"), legal("imprint"))
+        page("privacy", *seo("privacy"), legal("privacy"))
         for r in SITE.get("redirects", []):
             old = OUT / (f"leistungen/{r['de']}" if LANG == "de" else f"en/services/{r['en']}") / "index.html"
             old.parent.mkdir(parents=True, exist_ok=True)
             old.write_text(redirect_page(u("services", r["to"]), LANG), encoding="utf-8")
     LANG, CUR = "de", ("home", None)
-    (OUT / "404.html").write_text(head(f"Seite nicht gefunden — {BRAND}", "Diese Seite gibt es nicht.").replace(
+    (OUT / "404.html").write_text(head(f"Seite nicht gefunden — {BRAND}", "Diese Seite gibt es nicht.", noindex=True).replace(
         f'<link rel="canonical" href="{HOST}{B}">', "") + header() + not_found() + footer(), encoding="utf-8")
+    (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n" + (f"\nSitemap: {BASE}sitemap.xml\n" if LIVE else ""))
+    if LIVE:
+        (OUT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
+        (OUT / "llms.txt").write_text(llms(), encoding="utf-8")
+        if SITE.get("indexnow_key"):
+            (OUT / f'{SITE["indexnow_key"]}.txt').write_text(SITE["indexnow_key"])
+    (OUT / ".well-known").mkdir()
+    (OUT / ".well-known" / "security.txt").write_text(
+        f"Contact: mailto:{EMAIL}\nExpires: {SITE['security_txt_expires']}T00:00:00.000Z\nPreferred-Languages: de, en\nCanonical: {BASE}.well-known/security.txt\n")
     (OUT / ".nojekyll").write_text("")
     host = urlparse(BASE).hostname or ""
     if not host.endswith("github.io"):
@@ -963,6 +1264,11 @@ def main() -> None:
     for f in ["favicon.svg", "og.png", "site.js"]:
         shutil.copy(SRC / f, OUT / "assets" / f)
     shutil.copy(SRC / "styles.css", OUT / "assets" / "site.css")
+    import base64
+    digest = lambda t: "'sha256-" + base64.b64encode(hashlib.sha256(t.encode()).digest()).decode() + "'"  # noqa: E731
+    (ROOT / "tools" / "csp.txt").write_text(
+        "default-src 'none'; script-src 'self' " + digest(INLINE_JS) + "; style-src 'self' " + digest(REDIRECT_CSS)
+        + "; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests\n")
     n = len([p for p in OUT.rglob("*.html")])
     print(f"built {n} pages into docs/" + ("" if SITE["launch"] else " (preview: search engines are told not to list it)"))
 

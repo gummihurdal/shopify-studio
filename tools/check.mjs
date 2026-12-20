@@ -16,8 +16,8 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, "site.json"), "utf8"));
 const BASE = process.env.SITE_URL || "http://127.0.0.1:4321/";
 const HOST = new URL(BASE).host;
-const DE = ["", "leistungen/", ...SITE.services.map((s) => `leistungen/${s.slug_de}/`), "arbeiten/", "prozess/", "kontakt/", "impressum/", "datenschutz/"];
-const EN = ["", "services/", ...SITE.services.map((s) => `services/${s.slug}/`), "work/", "process/", "contact/", "imprint/", "privacy/"].map((p) => "en/" + p);
+const DE = ["", "leistungen/", ...SITE.services.map((s) => `leistungen/${s.slug_de}/`), "arbeiten/", "prozess/", "kontakt/", "ratgeber/", ...(SITE.guides || []).map((g) => `ratgeber/${g.slug_de}/`), "impressum/", "datenschutz/"];
+const EN = ["", "services/", ...SITE.services.map((s) => `services/${s.slug}/`), "work/", "process/", "contact/", "guides/", ...(SITE.guides || []).map((g) => `guides/${g.slug}/`), "imprint/", "privacy/"].map((p) => "en/" + p);
 const PAGES = [...DE, ...EN];
 const REDIRECTS = SITE.redirects.flatMap((r) => {
   const to = SITE.services.find((s) => s.slug === r.to);
@@ -27,8 +27,9 @@ const WIDTHS = [360, 390, 768, 1280, 1920];
 const AXE = path.join(ROOT, "tools/axe/node_modules/axe-core/axe.min.js");
 const FREE = /CHF 0\b|€ ?0\b|\b0 €|\bfree\b|kostenlos|gratis|umsonst|costs nothing|on us\b/i;
 
-async function open(browser, url, width, height = 900) {
-  const ctx = await browser.newContext({ viewport: { width, height }, permissions: ["clipboard-read", "clipboard-write"] });
+async function open(browser, url, width, height = 900, bypassCSP = false) {
+  // bypassCSP only for the accessibility run, which injects its own script; every other check runs under the site's policy
+  const ctx = await browser.newContext({ viewport: { width, height }, permissions: ["clipboard-read", "clipboard-write"], bypassCSP });
   const page = await ctx.newPage();
   const errors = [], outside = [], requests = [];
   page.on("pageerror", (err) => errors.push(err.message));
@@ -189,7 +190,7 @@ async function test(browser) {
   if (fs.existsSync(AXE)) {
     for (const p of [...PAGES, "404.html"]) {
       for (const width of [1280, 390]) {
-        const { ctx, page } = await open(browser, BASE + p, width);
+        const { ctx, page } = await open(browser, BASE + p, width, 900, true);
         await scrollThrough(page);
         await page.addScriptTag({ path: AXE });
         const r = await page.evaluate(() => window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] } }));

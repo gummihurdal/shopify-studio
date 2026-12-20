@@ -1,0 +1,28 @@
+# Kontor Studio
+
+> A small studio in Vienna, Austria, that designs and builds websites, Shopify shops, apps and white-label apps, automates routine work, writes custom software, and checks, hardens and backs up what is running. Clients across Europe; pages in German (default) and English. Prices with a figure are fixed and published; the rest gets a written offer after a first conversation.
+
+Contact: kontakt@kontorstudio.eu. The inquiry form on every page prepares an email; it sends nothing by itself.
+
+## Services
+- [Web design & websites](https://kontorstudio.eu/en/services/web-design/): Company sites and landing pages, designed and built. In Webflow or as a fast site of its own. Price: from €1,000.
+- [Shopify & e-commerce](https://kontorstudio.eu/en/services/shopify/): New shops, Figma to Shopify, theme work, redesigns, conversion, set-up and care. Price: from €1,000.
+- [App development](https://kontorstudio.eu/en/services/app-development/): Web applications, iPhone and Android apps, dashboards and internal tools. Price: from €1,900.
+- [White-label apps](https://kontorstudio.eu/en/services/white-label-apps/): Our finished app foundation, in your name, look and words. For any industry, with full support. Price: Offer after a first conversation.
+- [Automation & integrations](https://kontorstudio.eu/en/services/automation/): Shop, bookkeeping, shipping, mail and calendars connected. Routine work done by programs. Price: from €290.
+- [Custom programming](https://kontorstudio.eu/en/services/programming/): Product builders, private apps and AI assistants that work by your rules. Or work by the hour. Price: from €1,400.
+- [Security & backups](https://kontorstudio.eu/en/services/security-and-backups/): Security checks with your written permission, hardening, tested backups and monitoring. Price: By scope.
+- [Marketing & conversion](https://kontorstudio.eu/en/services/marketing/): Being found, being chosen, being bought from again. One page of plain numbers a month. Price: from €490.
+- [Care & support](https://kontorstudio.eu/en/services/care/): Hourly checks, updates, repairs and full support for everything we build. Price: from €49 / month.
+
+## Guides
+- [Having a Shopify shop built: what it costs and how it runs](https://kontorstudio.eu/en/guides/shopify-shop-cost/): What it costs to have a Shopify shop built: our prices from €1,000 to €15,000, the running costs afterwards, what drives the price and how a project runs.
+- [What does a website cost? Prices, running costs and what drives them](https://kontorstudio.eu/en/guides/website-cost/): What a website costs: a landing page from €1,000, a company website by scope, plus the running costs for domain, hosting and upkeep. With six questions for comparing offers.
+- [What is a white-label app? Meaning, examples and what matters](https://kontorstudio.eu/en/guides/what-is-a-white-label-app/): A white-label app is a finished app that appears under your name. What that means, who it suits, and seven questions to ask any provider, with a live demo to try.
+- [Shopify backup: what you should back up yourself, and how](https://kontorstudio.eu/en/guides/shopify-backup/): Shopify keeps the platform running; what is in your shop is best backed up by you. Three ways to back up, what a CSV export leaves out, and how to recognise a good backup.
+
+## Studio
+- [Work](https://kontorstudio.eu/en/work/): four projects that run today, three of them public.
+- [Process](https://kontorstudio.eu/en/process/): five steps from inquiry to handover.
+- [Alongo live demo](https://alongo.azurenexus.com): the white-label app, with invented people and data.
+- [Deutsch](https://kontorstudio.eu/): the same pages in German.

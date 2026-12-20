@@ -2,7 +2,7 @@
  "brand": "Kontor Studio",
  "city": "Vienna, Austria",
  "city_de": "Wien, Österreich",
- "launch": false,
+ "launch": true,
  "base_url": "https://kontorstudio.eu/",
  "contact_email": "kontakt@kontorstudio.eu",
  "demo_url": "https://alongo.azurenexus.com",
@@ -18,7 +18,15 @@
   "chamber": "Wirtschaftskammer Österreich",
   "vat_note": true
  },
- "updated": "2026-12-17",
+ "updated": "2026-12-20",
+  "security_txt_expires": "2027-12-20",
+  "indexnow_key": "cf140a33c1c4bacdc97c4dc1fcd8a548",
+"guides": [
+    {"slug": "shopify-shop-cost", "slug_de": "shopify-shop-erstellen-lassen-kosten", "service": "shopify", "published": "2026-12-20"},
+    {"slug": "website-cost", "slug_de": "website-kosten", "service": "web-design", "published": "2026-12-20"},
+    {"slug": "what-is-a-white-label-app", "slug_de": "was-ist-eine-white-label-app", "service": "white-label-apps", "published": "2026-12-20"},
+    {"slug": "shopify-backup", "slug_de": "shopify-backup", "service": "security-and-backups", "published": "2026-12-20"}
+  ],
  "services": [
   {
    "slug": "web-design",

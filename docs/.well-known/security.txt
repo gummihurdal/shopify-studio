@@ -1,0 +1,4 @@
+Contact: mailto:kontakt@kontorstudio.eu
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://kontorstudio.eu/.well-known/security.txt
