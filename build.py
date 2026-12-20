@@ -748,8 +748,8 @@ SEO = {  # key or service slug: (title EN, title DE, description EN, description
                              "Security checks only with your written permission, hardening, a daily Shopify backup with a tested restore, monitoring and a plan for the bad day.",
                              "Sicherheitsprüfung nur mit Ihrer schriftlichen Erlaubnis, Härtung, tägliches Shopify-Backup mit geprüfter Wiederherstellung, Überwachung und ein Plan für den schlechten Tag."),
     "marketing": ("Marketing and conversion for shops", "Marketing und Conversion für Shops",
-                  "Being found, chosen and bought from again: a starter package for {0}, the foundation for {1}, ongoing marketing at {2} with a one-page monthly report.",
-                  "Gefunden, gewählt, wieder gekauft: Starter-Paket für {0}, die Basis für {1}, laufendes Marketing zu {2} mit einem Monatsbericht auf einer Seite."),
+                  "Being found, chosen and bought from again: a starter package for {0}, the foundation for {1}, ongoing marketing from {2} with a one-page monthly report.",
+                  "Gefunden, gewählt, wieder gekauft: Starter-Paket für {0}, die Basis für {1}, laufendes Marketing ab {2} mit einem Monatsbericht auf einer Seite."),
     "care": ("Shopify care and support: hourly checks, updates, repairs", "Shopify-Betreuung und Support: Wache, Updates, Reparatur",
              "An hourly check of your shop for {0}, a care plan with updates, backups and a monthly report for {1}, repairs at a fixed price {2}.",
              "Stündliche Prüfung Ihres Shops für {0}, Betreuungsplan mit Updates, Sicherungen und Monatsbericht für {1}, Reparaturen zum Festpreis {2}."),
@@ -819,7 +819,11 @@ def service_ld(s: dict) -> list:
            "url": HOST + u("services", s["slug"]), "provider": org_ld(), "areaServed": {"@type": "Place", "name": "Europe"}}
     if offers:
         svc["offers"] = offers
-    return [svc, crumbs_ld([(T(*NAMES["services"]), u("services")), (F(s, "name"), u("services", s["slug"]))])]
+    out = [svc, crumbs_ld([(T(*NAMES["services"]), u("services")), (F(s, "name"), u("services", s["slug"]))])]
+    if s.get("faq"):
+        out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": T(en, de), "acceptedAnswer": {"@type": "Answer", "text": T(en_a, de_a)}} for en, en_a, de, de_a in s["faq"]]})
+    return out
 
 
 def guide_ld(g: dict) -> list:
@@ -883,12 +887,61 @@ def services_page() -> str:
 
 def offers_block(s: dict) -> str:
     rows = "".join(f'<li class="offer"><div><h3>{e(F(o, "title"))}</h3><p>{e(F(o, "text"))}</p></div><i aria-hidden="true"></i>'
-                   f'<b class="{"price" if any(ch.isdigit() for ch in o["price"]) else "price scope"}">{e(F(o, "price"))}</b></li>' for o in s["offers"])
+                   f'<b class="{"price" if any(ch.isdigit() for ch in o["price"]) else "price scope"}">{e(F(o, "price"))}</b></li>' for o in s["offers"] if not o.get("plan"))
     return f"""<section class="sec white">
 <div class="wrap">
 {section_head(T('Offers and prices', 'Angebote und Preise'), T('Prices with a figure are fixed. “By scope” means a written offer after a first conversation.', 'Preise mit Zahl sind fest. „Nach Umfang“ heißt: ein schriftliches Angebot nach einem ersten Gespräch.'))}
 <ul class="offers">{rows}</ul>
-<p class="note">{vat_note()}</p>
+{plans_block(s)}<p class="note">{vat_note()}</p>
+</div>
+</section>
+"""
+
+
+def plans_block(s: dict) -> str:
+    """Monthly packages, side by side; the one marked "highlight" stands out. Empty for a service without them."""
+    plans = [o for o in s["offers"] if o.get("plan")]
+    if not plans:
+        return ""
+    cells = ""
+    for o in plans:
+        amount, _, per = F(o, "price").partition(" / ")
+        pts = "".join(f'<li>{icon("check", 15)}<span>{e(x)}</span></li>' for x in F(o, "points"))
+        cells += (f'<li class="plan{" plan-hi" if o.get("highlight") else ""}"><h4>{e(F(o, "title"))}</h4>'
+                  f'<p class="plan-price"><b>{e(amount)}</b><span>{T("per month", "pro Monat") if per else ""}</span></p>'
+                  f'<ul class="plan-pts">{pts}</ul><p class="plan-term">{e(F(o, "term"))}</p></li>')
+    note = f'<p class="plans-note">{e(F(s, "plans_note"))}</p>' if s.get("plans_note") else ""
+    return f'<h3 class="plans-h">{T("Ongoing, by the month", "Laufend, pro Monat")}</h3>\n<ul class="plans">{cells}</ul>\n{note}\n'
+
+
+def does_block(s: dict) -> str:
+    cells = "".join(f'<li><h3>{e(T(en, de))}</h3><p>{e(T(en_t, de_t))}</p></li>' for en, en_t, de, de_t in s["does"])
+    return f"""<section class="sec white">
+<div class="wrap">
+{section_head(T('What we do', 'Was wir tun'))}
+<ul class="mods does">{cells}</ul>
+</div>
+</section>
+"""
+
+
+def weeks_block(s: dict) -> str:
+    items = [(e(T(en, de)), e(T(en_t, de_t))) for en, en_t, de, de_t in s["weeks"]]
+    return f"""<section class="sec light">
+<div class="wrap">
+{section_head(T('The first four weeks', 'Die ersten vier Wochen'))}
+{steps_list(items, 'steps-4')}
+</div>
+</section>
+"""
+
+
+def faq_block(s: dict) -> str:
+    rows = "".join(f'<div class="faq-row"><dt>{e(T(en, de))}</dt><dd>{e(T(en_a, de_a))}</dd></div>' for en, en_a, de, de_a in s["faq"])
+    return f"""<section class="sec white">
+<div class="wrap sec-split narrow-l">
+<div>{section_head(T('Questions we are asked', 'Fragen, die wir oft hören'))}</div>
+<dl class="faq">{rows}</dl>
 </div>
 </section>
 """
@@ -931,7 +984,8 @@ def service_page(s: dict) -> str:
         return wl_page(s)
     work = [w for w in WORK if w["service"] == s["slug"]]
     mid = security_extra() if s["slug"] == "security-and-backups" else ""
-    return (service_intro(s) + includes_block(s) + mid + offers_block(s)
+    return (service_intro(s) + (does_block(s) if s.get("does") else "") + includes_block(s) + mid + offers_block(s)
+            + (weeks_block(s) if s.get("weeks") else "") + (faq_block(s) if s.get("faq") else "")
             + (work_section(work, T("From our work", "Aus unserer Arbeit"), "light") if work else "")
             + other_services(s) + contact_section(s["slug"]))
 

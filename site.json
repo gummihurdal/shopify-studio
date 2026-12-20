@@ -493,13 +493,72 @@
      "price_de": "1.900 €"
     },
     {
+     "title": "Marketing S",
+     "text": "Two channels, three posts a week, search basics kept up to date and a one-page monthly report. Minimum 3 months.",
+     "price": "€450 / month",
+     "title_de": "Marketing S",
+     "text_de": "Zwei Kanäle, drei Posts pro Woche, laufend gepflegte Suchgrundlagen und ein Monatsbericht auf einer Seite. Mindestlaufzeit 3 Monate.",
+     "price_de": "450 € / Monat",
+     "plan": true,
+     "points": ["2 channels", "3 posts per week", "Search basics kept up to date", "One-page monthly report"],
+     "points_de": ["2 Kanäle", "3 Posts pro Woche", "Suchgrundlagen, laufend gepflegt", "Monatsbericht auf einer Seite"],
+     "term": "Minimum 3 months",
+     "term_de": "Mindestlaufzeit 3 Monate"
+    },
+    {
      "title": "Marketing M",
-     "text": "Three channels and an ad account up to €1,500 a month. One page a month, a call when you want one.",
+     "text": "Three channels of your choice, five posts a week, two emails a month and one ad account managed up to €1,500 monthly spend. One-page monthly report, call on request. Minimum 3 months.",
      "price": "€890 / month",
      "title_de": "Marketing M",
-     "text_de": "Drei Kanäle und ein Werbekonto bis 1.500 € im Monat. Eine Seite Bericht pro Monat, ein Gespräch, wann Sie wollen.",
-     "price_de": "890 € / Monat"
+     "text_de": "Drei Kanäle Ihrer Wahl, fünf Posts pro Woche, zwei E-Mails im Monat und ein betreutes Werbekonto bis 1.500 € Werbebudget im Monat. Monatsbericht auf einer Seite, Gespräch auf Wunsch. Mindestlaufzeit 3 Monate.",
+     "price_de": "890 € / Monat",
+     "plan": true,
+     "highlight": true,
+     "points": ["3 channels of your choice", "5 posts per week", "2 emails per month", "One ad account managed, up to €1,500 monthly spend", "One-page monthly report", "Call on request"],
+     "points_de": ["3 Kanäle Ihrer Wahl", "5 Posts pro Woche", "2 E-Mails pro Monat", "Ein Werbekonto betreut, bis 1.500 € Werbebudget im Monat", "Monatsbericht auf einer Seite", "Gespräch auf Wunsch"],
+     "term": "Minimum 3 months",
+     "term_de": "Mindestlaufzeit 3 Monate"
+    },
+    {
+     "title": "Marketing L",
+     "text": "All relevant channels, daily posts and short videos, automated email series and newsletters, Google, Meta and TikTok ads managed up to €5,000 monthly spend, ongoing A/B tests, a weekly report and a monthly call. Minimum 6 months.",
+     "price": "€1,690 / month",
+     "title_de": "Marketing L",
+     "text_de": "Alle relevanten Kanäle, tägliche Posts und kurze Videos, automatisierte E-Mail-Serien und Newsletter, betreute Anzeigen bei Google, Meta und TikTok bis 5.000 € Werbebudget im Monat, laufende A/B-Tests, ein Wochenbericht und ein Gespräch im Monat. Mindestlaufzeit 6 Monate.",
+     "price_de": "1.690 € / Monat",
+     "plan": true,
+     "points": ["All relevant channels", "Daily posts and short videos", "Automated email series and newsletters", "Google, Meta and TikTok ads managed, up to €5,000 monthly spend", "Ongoing A/B tests", "Weekly report and a monthly call"],
+     "points_de": ["Alle relevanten Kanäle", "Tägliche Posts und kurze Videos", "Automatisierte E-Mail-Serien und Newsletter", "Anzeigen bei Google, Meta und TikTok betreut, bis 5.000 € Werbebudget im Monat", "Laufende A/B-Tests", "Wochenbericht und ein Gespräch im Monat"],
+     "term": "Minimum 6 months",
+     "term_de": "Mindestlaufzeit 6 Monate"
     }
+   ],
+   "does": [
+    ["Brand and strategy", "Who you are for, what you say and where you say it. Written down as a plan on one page.", "Marke und Strategie", "Für wen Sie da sind, was Sie sagen und wo Sie es sagen. Festgehalten als Plan auf einer Seite."],
+    ["Content", "Posts, articles and emails written for your customers, in your voice, on a fixed schedule.", "Inhalte", "Posts, Artikel und E-Mails, für Ihre Kunden geschrieben, in Ihrem Ton und nach festem Plan."],
+    ["Website and search", "A site that loads fast, works for everyone and gets found. We fix what holds it back and keep improving it.", "Website und Suche", "Eine Website, die schnell lädt, für alle funktioniert und gefunden wird. Wir beheben, was sie bremst, und verbessern sie laufend."],
+    ["Social media", "The right channels for your audience, planned ahead and published consistently.", "Social Media", "Die Kanäle, auf denen Ihre Kunden unterwegs sind, im Voraus geplant und verlässlich bespielt."],
+    ["Creative and storytelling", "Campaign ideas, messages, images and short videos that people remember.", "Kreation und Storytelling", "Kampagnenideen, Botschaften, Bilder und kurze Videos, die im Kopf bleiben."],
+    ["Analytics and testing", "Clean measurement, A/B tests and decisions based on your own numbers.", "Analyse und Tests", "Saubere Messung, A/B-Tests und Entscheidungen auf Grundlage Ihrer eigenen Zahlen."],
+    ["Paid ads", "Google, Meta and TikTok campaigns. We build, test and adjust them. Your ad budget stays on your own account.", "Bezahlte Anzeigen", "Kampagnen bei Google, Meta und TikTok. Wir bauen sie auf, testen sie und steuern nach. Ihr Werbebudget bleibt auf Ihrem eigenen Konto."],
+    ["Email automation", "A welcome series, a win-back series and newsletters that run on their own.", "E-Mail-Automatisierung", "Eine Willkommensserie, eine Rückgewinnungsserie und Newsletter, die von selbst laufen."],
+    ["E-commerce", "Product lists, shop pages and abandoned-cart reminders that turn visits into orders.", "E-Commerce", "Produktlisten, Shopseiten und Warenkorb-Erinnerungen, die aus Besuchen Bestellungen machen."],
+    ["Marketing automation", "Scheduling, lead capture and follow-ups that run every day without manual work.", "Marketing-Automatisierung", "Planung, Erfassung von Anfragen und Nachfassen: jeden Tag, ohne Handarbeit."]
+   ],
+   "plans_note": "Ad spend is paid by you directly to the ad platforms and is not part of our fee.",
+   "plans_note_de": "Das Werbebudget zahlen Sie direkt an die Werbeplattformen. Es ist nicht Teil unseres Honorars.",
+   "weeks": [
+    ["Week 1", "Audit and one-page plan.", "Woche 1", "Bestandsaufnahme und Plan auf einer Seite."],
+    ["Week 2", "Measurement and accounts set up.", "Woche 2", "Messung und Konten sind eingerichtet."],
+    ["Week 3", "First posts and ads go live.", "Woche 3", "Die ersten Posts und Anzeigen gehen live."],
+    ["Week 4", "First report.", "Woche 4", "Der erste Bericht."]
+   ],
+   "faq": [
+    ["Who pays for the ads?", "You do, on your own ad account. We manage it.", "Wer bezahlt die Anzeigen?", "Sie, über Ihr eigenes Werbekonto. Wir betreuen es."],
+    ["How fast will I see results?", "Ads show first numbers within weeks. Search and content take three to six months.", "Wie schnell sehe ich Ergebnisse?", "Anzeigen liefern nach wenigen Wochen erste Zahlen. Suche und Inhalte brauchen drei bis sechs Monate."],
+    ["Do you guarantee sales?", "No. We guarantee the work, the schedule and an honest report.", "Garantieren Sie Umsatz?", "Nein. Wir garantieren die Arbeit, den Zeitplan und einen ehrlichen Bericht."],
+    ["Who owns the accounts and content?", "You do, always.", "Wem gehören die Konten und die Inhalte?", "Ihnen, immer."],
+    ["How do I cancel?", "In writing, to the end of the minimum term, then monthly.", "Wie kündige ich?", "Schriftlich, zum Ende der Mindestlaufzeit, danach monatlich."]
    ]
   },
   {
